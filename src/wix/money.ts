@@ -17,7 +17,10 @@ export function formatMoney(
   if (value == null || value === "") return "";
   const currency = currencyCode || "USD";
   try {
-    return new Intl.NumberFormat(undefined, { style: "currency", currency }).format(Number(value));
+    return new Intl.NumberFormat(undefined, {
+      style: "currency",
+      currency,
+    }).format(Number(value));
   } catch {
     return `${value} ${currency}`;
   }

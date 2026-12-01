@@ -16,7 +16,17 @@ import { redirects as redirectsModule } from "@wix/redirects";
 import { productsV3 } from "@wix/stores";
 import { wixModule } from "../sdk";
 import { imgSrc } from "../media";
-import { EMPTY_TOTALS, WIX_STORES_APP_ID, addOptions, assertAdded, assertCheckoutable, cartErrorMessage, rawId, summaryTotals, toCart } from "./cart-core";
+import {
+  EMPTY_TOTALS,
+  WIX_STORES_APP_ID,
+  addOptions,
+  assertAdded,
+  assertCheckoutable,
+  cartErrorMessage,
+  rawId,
+  summaryTotals,
+  toCart,
+} from "./cart-core";
 import type { Raw } from "./catalog-core";
 import type { Cart } from "./types";
 
@@ -66,7 +76,10 @@ async function fillLineImages(cart: Cart, raws: Raw[]): Promise<void> {
   });
   if (!wanted.size) return;
   try {
-    const res = await productsApi.queryProducts().in("_id", [...wanted.keys()]).find();
+    const res = await productsApi
+      .queryProducts()
+      .in("_id", [...wanted.keys()])
+      .find();
     for (const p of (res.items ?? []) as Raw[]) {
       const url = imgSrc(p.media?.main, 300, 300);
       lineImageCache.set(rawId(p), url);
@@ -86,7 +99,13 @@ async function readCart(raw: Raw | null): Promise<Cart> {
   // "Free" here.
   let totals = EMPTY_TOTALS;
   try {
-    totals = summaryTotals(await cartApi.estimateCurrentCart({ calculateTax: true, calculateAdditionalFees: true }), raw);
+    totals = summaryTotals(
+      await cartApi.estimateCurrentCart({
+        calculateTax: true,
+        calculateAdditionalFees: true,
+      }),
+      raw,
+    );
   } catch {
     /* estimate is a display nicety — the cart itself is still valid */
   }
@@ -110,11 +129,25 @@ export async function fetchCart(): Promise<Cart> {
  * resolve it with `resolveVariant()` from ./catalog first. Mandatory modifiers must be included.
  * A refused add still returns 200, so the returned line is checked.
  */
-export async function addToCart(productId: string, variantId?: string | null, quantity = 1, extras: AddToCartExtras = {}): Promise<Cart> {
+export async function addToCart(
+  productId: string,
+  variantId?: string | null,
+  quantity = 1,
+  extras: AddToCartExtras = {},
+): Promise<Cart> {
   return loud(async () => {
     const options = addOptions({ variantId, ...extras });
     const { cart } = await cartApi.addLineItemsToCurrentCart({
-      catalogItems: [{ quantity, catalogReference: { catalogItemId: productId, appId: WIX_STORES_APP_ID, ...(Object.keys(options).length ? { options } : {}) } }],
+      catalogItems: [
+        {
+          quantity,
+          catalogReference: {
+            catalogItemId: productId,
+            appId: WIX_STORES_APP_ID,
+            ...(Object.keys(options).length ? { options } : {}),
+          },
+        },
+      ],
     });
     assertAdded(cart as Raw, productId, variantId);
     return readCart(cart as Raw);
@@ -122,9 +155,14 @@ export async function addToCart(productId: string, variantId?: string | null, qu
 }
 
 /** Change a line's quantity. `lineItemId` is CartLine.lineItemId, never the product id. */
-export async function updateQuantity(lineItemId: string, quantity: number): Promise<Cart> {
+export async function updateQuantity(
+  lineItemId: string,
+  quantity: number,
+): Promise<Cart> {
   return loud(async () => {
-    const { cart } = await cartApi.updateLineItemsInCurrentCart({ lineItems: [{ lineItemId, quantity: { newQuantity: quantity } }] });
+    const { cart } = await cartApi.updateLineItemsInCurrentCart({
+      lineItems: [{ lineItemId, quantity: { newQuantity: quantity } }],
+    });
     return readCart(cart as Raw);
   });
 }
@@ -140,7 +178,9 @@ export async function removeLine(lineItemId: string): Promise<Cart> {
 /** Apply a coupon code (one per cart). Throws buyer copy for an unknown, expired, or inapplicable code. */
 export async function applyCoupon(code: string): Promise<Cart> {
   return loud(async () => {
-    const { cart } = await cartApi.addCouponToCurrentCart({ code: code.trim() });
+    const { cart } = await cartApi.addCouponToCurrentCart({
+      code: code.trim(),
+    });
     return readCart(cart as Raw);
   });
 }
@@ -159,7 +199,9 @@ export async function removeCoupon(): Promise<Cart> {
 /** Save the buyer's note to the merchant on the cart (it travels to checkout and the order). */
 export async function setNote(note: string): Promise<Cart> {
   return loud(async () => {
-    const { cart } = await cartApi.updateCurrentCart({ note: note.trim() || null });
+    const { cart } = await cartApi.updateCurrentCart({
+      note: note.trim() || null,
+    });
     return readCart(cart as Raw);
   });
 }
@@ -178,9 +220,13 @@ export async function checkoutUrl(): Promise<string> {
   const origin = typeof window !== "undefined" ? window.location.origin : "";
   const session = await redirects.createRedirectSession({
     ecomCheckout: { checkoutId: rawId(raw) },
-    callbacks: { postFlowUrl: origin ? `${origin}/` : undefined, thankYouPageUrl: origin ? `${origin}/` : undefined },
+    callbacks: {
+      postFlowUrl: origin ? `${origin}/` : undefined,
+      thankYouPageUrl: origin ? `${origin}/` : undefined,
+    },
   });
   const url = session?.redirectSession?.fullUrl;
-  if (!url) throw new Error("Checkout couldn't start: no redirect URL returned.");
+  if (!url)
+    throw new Error("Checkout couldn't start: no redirect URL returned.");
   return url;
 }

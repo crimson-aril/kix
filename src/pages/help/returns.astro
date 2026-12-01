@@ -1,0 +1,84 @@
+---
+// Returns policy (/help/returns, plan 16): matches Home perks (30-day return policy)
+// and notes custom KIX-coded orders.
+import { Palette, RefreshCcw } from "@lucide/astro";
+import Button from "../../components/ui/Button.astro";
+import FormCard from "../../components/ui/FormCard.astro";
+import InfoBlock from "../../components/ui/InfoBlock.astro";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+---
+
+<SiteLayout
+  title="Returns · Help Center · Kix"
+  description="Kix 30-day return policy and notes on custom 3D sneaker orders."
+>
+  <div class="editorial">
+    <nav class="ui-breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/help">Help Center</a></li>
+        <li aria-current="page">Returns</li>
+      </ol>
+    </nav>
+
+    <header class="editorial__head">
+      <p class="ui-eyebrow">Support</p>
+      <h1 class="ui-page-title">Returns</h1>
+      <p class="ui-lead">
+        Easy 30-day return policy on eligible pairs, plus important notes before
+        ordering custom 3D builds.
+      </p>
+    </header>
+
+    <section class="editorial__section" aria-labelledby="returns-details">
+      <h2 id="returns-details" class="sr-only">Returns Policy</h2>
+      <FormCard title="30-Day Return Policy" level={2}>
+        <div class="editorial__stack">
+          <div class="editorial__grid editorial__grid--two">
+            <InfoBlock
+              title="Easy Returns"
+              text="Eligible unworn items in original condition qualify under our 30-day return policy."
+            >
+              <RefreshCcw />
+            </InfoBlock>
+            <InfoBlock
+              title="Custom 3D Orders"
+              text="Pairs ordered with a custom KIX design code are built to your chosen zone palette."
+            >
+              <Palette />
+            </InfoBlock>
+          </div>
+          <div class="ui-prose">
+            <h3>Return eligibility</h3>
+            <ul>
+              <li>
+                Standard catalog sneakers may be returned within{" "}
+                <strong>30 days</strong> when unworn and kept in original
+                packaging.
+              </li>
+              <li>
+                For custom pairs carrying a <strong>KIX-XXXX</strong> design
+                code, inspect the 3D preview and size selection carefully using
+                our <a href="/help/size-guide">Size Guide</a> before checkout.
+              </li>
+              <li>
+                Have your order number ready from{" "}
+                <a href="/account/orders">Order Status</a> or your confirmation
+                page when requesting support.
+              </li>
+            </ul>
+          </div>
+          <div class="editorial__actions">
+            <Button href="/account/orders" size="lg" label="Order Status" />
+            <Button
+              href="/help/size-guide"
+              variant="secondary"
+              size="lg"
+              label="Size Guide"
+            />
+          </div>
+        </div>
+      </FormCard>
+    </section>
+  </div>
+</SiteLayout>

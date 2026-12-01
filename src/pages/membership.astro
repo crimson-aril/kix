@@ -1,0 +1,88 @@
+---
+// Membership page (/membership, plan 16): linked in the SiteLayout header nav.
+// Highlights the confirmed Home perks (mock.ts) plus Kix's saved 3D designs and order tracking.
+import {
+  Bookmark,
+  LockKeyhole,
+  Palette,
+  RefreshCcw,
+  ShoppingBag,
+  Truck,
+} from "@lucide/astro";
+import Button from "../components/ui/Button.astro";
+import FormCard from "../components/ui/FormCard.astro";
+import InfoBlock from "../components/ui/InfoBlock.astro";
+import PerkCard from "../components/ui/PerkCard.astro";
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { memberPerks } from "../data/mock";
+
+const perkIcons = { truck: Truck, returns: RefreshCcw, lock: LockKeyhole };
+---
+
+<SiteLayout
+  title="Kix Membership · Kix"
+  description="Join Kix Membership free to save custom 3D sneaker designs, track orders and unlock member perks."
+>
+  <div class="editorial">
+    <header class="editorial__head">
+      <p class="ui-eyebrow">Free to Join</p>
+      <h1 class="ui-page-title ui-page-title--lg">Kix Membership</h1>
+      <p class="ui-lead">
+        One account for your custom 3D builds, saved colorways, and order
+        history. Sign in with Google or email to get started.
+      </p>
+      <div class="editorial__actions">
+        <Button href="/create-account" size="lg" label="Join Kix Free" />
+        <Button
+          href="/login"
+          variant="secondary"
+          size="lg"
+          label="Sign In"
+        />
+      </div>
+    </header>
+
+    <section class="editorial__section" aria-labelledby="membership-perks">
+      <h2 id="membership-perks" class="sr-only">Member Perks</h2>
+      <div class="editorial__grid">
+        {memberPerks.map((perk) => {
+          const Icon = perkIcons[perk.icon];
+          return (
+            <PerkCard title={perk.title} text={perk.text}>
+              <Icon />
+            </PerkCard>
+          );
+        })}
+      </div>
+    </section>
+
+    <section class="editorial__section" aria-labelledby="built-for-customizers-title">
+      <FormCard title="Built For Customizers" level={2}>
+        <div class="editorial__grid editorial__grid--two">
+          <InfoBlock
+            title="Save 3D Designs"
+            text="Keep custom upper, sole, laces and accent palettes tied to your profile and reopen them anytime."
+          >
+            <Bookmark />
+          </InfoBlock>
+          <InfoBlock
+            title="Order Status & Codes"
+            text="View past orders, payment updates and custom KIX design codes in one place."
+          >
+            <ShoppingBag />
+          </InfoBlock>
+        </div>
+        <div class="editorial__actions">
+          <Button
+            href="/customize"
+            variant="secondary"
+            label="Customize a Pair"
+          >
+            <Palette slot="leading" />
+          </Button>
+          <Button href="/account" variant="quiet" label="Your Account" />
+        </div>
+      </FormCard>
+    </section>
+  </div>
+</SiteLayout>

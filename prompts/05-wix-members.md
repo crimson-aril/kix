@@ -96,17 +96,17 @@ Shoppers can create a real Kix account and sign in on the `/login` and `/create-
 - `read-site.mjs` (members): the Members Area app is not installed on site `86f0930e-…`.
 - `@wix/astro` 3.1.0 source: `integration/index.mjs` injects login, signup, verify-email, logout, callback and logout-callback, with no reset route. `routes/login.mjs`: GET with `idp` google or facebook. `credentialsRoutes-*.mjs`: email, password, captcha tokens, `returnToUrl`, `failureUrl`. `session-*.mjs`: the OAuth redirect URI is `/api/auth/callback` and `returnToUrl` travels in an HttpOnly cookie. The verification cookie lasts 900s.
 - Docs:
-  - https://dev.wix.com/docs/go-headless/authentication/members/custom-login-page/add-custom-login-with-the-astro-integration.md (outcomes table, verification, social login, password recovery, logout, allowed redirect URIs)
-  - https://dev.wix.com/docs/api-reference/business-management/headless/recovery/send-recovery-email.md (path, body, the "publish the site" note)
-  - https://dev.wix.com/docs/api-reference/crm/members-contacts/members/member-management/members/update-member.md
-  - https://dev.wix.com/docs/velo/apis/wix-members-v2/members/update-member.md (members may update themselves without elevation)
+  - <https://dev.wix.com/docs/go-headless/authentication/members/custom-login-page/add-custom-login-with-the-astro-integration.md> (outcomes table, verification, social login, password recovery, logout, allowed redirect URIs)
+  - <https://dev.wix.com/docs/api-reference/business-management/headless/recovery/send-recovery-email.md> (path, body, the "publish the site" note)
+  - <https://dev.wix.com/docs/api-reference/crm/members-contacts/members/member-management/members/update-member.md>
+  - <https://dev.wix.com/docs/velo/apis/wix-members-v2/members/update-member.md> (members may update themselves without elevation)
 - Builds on plan 04 (forms, `auth-form.ts`, the `returnTo` rule, the result mapping) and plan 03 (`SiteLayout`, header).
 
 ## Approach
 
 ### Data flow
 
-```
+```ts
 login / create-account (SSR: fetchCurrentMember → member? redirect to returnTo)
   └─ auth-form.ts ── member-store.login/register/verifyEmail ── kit auth.ts ── POST /api/auth/{login,signup,verify-email}
         │                 SUCCESS → store navigates to redirectUrl → Wix → /api/auth/callback (writes session) → returnTo
@@ -348,6 +348,7 @@ Avatar sizes live with the primitive in `global.css`. Account layout sizes live 
 ## Result
 
 **Shipped (2026-10-27, branch `feat/wix-members`, not released):**
+
 - Real sign in on `/login`, Google on both auth pages, and the in-card email-code step.
 - `/forgot-password`, plus `/login?reset=done` as the landing page after a reset.
 - `/account`: profile, name edit, reset link and sign out.
@@ -356,6 +357,7 @@ Avatar sizes live with the primitive in `global.css`. Account layout sizes live 
 - On Wix: the kit's members data layer and `@wix/members` were deployed, and the Members Area app was installed. No redirect URIs were needed (step 3).
 
 **Verified live on localhost:4321:**
+
 - wrong credentials → 422, "That email and password don't match.";
 - Google round trip → `/account`;
 - the member's `/login` and `/forgot-password` redirect to `returnTo`;
@@ -370,6 +372,7 @@ Avatar sizes live with the primitive in `global.css`. Account layout sizes live 
 - 1440 and 390 screenshots with no horizontal overflow.
 
 **Differences from the plan, and why:**
+
 - **The site requires reCAPTCHA for signup** (`missingCaptchaToken`). The user chose to keep it on, so email signup can't complete. The create-account form now says "We can't create accounts with email here right now. Continue with Google instead." Not live-tested because of this: email/password signup success, the real email-code step, email/password sign-in success, owner approval, and landing on `?reset=done` after a finished reset.
 - **Send Recovery Email for an unknown email** answers 404 with `applicationError.code` `-19999`. `recovery.ts` treats exactly that as sent; a bare 404 is still a failure.
 - **Google profile photos refuse requests with a referrer.** The avatar uses `referrerpolicy="no-referrer"` and falls back to the initial.
@@ -386,6 +389,7 @@ Avatar sizes live with the primitive in `global.css`. Account layout sizes live 
   - the account reset button hides after one send.
 
 **Lessons:**
+
 - Probe the site's signup policy (one JSON POST to `/api/auth/signup`) before planning signup. reCAPTCHA was on by default.
 - The kit's members playbook names `/api/auth/reset-password`, which `@wix/astro` 3.1.0 doesn't have. Trust the integration source and Wix's Astro guide over the playbook.
 - Astro 7's dev server sometimes 404s its font files after a self-restart; `astro dev stop` and start again fixes it.

@@ -2,16 +2,35 @@
 // Wix Media, its parts colored by zone from the picked color's preset (plan 10's ProductModels).
 // Loaded lazily by ProductGallery, only after a 3D press in the browser. Spin only: no zoom or pan,
 // so the wheel keeps scrolling the page. Load errors throw to the gallery's error boundary.
-import { OrbitControls, useGLTF } from '@react-three/drei';
-import { Canvas, useThree } from '@react-three/fiber';
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ElementRef, type KeyboardEvent } from 'react';
-import { Box3, Color, MathUtils, NeutralToneMapping, PMREMGenerator, Vector3, type Mesh, type MeshStandardMaterial, type Object3D, type PerspectiveCamera } from 'three';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import type { ProductModel, ZoneColors } from '../../wix/models/presets';
+import { OrbitControls, useGLTF } from "@react-three/drei";
+import { Canvas, useThree } from "@react-three/fiber";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ElementRef,
+  type KeyboardEvent,
+} from "react";
+import {
+  Box3,
+  Color,
+  MathUtils,
+  NeutralToneMapping,
+  PMREMGenerator,
+  Vector3,
+  type Mesh,
+  type MeshStandardMaterial,
+  type Object3D,
+  type PerspectiveCamera,
+} from "three";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import type { ProductModel, ZoneColors } from "../../wix/models/presets";
 
 interface Props {
   url: string;
-  parts: ProductModel['parts'];
+  parts: ProductModel["parts"];
   /** The preset's zone colors; null keeps the GLB's own colors. */
   zones: ZoneColors | null;
   /** The viewer's accessible name. */
@@ -33,7 +52,9 @@ type OrbitControlsImpl = ElementRef<typeof OrbitControls>;
 const prepared = new WeakSet<Object3D>();
 function meshesOf(scene: Object3D): Mesh[] {
   const meshes: Mesh[] = [];
-  scene.traverse((o) => { if ((o as Mesh).isMesh) meshes.push(o as Mesh); });
+  scene.traverse((o) => {
+    if ((o as Mesh).isMesh) meshes.push(o as Mesh);
+  });
   if (!prepared.has(scene)) {
     for (const mesh of meshes) {
       const material = (mesh.material as MeshStandardMaterial).clone();
@@ -81,9 +102,23 @@ function Fit({ object, onFit }: { object: Object3D; onFit: () => void }) {
     // doesn't cover the sole.
     const wide = camera.aspect > 1;
     const margin = Math.max(1, Math.sqrt(camera.aspect));
-    if (wide) camera.setViewOffset(size.width, size.height, 0, size.height * 0.08, size.width, size.height);
+    if (wide)
+      camera.setViewOffset(
+        size.width,
+        size.height,
+        0,
+        size.height * 0.08,
+        size.width,
+        size.height,
+      );
     else camera.clearViewOffset();
-    const dist = margin * Math.max(dims.y / 2 / Math.tan(vfov / 2), dims.x / 2 / Math.tan(hfov / 2)) + dims.z / 2;
+    const dist =
+      margin *
+        Math.max(
+          dims.y / 2 / Math.tan(vfov / 2),
+          dims.x / 2 / Math.tan(hfov / 2),
+        ) +
+      dims.z / 2;
     controls.target.copy(center);
     camera.position.copy(center).addScaledVector(SIDE, dist);
     controls.update();
@@ -93,7 +128,12 @@ function Fit({ object, onFit }: { object: Object3D; onFit: () => void }) {
   return null;
 }
 
-function Shoe({ url, parts, zones, onReady }: Pick<Props, 'url' | 'parts' | 'zones' | 'onReady'>) {
+function Shoe({
+  url,
+  parts,
+  zones,
+  onReady,
+}: Pick<Props, "url" | "parts" | "zones" | "onReady">) {
   const { scene } = useGLTF(url, false);
   const invalidate = useThree((s) => s.invalidate);
 
@@ -121,16 +161,26 @@ function Shoe({ url, parts, zones, onReady }: Pick<Props, 'url' | 'parts' | 'zon
 function ContextLoss({ onLost }: { onLost: () => void }) {
   const canvas = useThree((s) => s.gl.domElement);
   useEffect(() => {
-    canvas.addEventListener('webglcontextlost', onLost);
-    return () => canvas.removeEventListener('webglcontextlost', onLost);
+    canvas.addEventListener("webglcontextlost", onLost);
+    return () => canvas.removeEventListener("webglcontextlost", onLost);
   }, [canvas, onLost]);
   return null;
 }
 
-export default function ShoeViewer({ url, parts, zones, label, onReady, onSpin, onContextLost }: Props) {
+export default function ShoeViewer({
+  url,
+  parts,
+  zones,
+  label,
+  onReady,
+  onSpin,
+  onContextLost,
+}: Props) {
   const controlsRef = useRef<OrbitControlsImpl>(null);
   const [ready, setReady] = useState(false);
-  const [reducedMotion] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [reducedMotion] = useState(
+    () => matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
   const handleReady = useCallback(() => {
     setReady(true);
     onReady();
@@ -138,7 +188,12 @@ export default function ShoeViewer({ url, parts, zones, label, onReady, onSpin, 
 
   const onKeyDown = (event: KeyboardEvent) => {
     const controls = controlsRef.current;
-    const step = event.key === 'ArrowLeft' ? -KEY_STEP : event.key === 'ArrowRight' ? KEY_STEP : 0;
+    const step =
+      event.key === "ArrowLeft"
+        ? -KEY_STEP
+        : event.key === "ArrowRight"
+          ? KEY_STEP
+          : 0;
     if (!controls || !step) return;
     event.preventDefault();
     controls.setAzimuthalAngle(controls.getAzimuthalAngle() + step);
@@ -146,12 +201,32 @@ export default function ShoeViewer({ url, parts, zones, label, onReady, onSpin, 
   };
 
   return (
-    <div className={`ui-gallery__stage${ready ? ' is-ready' : ''}`} role="group" aria-roledescription="3D viewer" aria-label={label} aria-hidden={!ready} tabIndex={ready ? 0 : -1} onKeyDown={onKeyDown}>
-      <Canvas frameloop="demand" dpr={[1, 2]} camera={{ fov: 30, near: 0.01, far: 100 }} gl={{ alpha: true, toneMapping: NeutralToneMapping }}>
+    <div
+      className={`ui-gallery__stage${ready ? " is-ready" : ""}`}
+      role="group"
+      aria-roledescription="3D viewer"
+      aria-label={label}
+      aria-hidden={!ready}
+      tabIndex={ready ? 0 : -1}
+      onKeyDown={onKeyDown}
+    >
+      <Canvas
+        frameloop="demand"
+        dpr={[1, 2]}
+        camera={{ fov: 30, near: 0.01, far: 100 }}
+        gl={{ alpha: true, toneMapping: NeutralToneMapping }}
+      >
         <Lighting />
         <ContextLoss onLost={onContextLost} />
         <Shoe url={url} parts={parts} zones={zones} onReady={handleReady} />
-        <OrbitControls ref={controlsRef} makeDefault enableZoom={false} enablePan={false} enableDamping={!reducedMotion} onStart={onSpin} />
+        <OrbitControls
+          ref={controlsRef}
+          makeDefault
+          enableZoom={false}
+          enablePan={false}
+          enableDamping={!reducedMotion}
+          onStart={onSpin}
+        />
       </Canvas>
     </div>
   );

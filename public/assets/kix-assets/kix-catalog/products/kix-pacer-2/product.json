@@ -1,0 +1,286 @@
+{
+  "name": "Kix Pacer 2",
+  "slug": "kix-pacer-2",
+  "productType": "PHYSICAL",
+  "price": {
+    "amount": "149.00",
+    "currency": "USD"
+  },
+  "descriptionHtml": "<p>Faster every run. A lighter knit upper and a rocker-shaped sole roll you forward.</p><p>A durable rubber outsole grips wet and dry roads.</p>",
+  "categories": [
+    "sports",
+    "men",
+    "running"
+  ],
+  "options": {
+    "colors": [
+      {
+        "name": "Graphite / Volt",
+        "hex": "#3A3D42",
+        "photos": [
+          "photos/graphite-volt.png"
+        ]
+      },
+      {
+        "name": "Ocean Blue",
+        "hex": "#2B6CB0",
+        "photos": [
+          "photos/ocean-blue.png"
+        ]
+      }
+    ],
+    "sizes": [
+      "7",
+      "7.5",
+      "8",
+      "8.5",
+      "9",
+      "9.5",
+      "10",
+      "10.5",
+      "11",
+      "12"
+    ],
+    "sizeOptionName": "Size"
+  },
+  "customTextFields": [
+    {
+      "title": "Design code",
+      "required": false,
+      "maxLength": 20
+    }
+  ],
+  "infoSections": [
+    {
+      "title": "Features",
+      "html": "<p>Lightweight knit upper</p><p>Rocker-shaped foam midsole</p><p>Durable rubber outsole</p><p>Padded heel collar</p>"
+    },
+    {
+      "title": "Materials",
+      "html": "<p>Upper: knit textile. Sole: foam and rubber.</p>"
+    },
+    {
+      "title": "Care",
+      "html": "<p>Wipe clean with a soft, damp cloth.</p>"
+    }
+  ],
+  "photos": [
+    {
+      "file": "photos/graphite-volt.png",
+      "color": "Graphite / Volt",
+      "alt": "Kix Pacer 2 in Graphite / Volt",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 3147861,
+      "main": true
+    },
+    {
+      "file": "photos/ocean-blue.png",
+      "color": "Ocean Blue",
+      "alt": "Kix Pacer 2 in Ocean Blue",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 3147861,
+      "main": false
+    }
+  ],
+  "model": {
+    "file": "model.glb",
+    "bytes": 4752176,
+    "madeFromColor": "Ocean Blue",
+    "rotateYDegrees": 0,
+    "zones": [
+      "upper",
+      "sole",
+      "accent"
+    ],
+    "parts": [
+      {
+        "mesh": "tripo_part_0",
+        "zone": "upper",
+        "label": "Mesh upper and laces"
+      },
+      {
+        "mesh": "tripo_part_1",
+        "zone": "sole",
+        "label": "Outsole"
+      },
+      {
+        "mesh": "tripo_part_2",
+        "zone": "accent",
+        "label": "Heel counter"
+      },
+      {
+        "mesh": "tripo_part_3",
+        "zone": "sole",
+        "label": "Midsole"
+      },
+      {
+        "mesh": "tripo_part_4",
+        "zone": "accent",
+        "label": "Pull tab"
+      }
+    ],
+    "colorPresets": [
+      {
+        "color": "Graphite / Volt",
+        "zones": {
+          "accent": "#4A4D52",
+          "sole": "#3A3D42",
+          "upper": "#4A4D52"
+        }
+      },
+      {
+        "color": "Ocean Blue",
+        "zones": {
+          "accent": "#4C8BA0",
+          "sole": "#4C8BA0",
+          "upper": "#4C8BA0"
+        }
+      }
+    ],
+    "matchesLocal": true
+  },
+  "variants": [
+    {
+      "color": "Graphite / Volt",
+      "size": "7",
+      "price": "149.00",
+      "compareAtPrice": "170.00",
+      "inStock": true
+    },
+    {
+      "color": "Graphite / Volt",
+      "size": "7.5",
+      "price": "149.00",
+      "compareAtPrice": "170.00",
+      "inStock": true
+    },
+    {
+      "color": "Graphite / Volt",
+      "size": "8",
+      "price": "149.00",
+      "compareAtPrice": "170.00",
+      "inStock": true
+    },
+    {
+      "color": "Graphite / Volt",
+      "size": "8.5",
+      "price": "149.00",
+      "compareAtPrice": "170.00",
+      "inStock": true
+    },
+    {
+      "color": "Graphite / Volt",
+      "size": "9",
+      "price": "149.00",
+      "compareAtPrice": "170.00",
+      "inStock": true
+    },
+    {
+      "color": "Graphite / Volt",
+      "size": "9.5",
+      "price": "149.00",
+      "compareAtPrice": "170.00",
+      "inStock": true
+    },
+    {
+      "color": "Graphite / Volt",
+      "size": "10",
+      "price": "149.00",
+      "compareAtPrice": "170.00",
+      "inStock": true
+    },
+    {
+      "color": "Graphite / Volt",
+      "size": "10.5",
+      "price": "149.00",
+      "compareAtPrice": "170.00",
+      "inStock": true
+    },
+    {
+      "color": "Graphite / Volt",
+      "size": "11",
+      "price": "149.00",
+      "compareAtPrice": "170.00",
+      "inStock": true
+    },
+    {
+      "color": "Graphite / Volt",
+      "size": "12",
+      "price": "149.00",
+      "compareAtPrice": "170.00",
+      "inStock": true
+    },
+    {
+      "color": "Ocean Blue",
+      "size": "7",
+      "price": "149.00",
+      "compareAtPrice": "170.00",
+      "inStock": true
+    },
+    {
+      "color": "Ocean Blue",
+      "size": "7.5",
+      "price": "149.00",
+      "compareAtPrice": "170.00",
+      "inStock": true
+    },
+    {
+      "color": "Ocean Blue",
+      "size": "8",
+      "price": "149.00",
+      "compareAtPrice": "170.00",
+      "inStock": true
+    },
+    {
+      "color": "Ocean Blue",
+      "size": "8.5",
+      "price": "149.00",
+      "compareAtPrice": "170.00",
+      "inStock": true
+    },
+    {
+      "color": "Ocean Blue",
+      "size": "9",
+      "price": "149.00",
+      "compareAtPrice": "170.00",
+      "inStock": true
+    },
+    {
+      "color": "Ocean Blue",
+      "size": "9.5",
+      "price": "149.00",
+      "compareAtPrice": "170.00",
+      "inStock": true
+    },
+    {
+      "color": "Ocean Blue",
+      "size": "10",
+      "price": "149.00",
+      "compareAtPrice": "170.00",
+      "inStock": true
+    },
+    {
+      "color": "Ocean Blue",
+      "size": "10.5",
+      "price": "149.00",
+      "compareAtPrice": "170.00",
+      "inStock": true
+    },
+    {
+      "color": "Ocean Blue",
+      "size": "11",
+      "price": "149.00",
+      "compareAtPrice": "170.00",
+      "inStock": true
+    },
+    {
+      "color": "Ocean Blue",
+      "size": "12",
+      "price": "149.00",
+      "compareAtPrice": "170.00",
+      "inStock": true
+    }
+  ]
+}

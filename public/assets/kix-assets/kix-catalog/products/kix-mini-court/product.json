@@ -1,0 +1,236 @@
+{
+  "name": "Kix Mini Court",
+  "slug": "kix-mini-court",
+  "productType": "PHYSICAL",
+  "price": {
+    "amount": "69.00",
+    "currency": "USD"
+  },
+  "descriptionHtml": "<p>Big style, small sizes. The court classic, made for playgrounds and first days.</p><p>A hook-and-loop strap makes on and off easy for little hands.</p>",
+  "categories": [
+    "sports",
+    "kids",
+    "lifestyle"
+  ],
+  "options": {
+    "colors": [
+      {
+        "name": "Royal Purple",
+        "hex": "#5E35B1",
+        "photos": [
+          "photos/royal-purple.png"
+        ]
+      },
+      {
+        "name": "Sky Blue",
+        "hex": "#8EC5E8",
+        "photos": [
+          "photos/sky-blue.png"
+        ]
+      }
+    ],
+    "sizes": [
+      "1Y",
+      "2Y",
+      "3Y",
+      "4Y",
+      "5Y",
+      "6Y",
+      "7Y"
+    ],
+    "sizeOptionName": "Size"
+  },
+  "customTextFields": [
+    {
+      "title": "Design code",
+      "required": false,
+      "maxLength": 20
+    }
+  ],
+  "infoSections": [
+    {
+      "title": "Features",
+      "html": "<p>Leather and synthetic upper</p><p>Hook-and-loop strap closure</p><p>Cushioned insole</p><p>Rubber outsole</p>"
+    },
+    {
+      "title": "Materials",
+      "html": "<p>Upper: leather and synthetic. Sole: rubber.</p>"
+    },
+    {
+      "title": "Care",
+      "html": "<p>Wipe clean with a soft, damp cloth.</p>"
+    }
+  ],
+  "photos": [
+    {
+      "file": "photos/royal-purple.png",
+      "color": "Royal Purple",
+      "alt": "Kix Mini Court in Royal Purple",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1530436,
+      "main": true
+    },
+    {
+      "file": "photos/sky-blue.png",
+      "color": "Sky Blue",
+      "alt": "Kix Mini Court in Sky Blue",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 3147861,
+      "main": false
+    }
+  ],
+  "model": {
+    "file": "model.glb",
+    "bytes": 1982148,
+    "madeFromColor": "Sky Blue",
+    "rotateYDegrees": -135,
+    "zones": [
+      "upper",
+      "sole",
+      "accent"
+    ],
+    "parts": [
+      {
+        "mesh": "tripo_part_0",
+        "zone": "upper",
+        "label": "Upper"
+      },
+      {
+        "mesh": "tripo_part_1",
+        "zone": "sole",
+        "label": "Sole"
+      },
+      {
+        "mesh": "tripo_part_2",
+        "zone": "accent",
+        "label": "Lower strap"
+      },
+      {
+        "mesh": "tripo_part_3",
+        "zone": "accent",
+        "label": "Upper strap"
+      }
+    ],
+    "colorPresets": [
+      {
+        "color": "Royal Purple",
+        "zones": {
+          "accent": "#4330A0",
+          "sole": "#4330A0",
+          "upper": "#4330A0"
+        }
+      },
+      {
+        "color": "Sky Blue",
+        "zones": {
+          "accent": "#6DB3E3",
+          "sole": "#6DB3E3",
+          "upper": "#6DB3E3"
+        }
+      }
+    ],
+    "matchesLocal": true
+  },
+  "variants": [
+    {
+      "color": "Royal Purple",
+      "size": "1Y",
+      "price": "69.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Royal Purple",
+      "size": "2Y",
+      "price": "69.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Royal Purple",
+      "size": "3Y",
+      "price": "69.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Royal Purple",
+      "size": "4Y",
+      "price": "69.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Royal Purple",
+      "size": "5Y",
+      "price": "69.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Royal Purple",
+      "size": "6Y",
+      "price": "69.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Royal Purple",
+      "size": "7Y",
+      "price": "69.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Sky Blue",
+      "size": "1Y",
+      "price": "69.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Sky Blue",
+      "size": "2Y",
+      "price": "69.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Sky Blue",
+      "size": "3Y",
+      "price": "69.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Sky Blue",
+      "size": "4Y",
+      "price": "69.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Sky Blue",
+      "size": "5Y",
+      "price": "69.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Sky Blue",
+      "size": "6Y",
+      "price": "69.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Sky Blue",
+      "size": "7Y",
+      "price": "69.00",
+      "compareAtPrice": null,
+      "inStock": true
+    }
+  ]
+}

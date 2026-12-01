@@ -1,0 +1,410 @@
+{
+  "exportedAt": "2026-11-04T06:22:03.484Z",
+  "currency": "USD",
+  "products": [
+    {
+      "name": "Kix Circuit Trainer",
+      "slug": "kix-circuit-trainer",
+      "price": {
+        "amount": "99.00",
+        "currency": "USD"
+      },
+      "categories": [
+        "sports",
+        "training",
+        "women"
+      ],
+      "colors": [
+        "Cloud White",
+        "Coral Glow"
+      ],
+      "sizes": 10,
+      "photos": 2,
+      "model": "products/kix-circuit-trainer/model.glb",
+      "modelMb": 1.77,
+      "modelMatchesLocal": true
+    },
+    {
+      "name": "Kix Court 1 Retro",
+      "slug": "kix-court-1-retro",
+      "price": {
+        "amount": "229.00",
+        "currency": "USD"
+      },
+      "categories": [
+        "sports",
+        "lifestyle",
+        "men",
+        "new-arrivals"
+      ],
+      "colors": [
+        "Team Red / White",
+        "Black / Sail"
+      ],
+      "sizes": 10,
+      "photos": 2,
+      "model": "products/kix-court-1-retro/model.glb",
+      "modelMb": 2.17,
+      "modelMatchesLocal": true
+    },
+    {
+      "name": "Kix Drill TR",
+      "slug": "kix-drill-tr",
+      "price": {
+        "amount": "109.00",
+        "currency": "USD"
+      },
+      "categories": [
+        "sports",
+        "training",
+        "men"
+      ],
+      "colors": [
+        "Black / Blaze",
+        "Stone"
+      ],
+      "sizes": 10,
+      "photos": 2,
+      "model": "products/kix-drill-tr/model.glb",
+      "modelMb": 3.42,
+      "modelMatchesLocal": true
+    },
+    {
+      "name": "Kix Meridian Premium",
+      "slug": "kix-meridian-premium",
+      "price": {
+        "amount": "159.00",
+        "currency": "USD"
+      },
+      "categories": [
+        "sports",
+        "lifestyle",
+        "women",
+        "popular"
+      ],
+      "colors": [
+        "Sail / Black",
+        "White / Sage"
+      ],
+      "sizes": 10,
+      "photos": 2,
+      "model": "products/kix-meridian-premium/model.glb",
+      "modelMb": 2.23,
+      "modelMatchesLocal": true
+    },
+    {
+      "name": "Kix Mini Court",
+      "slug": "kix-mini-court",
+      "price": {
+        "amount": "69.00",
+        "currency": "USD"
+      },
+      "categories": [
+        "sports",
+        "kids",
+        "lifestyle"
+      ],
+      "colors": [
+        "Royal Purple",
+        "Sky Blue"
+      ],
+      "sizes": 7,
+      "photos": 2,
+      "model": "products/kix-mini-court/model.glb",
+      "modelMb": 1.89,
+      "modelMatchesLocal": true
+    },
+    {
+      "name": "Kix Nightshift High",
+      "slug": "kix-nightshift-high",
+      "price": {
+        "amount": "189.00",
+        "currency": "USD"
+      },
+      "categories": [
+        "sports",
+        "popular",
+        "men",
+        "basketball"
+      ],
+      "colors": [
+        "Black / White",
+        "Black / Crimson"
+      ],
+      "sizes": 10,
+      "photos": 2,
+      "model": "products/kix-nightshift-high/model.glb",
+      "modelMb": 1.9,
+      "modelMatchesLocal": true
+    },
+    {
+      "name": "Kix Orbit High",
+      "slug": "kix-orbit-high",
+      "price": {
+        "amount": "119.00",
+        "currency": "USD"
+      },
+      "categories": [
+        "sports",
+        "lifestyle",
+        "women",
+        "popular"
+      ],
+      "colors": [
+        "Grape / Teal",
+        "Petal Pink"
+      ],
+      "sizes": 10,
+      "photos": 2,
+      "model": "products/kix-orbit-high/model.glb",
+      "modelMb": 1.94,
+      "modelMatchesLocal": true
+    },
+    {
+      "name": "Kix Pacer 2",
+      "slug": "kix-pacer-2",
+      "price": {
+        "amount": "149.00",
+        "currency": "USD"
+      },
+      "categories": [
+        "sports",
+        "men",
+        "running"
+      ],
+      "colors": [
+        "Graphite / Volt",
+        "Ocean Blue"
+      ],
+      "sizes": 10,
+      "photos": 2,
+      "model": "products/kix-pacer-2/model.glb",
+      "modelMb": 4.53,
+      "modelMatchesLocal": true
+    },
+    {
+      "name": "Kix Sandlot Suede",
+      "slug": "kix-sandlot-suede",
+      "price": {
+        "amount": "119.00",
+        "currency": "USD"
+      },
+      "categories": [
+        "sports",
+        "popular",
+        "men",
+        "skate"
+      ],
+      "colors": [
+        "Wheat",
+        "Mocha"
+      ],
+      "sizes": 10,
+      "photos": 2,
+      "model": "products/kix-sandlot-suede/model.glb",
+      "modelMb": 2.21,
+      "modelMatchesLocal": true
+    },
+    {
+      "name": "Kix Strap High LX",
+      "slug": "kix-strap-high-lx",
+      "price": {
+        "amount": "179.00",
+        "currency": "USD"
+      },
+      "categories": [
+        "sports",
+        "skate",
+        "women",
+        "new-arrivals"
+      ],
+      "colors": [
+        "Berry / Pink Foam",
+        "Burgundy / Sail"
+      ],
+      "sizes": 10,
+      "photos": 2,
+      "model": "products/kix-strap-high-lx/model.glb",
+      "modelMb": 1.92,
+      "modelMatchesLocal": true
+    },
+    {
+      "name": "Kix Summit High",
+      "slug": "kix-summit-high",
+      "price": {
+        "amount": "139.00",
+        "currency": "USD"
+      },
+      "categories": [
+        "sports",
+        "men",
+        "new-arrivals",
+        "basketball"
+      ],
+      "colors": [
+        "Forest / Gum",
+        "Navy / Gum"
+      ],
+      "sizes": 10,
+      "photos": 2,
+      "model": "products/kix-summit-high/model.glb",
+      "modelMb": 2.99,
+      "modelMatchesLocal": true
+    },
+    {
+      "name": "Kix Tempo Run",
+      "slug": "kix-tempo-run",
+      "price": {
+        "amount": "139.00",
+        "currency": "USD"
+      },
+      "categories": [
+        "sports",
+        "running",
+        "women"
+      ],
+      "colors": [
+        "Silver / Sky",
+        "Lavender Mist"
+      ],
+      "sizes": 10,
+      "photos": 2,
+      "model": "products/kix-tempo-run/model.glb",
+      "modelMb": 1.93,
+      "modelMatchesLocal": true
+    }
+  ],
+  "categories": [
+    {
+      "name": "Kids",
+      "slug": "kids",
+      "parent": null,
+      "image": null,
+      "products": [
+        "kix-mini-court"
+      ]
+    },
+    {
+      "name": "Men",
+      "slug": "men",
+      "parent": null,
+      "image": null,
+      "products": [
+        "kix-court-1-retro",
+        "kix-drill-tr",
+        "kix-nightshift-high",
+        "kix-pacer-2",
+        "kix-sandlot-suede",
+        "kix-summit-high"
+      ]
+    },
+    {
+      "name": "New Arrivals",
+      "slug": "new-arrivals",
+      "parent": null,
+      "image": null,
+      "products": [
+        "kix-court-1-retro",
+        "kix-strap-high-lx",
+        "kix-summit-high"
+      ]
+    },
+    {
+      "name": "Popular",
+      "slug": "popular",
+      "parent": null,
+      "image": null,
+      "products": [
+        "kix-meridian-premium",
+        "kix-nightshift-high",
+        "kix-orbit-high",
+        "kix-sandlot-suede"
+      ]
+    },
+    {
+      "name": "Sports",
+      "slug": "sports",
+      "parent": null,
+      "image": null,
+      "products": [
+        "kix-circuit-trainer",
+        "kix-court-1-retro",
+        "kix-drill-tr",
+        "kix-meridian-premium",
+        "kix-mini-court",
+        "kix-nightshift-high",
+        "kix-orbit-high",
+        "kix-pacer-2",
+        "kix-sandlot-suede",
+        "kix-strap-high-lx",
+        "kix-summit-high",
+        "kix-tempo-run"
+      ]
+    },
+    {
+      "name": "Women",
+      "slug": "women",
+      "parent": null,
+      "image": null,
+      "products": [
+        "kix-circuit-trainer",
+        "kix-meridian-premium",
+        "kix-orbit-high",
+        "kix-strap-high-lx",
+        "kix-tempo-run"
+      ]
+    },
+    {
+      "name": "Basketball",
+      "slug": "basketball",
+      "parent": "sports",
+      "image": "categories/basketball.png",
+      "products": [
+        "kix-nightshift-high",
+        "kix-summit-high"
+      ]
+    },
+    {
+      "name": "Lifestyle",
+      "slug": "lifestyle",
+      "parent": "sports",
+      "image": "categories/lifestyle.png",
+      "products": [
+        "kix-court-1-retro",
+        "kix-meridian-premium",
+        "kix-mini-court",
+        "kix-orbit-high"
+      ]
+    },
+    {
+      "name": "Running",
+      "slug": "running",
+      "parent": "sports",
+      "image": "categories/running.png",
+      "products": [
+        "kix-pacer-2",
+        "kix-tempo-run"
+      ]
+    },
+    {
+      "name": "Skate",
+      "slug": "skate",
+      "parent": "sports",
+      "image": "categories/skate.png",
+      "products": [
+        "kix-sandlot-suede",
+        "kix-strap-high-lx"
+      ]
+    },
+    {
+      "name": "Training",
+      "slug": "training",
+      "parent": "sports",
+      "image": "categories/training.png",
+      "products": [
+        "kix-circuit-trainer",
+        "kix-drill-tr"
+      ]
+    }
+  ]
+}

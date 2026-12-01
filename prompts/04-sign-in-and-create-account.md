@@ -60,12 +60,13 @@ Shoppers can open `/login` and `/create-account` and see finished pages laid out
   | `OWNER_APPROVAL_REQUIRED` | both | Info alert: "Your account is awaiting approval." |
   | `SUCCESS` with `redirectUrl` | both | Nothing new: the form stays busy and is never re-enabled while the browser navigates. |
   | `SUCCESS` without `redirectUrl` | both | `location.assign(returnTo)`, form stays busy. |
+
 - **Validation rules and copy:**
 
   | Field | Rule | Message |
   | --- | --- | --- |
   | Email (both) | required | "Enter your email address." |
-  | Email (both) | valid format (`input.validity.typeMismatch`) | "Enter a valid email address, like name@example.com." |
+  | Email (both) | valid format (`input.validity.typeMismatch`) | "Enter a valid email address, like <name@example.com>." |
   | Password (sign in) | required | "Enter your password." |
   | First name | required, trimmed | "Enter your first name." |
   | Last name | required, trimmed | "Enter your last name." |
@@ -113,7 +114,7 @@ Shoppers can open `/login` and `/create-account` and see finished pages laid out
 
 ### Data flow
 
-```
+```astro
 login.astro / create-account.astro  (SSR markup, no data)
   └─ <script> imports src/scripts/auth-form.ts
         validate → setBusy → mock-auth.login/register → render LoginResult
@@ -307,14 +308,17 @@ None. No new npm packages. Nothing is sent or stored.
 ## Result
 
 **What shipped.** `/login` and `/create-account` are built from the two designs with our primitives:
+
 - the site header, a photo panel with the tagline, and the form card;
 - a stacked layout on phones (a sand band, then the form).
 
 Every submit goes through `src/data/mock-auth.ts`, which matches the kit's `member-store.ts` signatures and `LoginResult` shape (the reviewer confirmed it field for field).
+
 - The live result is the notice "Accounts open soon. Nothing was sent or saved."
 - In dev, reserved `@example.com` addresses exercise every branch. The build contains none of them (grepped).
 
 New primitives:
+
 - `PasswordField`, `Checkbox`, `Divider`, `FormAlert`, `FormCard`, `GoogleMark`.
 - `TextField` gained a visible label, an `lg` size and an error line.
 - `Button` gained `type`, `attrs`, a `form` size and a busy spinner.
@@ -322,6 +326,7 @@ New primitives:
 New tokens: `--color-error`, `--color-error-surface`, `--ds-motion-spin`. The header account icon points to `/login`.
 
 **Verification.**
+
 - `npm run check`: 0 errors, 0 warnings, 0 hints. `npm run build`: passes.
 - A DevTools-protocol script with real typing, Tab and clicks passed 64 of 64 checks:
   - every validation message and the focus moves;
@@ -337,6 +342,7 @@ New tokens: `--color-error`, `--color-error-surface`, `--ds-motion-spin`. The he
 - `/` is pixel-identical to its pre-change baseline at both widths. `/design-system` changed only by dev-toolbar and image-load noise.
 
 **How it differed from the plan, and why.**
+
 - **Create-account photo.** 7588166 (a ladder) put jeans behind the headline, so the page uses 7588168 (the same series, a stool), credited in `SOURCES.md`.
 - **Tuned in the visual pass (estimates from the images):**
   - Card title: `clamp(40px, 3.2vw, 46px)` (plan 52px; the design measures about 46px).
@@ -355,6 +361,7 @@ New tokens: `--color-error`, `--color-error-surface`, `--ds-motion-spin`. The he
 - **Plan review:** the plan reviewer's 15 findings were applied before approval (see Decisions).
 
 **Still intentionally different from the designs:**
+
 - stock photos;
 - no Remember me;
 - the Eye icon while hidden on both pages;
@@ -365,6 +372,7 @@ New tokens: `--color-error`, `--color-error-surface`, `--ds-motion-spin`. The he
 - no nav item is bolded.
 
 **For the wiring plan:**
+
 - Swap the two imports named in `mock-auth.ts`.
 - Save first and last name after signup.
 - Build the verification-code step.
@@ -374,6 +382,7 @@ New tokens: `--color-error`, `--color-error-surface`, `--ds-motion-spin`. The he
 - Confirm Wix's password policy against our 8-character minimum.
 
 **Lessons.**
+
 - Check new primitives in a real `<button>`: the home page used only links, so the `.site button` specificity bug stayed hidden.
 - Tailwind preflight removes link underlines, so any link the design underlines must set `text-decoration`.
 - A field error that holds a link must not be re-validated on blur.

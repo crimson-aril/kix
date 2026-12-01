@@ -27,6 +27,7 @@ Status: approved
 ## Decisions
 
 **Answered by you:**
+
 - **Design code: a short color code.** It's `KIX-` plus four characters, one per zone in `ZONES` order (upper, sole, laces, accent):
   - `0`–`9`, `A`–`F`: the `PALETTE` color at that index (`0` White … `D` Navy … `F` Grape).
   - `S`: the stock color, meaning that zone's color in the preset of the line's Color.
@@ -51,6 +52,7 @@ Status: approved
   - I mark it paid as admin with Add Payments (`POST https://www.wixapis.com/ecom/v1/payments/orders/{orderId}/add-payment`, one payment with `amount` = the order total and `regularPaymentDetails.offlinePayment: true`). Wix then recalculates `paymentStatus` asynchronously. If that leaves it unpaid, you press Mark as Paid on the order in the dashboard.
 
 **Design code field (wix-manage).**
+
 - Every one of the 12 Kix sneakers gets one Catalog V3 free-text modifier: `{ name: "Design code", mandatory: false, modifierRenderType: "FREE_TEXT", freeTextSettings: { title: "Design code", maxCharCount: 20 } }`. That's the seed's `buildModifiers` shape.
 - It's added with Update Product (`PATCH /stores/v3/products/{id}`). The PATCH sends the product's `revision` and its whole existing `modifiers` array plus this one, following the recipe's full-array rule.
 - `mandatory: false` keeps stock adds working, and the kit's `useProductDetail` already sends a filled free-text modifier as `customTextFields[freeTextSettings.key]`.
@@ -58,6 +60,7 @@ Status: approved
 - The script is `.seed/design-code.mjs` (git-ignored, like `info-sections.mjs`). It runs locally on the CLI site token, is idempotent (it skips a product that already has a modifier titled "Design code"), and takes `--only <slug>` for the spike.
 
 **Product page (plan 12's island).**
+
 - **"Customized" for the cart** means `design.override !== null` and the code of `design.shown` is custom. `override`, not `custom`, catches a loaded design whose stock color can't be picked, even after Reset, since its own colors are still on show.
 - **Picking the Color already on show no longer starts over.** Today `select()` calls `design.startOver()` whenever `override` is set (`ProductView.tsx:63-67`), so a shopper who customizes before choosing a Color, then presses Add to Cart and is sent to the Color group, loses the design. The fix: skip `startOver()` when the picked `choiceId` equals `design.base.choiceId` and the design has no own base (`baseOverride`).
 - **Add to Cart while customized** needs a picked Color (the kit already blocks the add without one). It computes the code from `design.shown` against the **selected** Color's preset, calls `d.setModifier(designKey, code)`, then `d.add()`. A stock add first clears the field (`setModifier(designKey, '')`), so the kit sends nothing.
@@ -77,6 +80,7 @@ Status: approved
   - **A Color name that doesn't match:** a code with no `S` decodes against nothing and still opens. A code with an `S` shows "doesn't fit". Both params leave the URL once read. An invalid code, or a part the model doesn't have, shows the frame note "This design code doesn't fit this sneaker." With no model row, it shows plan 12's "3D isn't available…" note. It runs after mount, beside plan 12's `?design=` handling.
 
 **Cart page (the design).**
+
 - Built on the kit's `useCart` in a `CartView` React island (`client:only="react"`, server fallback = skeleton). No cart logic is rewritten. Quantity, remove and coupon call the hook, and errors show `cart.error`.
 - **Checkout** uses a new `checkoutUrlWithReturn()` in `src/wix/storefront/checkout.ts`. The kit's `checkoutUrl()` hard-codes both callbacks to `/` and says never to edit it.
   - The new function copies its body exactly (same `getCurrentCart` → `assertCheckoutable` → `createRedirectSession({ ecomCheckout: { checkoutId } })` sequence, the same `cart-core.ts` helpers). Only `callbacks` change: `thankYouPageUrl: ${origin}/thank-you` (Wix appends `orderId`) and `postFlowUrl: ${origin}/cart`.
@@ -103,6 +107,7 @@ Status: approved
 - **Header:** no nav item is current on `/cart`. The bag count stays live.
 
 **Thank-you page.** There's no design, so it uses design-system primitives. `/thank-you` renders a `ThankYouView` island (`client:only`) that reads `?orderId` and calls `fetchOrder(orderId)`, which is `orders.getOrder` under the shopper's own ambient session. The docs say a visitor or member gets only orders they placed.
+
 - **Shows:** "Thank you" (`ui-page-title`), "Order #10023 is in.", a payment-status badge, the lines (photo, name, color, size, design code with its 3D link, quantity and price), the total, and buttons "Keep shopping" (`/shop`) and, for members, "See your orders" (`/account#orders-title`).
 - **Unreadable or missing order:** "Thank you. Your order is in. Your confirmation has the details." plus Keep shopping. It's logged with `captureError(…, 'order_load')`.
 - It calls `refreshCart()` so the bag count drops to 0.
@@ -110,11 +115,13 @@ Status: approved
 - The page sends the headers `X-Robots-Tag: noindex` and `Cache-Control: private, no-store` (set in `thank-you.astro`; SiteLayout has no noindex prop).
 
 **Order IDs (found in step 8, decided by you).** Wix returns an order to **any** visitor holding its ID. A fresh anonymous token got the member's order #10001 with HTTP 200, while Search Orders was denied. Wix's docs say otherwise. So order IDs are treated as keys:
+
 - `/thank-you` reads `?orderId` once, removes it from the address bar, and keeps it in `sessionStorage` for a reload.
 - `PostHog.astro` masks `orderId` in URLs and referrers, as it does `q`.
 - `order_completed` and `order_paid` send `order_number`, not `order_id`. A guest's `order_paid` distinct ID is `order_<number>`.
 
 **Account orders.** An **Orders** card (`FormCard`, heading id `orders-title`, full width) sits above Saved Designs.
+
 - **Read** on the server by `src/wix/storefront/member-orders.ts` (server-only):
   - First try `orders.searchOrders` as the member, unelevated.
   - If step 1 shows that's refused, use `auth.elevate(orders.searchOrders)`. That runs only after `fetchCurrentMember()` returned the member, and filters `buyerInfo.memberId $eq member.id`, so the caller check is the filter (AGENTS elevate rule).
@@ -128,12 +135,13 @@ Status: approved
 - **Error:** "We couldn't load your orders. Refresh to try again." with `data-orders-error`, reported in the browser as `order_list`.
 
 **Paid-order event (wix-app).**
+
 - **Files:** a backend event extension scaffolded with `npm run generate` (`wix generate`, `extensionType: EVENT`, folder `order-paid`):
   - `src/extensions/backend/events/order-paid/order-paid.extension.ts`
   - `order-paid.ts`
   - the registration in `src/extensions.ts`.
 - **Handler:** `orders.onOrderPaymentStatusUpdated`. It sends only when `order.paymentStatus === 'PAID'` and `previousPaymentStatus !== 'PAID'`. `onOrderApproved` also fires for unpaid offline orders.
-- **The request:** one POST to PostHog's capture API (`${PUBLIC_POSTHOG_HOST}/i/v0/e/`; shape confirmed against https://posthog.com/docs/api/capture at build). The body:
+- **The request:** one POST to PostHog's capture API (`${PUBLIC_POSTHOG_HOST}/i/v0/e/`; shape confirmed against [posthog capture api](https://posthog.com/docs/api/capture ) at build). The body:
   - `api_key`: the public project token, so no new secret.
   - `event: 'order_paid'`.
   - `uuid`: the Wix event's `metadata._id`, so a redelivery is deduplicated.
@@ -147,6 +155,7 @@ Status: approved
 - **App permission:** the event and the elevated search need `SCOPE.DC-STORES.READ-ORDERS` on the app whose ID is in `wix.config.json`. `wix.config.json` doesn't list scopes, so you check it, and add it if missing, in the app dashboard: `https://manage.wix.com/apps/<appId>/home` → Develop → Permissions, then re-approve on the site. That happens before step 9 when spike 1c shows elevation is needed, else before step 10.
 
 **Analytics (catalog additions; no codes typed by shoppers, no coupon text, no personal data):**
+
 - `product_added_to_cart` gains `customized: boolean`.
 - `design_code_opened { product_id }` (`?code=` link).
 - `cart_quantity_changed {}`, `cart_line_removed {}`.
@@ -158,6 +167,7 @@ Status: approved
 - `ErrorArea` gains `cart_update`, `checkout`, `order_load`, `order_list`, `design_code`.
 
 **Phone layout (≤ the existing phone breakpoint):**
+
 - Page inset 16px. The title is 44px. "Continue shopping" moves under the count.
 - **Each line is a 2-column grid:** a 112×100 image, then name, color, size, price and was-price stacked. The stepper and Remove row spans the full width under them.
 - The summary and promo cards are full width, below the lines. Checkout isn't sticky.
@@ -169,17 +179,17 @@ Status: approved
 - **Read:** `AGENTS.md`; plans 09 and 12; `src/wix/storefront/{cart,cart-core,cart-store,catalog-core,product-detail-store,types}.ts`, `src/hooks/storefront/{useCart,useDesign}.ts`, `ProductView.tsx`, `BagButton.tsx`, `CartDrawer.tsx` (line status copy), `ProductCard.astro`, `src/pages/{account,products/[slug]}.astro`, `src/wix/models/{palette,presets}.ts`, `analytics.ts`, `PostHog.astro`, `global.css` (tokens, `ui-quantity`, `ui-form-card`, `ui-perk-card`, `ui-page-title`, `ui-badge--*`), `site.css`, `.seed/info-sections.mjs`, `scripts/models/models.mjs` (`wix()` token).
 - **Skills:** `wix-headless-kit` and the storefront `INSTRUCTIONS.md` (cart contracts, hard rules: totals from the estimate, shipping and tax at checkout, checkout only through the cart's redirect session), `wix-manage` (stores update recipe, coupon recipe), `wix-app` (backend events), `wix-docs`.
 - **Wix docs** (installed `@wix/ecom` 1.0.2623, `@wix/redirects` 1.0.132, `@wix/astro` 3.1.0, `@wix/cli` 1.2.2):
-  - Create Redirect Session (`thankYouPageUrl` gets `orderId`; `postFlowUrl`): https://dev.wix.com/docs/api-reference/business-management/headless/redirects/create-redirect-session.md
-  - Allowed redirect domains: https://dev.wix.com/docs/go-headless/authentication/setup/allow-redirect-uris-and-domains.md
-  - Get Order (member or visitor gets only their own): https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/orders/orders/get-order.md
-  - Search Orders (`buyerInfo.memberId`, `_createdDate`): https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/orders/orders/search-orders.md
-  - Elevate in Astro: https://dev.wix.com/docs/go-headless/authentication/admin/elevate-api-call-permissions-with-the-astro-integration.md
-  - Payment Status Updated event: https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/orders/orders/payment-status-updated.md
-  - Event extension files: https://dev.wix.com/docs/go-headless/wix-managed-headless/full-integration-astro/extensions/backend/events/event-extension-files-and-code.md
-  - Backend extension limits: https://dev.wix.com/docs/go-headless/wix-managed-headless/full-integration-astro/extensions/backend/about-backend-extensions.md
-  - Catalog V3 free-text `customTextFields`: https://dev.wix.com/docs/api-reference/business-solutions/stores/catalog-v3/e-commerce-integration.md
-  - Update Product: https://dev.wix.com/docs/api-reference/business-solutions/stores/catalog-v3/products-v3/update-product.md
-  - Add Payments: https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/orders/order-transactions/add-payments.md
+- Create Redirect Session (`thankYouPageUrl` gets `orderId`; `postFlowUrl`): [Create Redirect Session](https://dev.wix.com/docs/api-reference/business-management/headless/redirects/create-redirect-session.md)
+- Allowed redirect domains: [Allow Redirect URIs and Domains](https://dev.wix.com/docs/go-headless/authentication/setup/allow-redirect-uris-and-domains.md)
+- Get Order (member or visitor gets only their own): [Get Order](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/orders/orders/get-order.md)
+- Search Orders (`buyerInfo.memberId`, `_createdDate`): [Search Orders](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/orders/orders/search-orders.md)
+- Elevate in Astro: [Elevate API Call Permissions with the Astro Integration](https://dev.wix.com/docs/go-headless/authentication/admin/elevate-api-call-permissions-with-the-astro-integration.md)
+- [Payment Status Updated event](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/orders/orders/payment-status-updated.md)
+- [Event Extension Files and Code](https://dev.wix.com/docs/go-headless/wix-managed-headless/full-integration-astro/extensions/backend/events/event-extension-files-and-code.md)
+- [About Backend Extension limits](https://dev.wix.com/docs/go-headless/wix-managed-headless/full-integration-astro/extensions/backend/about-backend-extensions.md)
+- Catalog V3 free-text `customTextFields`: [Catalog V3 E-commerce Integration](https://dev.wix.com/docs/api-reference/business-solutions/stores/catalog-v3/e-commerce-integration.md)
+- [Update Product](https://dev.wix.com/docs/api-reference/business-solutions/stores/catalog-v3/products-v3/update-product.md)
+- [Add Payments](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/orders/order-transactions/add-payments.md)
 - **Design:** the cart image. Its canvas is 1024px wide, and its content (x 57–992) maps to the header bar's 1310px content box at 1440, so **×1.41**. Every size below is that estimate, tuned in step 11.
 
 ## Approach
@@ -191,6 +201,7 @@ Status: approved
 **Grid:** `.cart` has columns `minmax(0, 742fr) minmax(0, 516fr)` with a 56px gap.
 
 **Left column:**
+
 - **Heading:** "YOUR CART" in a new `ui-page-title--lg` (display, 700, `clamp(44px, 5.6vw, 80px)`, line-height .95).
 - **Count:** "3 ITEMS" (`cart__count`: display 600, `clamp(20px, 2.1vw, 30px)`, uppercase, `--color-text-secondary`, 8px below). "1 ITEM" when singular.
 - **Lines** start 48px below the count. Each line is a `ui-cart-line`:
@@ -205,11 +216,12 @@ Status: approved
     - Design row (custom lines): 16px, secondary, with the "See it in 3D" link underlined.
     - Bottom row (`margin-top: auto`): the stepper on the left and Remove on the right.
   - **Stepper:** a new `ui-quantity--cart` variant at 180×60 (three 60px cells), with `--color-muted-fill` minus and plus cells.
-    - Labels: "Decrease quantity of <name>" and "Increase…". The output is `aria-live="polite"`.
+    - Labels: "Decrease quantity of name" and "Increase…". The output is `aria-live="polite"`.
     - Minus is disabled at 1. Plus is disabled at `availableQuantity`.
-  - **Remove:** `ui-text-button` with no underline, lucide `Trash2` at 20px plus "Remove" (display 500, 20px), and `aria-label` "Remove <name>".
+  - **Remove:** `ui-text-button` with no underline, lucide `Trash2` at 20px plus "Remove" (display 500, 20px), and `aria-label` "Remove name".
 
 **Right column:**
+
 - **Continue shopping:** right-aligned at the top, display 600 20px uppercase secondary, plus `ArrowRight` 20px, linking to `/shop`.
 - The cards start about 40px below it.
 - **Order summary card:** `ui-form-card` look (white, border, `--radius-lg`, panel shadow), padding 36px.
@@ -227,6 +239,7 @@ Status: approved
 **Recommendations:** `SectionHeading` "You Might Also Like" (compact, with View all), then a 4-column grid with the `pdp__related-grid` gaps. Margin-top is `--site-section-gap`.
 
 **New primitives** (`global.css`; existing tokens, no new colors):
+
 - `ui-page-title--lg`
 - `ui-cart-line` (and `__media`, `__body`, `__top`, `__name`, `__price`, `__meta`, `__design`, `__actions`, `__status`)
 - `ui-quantity--cart`
@@ -237,6 +250,7 @@ Status: approved
 **Proposed size additions:** none as tokens, since font sizes and paddings live in the primitives today, as `ui-page-title` does.
 
 ### Data and modules
+
 - `src/wix/models/design-code.ts` (client-safe):
   - `encodeDesignCode(shown, stockZones, zonesOnModel): string | null`. Null means a zone can't be encoded.
   - `decodeDesignCode(code, stockZones, zonesOnModel): ZoneColors | null`.
@@ -257,6 +271,7 @@ Status: approved
 - `src/wix/storefront/member-orders.ts` (server-only; imports `auth` from `@wix/essentials` only if the elevated path is needed): `fetchMemberOrders(memberId, limit)`.
 
 ### Sub-requests
+
 - `/cart`: 4 (`fetchCategories` 2 plus one product list 2), to find `popular` and read it. If the categories call fails, the section is hidden.
 - `/thank-you`: 0 on the server. The browser makes 1 slug query.
 - `/account`: from 2 to 4 (member, then designs and orders in parallel, then one slug query for the orders' products).
@@ -321,7 +336,7 @@ Status: approved
   - one `order_paid` with `revenue` equal to the order total, `currency`, and `distinct_id` = the member ID is in PostHog. You see it in Activity, since the MCP is unauthorized. The delivery shows in the app dashboard's Webhooks → Logs;
   - a second payment-status update sends nothing. To trigger one, a second test order is placed and left unpaid, then marked paid twice: Add Payments for half the total (PARTIALLY_PAID, no event), then for the rest (PAID, one event).)
 
-  Released 2026-11-04 together with plan 14: https://my-site-1-sujata03-0908.wix-site-host.com (`/cart` and `/thank-you` 200, `private, no-store`). Open: the test order and the `order_paid` checks.
+  Released 2026-11-04 together with plan 14: (`/cart` and `/thank-you` 200, `private, no-store`). Open: the test order and the `order_paid` checks.
 - [ ] 14. **Review.** A reviewer subagent compares the work with this plan; fix real gaps.
 - [ ] 15. **Close out.** Write the Result, set `Status: done`, update the index, and propose AGENTS.md edits:
   - "Who owns what": cart page, checkout return, the Design code field and format, orders, the event extension and the server analytics door.

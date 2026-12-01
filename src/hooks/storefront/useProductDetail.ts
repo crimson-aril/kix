@@ -14,22 +14,42 @@ import {
   type ProductDetailStoreOptions,
 } from "../../wix/storefront/product-detail-store";
 
-export { ONE_TIME_PLAN, type OptionGroupView, type PlanView } from "../../wix/storefront/product-detail-store";
+export {
+  ONE_TIME_PLAN,
+  type OptionGroupView,
+  type PlanView,
+} from "../../wix/storefront/product-detail-store";
 
 export type UseProductDetailOptions = ProductDetailStoreOptions;
 
 export type UseProductDetail = ProductDetailState &
-  Pick<ProductDetailStore, "selectOption" | "setModifier" | "setQuantity" | "selectPlan" | "add" | "notify">;
+  Pick<
+    ProductDetailStore,
+    | "selectOption"
+    | "setModifier"
+    | "setQuantity"
+    | "selectPlan"
+    | "add"
+    | "notify"
+  >;
 
-export function useProductDetail({ initial, slug }: UseProductDetailOptions): UseProductDetail {
+export function useProductDetail({
+  initial,
+  slug,
+}: UseProductDetailOptions): UseProductDetail {
   const ref = useRef<{ slug?: string; store: ProductDetailStore } | null>(null);
-  if (!ref.current || ref.current.slug !== slug) ref.current = { slug, store: createProductDetailStore({ initial, slug }) };
+  if (!ref.current || ref.current.slug !== slug)
+    ref.current = { slug, store: createProductDetailStore({ initial, slug }) };
   const store = ref.current.store;
   useEffect(() => {
     store.start();
     return () => store.stop();
   }, [store]);
-  const state = useSyncExternalStore(store.subscribe, store.getState, store.getState);
+  const state = useSyncExternalStore(
+    store.subscribe,
+    store.getState,
+    store.getState,
+  );
   return {
     ...state,
     selectOption: store.selectOption,

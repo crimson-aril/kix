@@ -1,0 +1,101 @@
+---
+// Order Status page (/account/orders, plan 16): shares OrderList.astro with /account.
+// Signed-in members see their recent Wix orders with design codes; signed-out visitors
+// get a clear sign-in prompt and guest confirmation-link guidance.
+import { ArrowRight } from "@lucide/astro";
+import OrderList from "../../components/OrderList.astro";
+import Button from "../../components/ui/Button.astro";
+import FormCard from "../../components/ui/FormCard.astro";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { fetchCurrentMember } from "../../wix/members/members";
+import { fetchMemberOrders } from "../../wix/storefront/member-orders";
+import type { OrderSummary } from "../../wix/storefront/orders";
+
+Astro.response.headers.set("Cache-Control", "private, no-store");
+Astro.response.headers.set("X-Robots-Tag", "noindex");
+
+const member = await fetchCurrentMember();
+let orders: OrderSummary[] = [];
+let ordersFailed = false;
+if (member) {
+  try {
+    orders = await fetchMemberOrders(member.id, 10);
+  } catch (error) {
+    ordersFailed = true;
+    console.error("[account/orders] orders read failed", error);
+  }
+}
+---
+
+<SiteLayout
+  title="Order Status · Kix"
+  description="Check your Kix order status, payment details and custom design codes."
+>
+  <div class="editorial">
+    <nav class="ui-breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/account">Account</a></li>
+        <li aria-current="page">Order Status</li>
+      </ol>
+    </nav>
+
+    <div class="orders-page__head">
+      <header class="editorial__head">
+        <h1 class="ui-page-title">Order Status</h1>
+        <p class="ui-lead">
+          {member
+            ? "Track payment status, items and 3D custom design codes from your recent orders."
+            : "Sign in to your Kix account to review your orders and reopen custom designs in 3D."}
+        </p>
+      </header>
+      {member && (
+        <a class="ui-arrow-link" href="/account">
+          Back to Account
+          <ArrowRight aria-hidden="true" />
+        </a>
+      )}
+    </div>
+
+    <div class="editorial__section">
+      {member ? (
+        <FormCard title="Recent Orders" level={2}>
+          <OrderList orders={orders} failed={ordersFailed} />
+        </FormCard>
+      ) : (
+        <FormCard title="Sign In to View Orders" level={2}>
+          <div class="ui-prose">
+            <p>
+              Orders placed while signed in appear automatically in your Kix
+              account with live payment status and design links.
+            </p>
+            <div class="editorial__actions">
+              <Button
+                href="/login?returnTo=%2Faccount%2Forders"
+                size="lg"
+                label="Sign In"
+              />
+              <Button
+                href="/shop"
+                variant="secondary"
+                size="lg"
+                label="Shop Sneakers"
+              />
+            </div>
+            <p class="ui-note-box">
+              Checked out as a guest? Open the link from your order confirmation
+              email, or review our <a href="/help/shipping">Shipping</a> and{" "}
+              <a href="/help/returns">Returns</a> pages in the Help Center.
+            </p>
+          </div>
+        </FormCard>
+      )}
+    </div>
+  </div>
+</SiteLayout>
+
+<script>
+  import { initOrders } from "../../scripts/orders";
+  const orders = document.querySelector<HTMLElement>("[data-orders]");
+  if (orders) initOrders(orders);
+</script>

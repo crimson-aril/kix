@@ -23,7 +23,14 @@
 //
 // One store per mounted listing (a page can hold a shop and a featured rail): createShopStore(),
 // not a singleton. The cart store is a singleton because the cart is one per visitor.
-import { CATALOG_SORTS, fetchCategories, fetchFacetData, searchCatalog, type CatalogSort, type FacetSelection } from "./catalog";
+import {
+  CATALOG_SORTS,
+  fetchCategories,
+  fetchFacetData,
+  searchCatalog,
+  type CatalogSort,
+  type FacetSelection,
+} from "./catalog";
 import { expandFacetChoiceIds } from "./catalog-core";
 import type { Category, Facet, PriceRange, ProductSummary } from "./types";
 
@@ -101,18 +108,38 @@ interface SelectedChoice {
   choiceId: string;
 }
 
-const URL_KEYS = { sort: "sort", min: "min", max: "max", stock: "stock", q: "q", choice: "choice", category: "category" } as const;
+const URL_KEYS = {
+  sort: "sort",
+  min: "min",
+  max: "max",
+  stock: "stock",
+  q: "q",
+  choice: "choice",
+  category: "category",
+} as const;
 
 // choice=<kind>:<facetId>:<choiceId>; a bare choice id (an older link) counts as an option pick.
-const encodeChoice = (s: SelectedChoice): string => `${s.kind}:${s.facetId}:${s.choiceId}`;
+const encodeChoice = (s: SelectedChoice): string =>
+  `${s.kind}:${s.facetId}:${s.choiceId}`;
 function decodeChoice(token: string): SelectedChoice | null {
   const parts = token.split(":");
-  if (parts.length === 3 && (parts[0] === "option" || parts[0] === "modifier") && parts[2]) return { kind: parts[0], facetId: parts[1], choiceId: parts[2] };
-  if (parts.length === 1 && parts[0]) return { kind: "option", facetId: "", choiceId: parts[0] };
+  if (
+    parts.length === 3 &&
+    (parts[0] === "option" || parts[0] === "modifier") &&
+    parts[2]
+  )
+    return { kind: parts[0], facetId: parts[1], choiceId: parts[2] };
+  if (parts.length === 1 && parts[0])
+    return { kind: "option", facetId: "", choiceId: parts[0] };
   return null;
 }
 
-function readUrlState(): { sort?: CatalogSort; filters: ShopFilters; selected: SelectedChoice[]; categoryId?: string | null } | null {
+function readUrlState(): {
+  sort?: CatalogSort;
+  filters: ShopFilters;
+  selected: SelectedChoice[];
+  categoryId?: string | null;
+} | null {
   if (typeof window === "undefined") return null;
   const p = new URLSearchParams(window.location.search);
   const sort = p.get(URL_KEYS.sort);
@@ -124,28 +151,52 @@ function readUrlState(): { sort?: CatalogSort; filters: ShopFilters; selected: S
   return {
     sort: sort && sort in CATALOG_SORTS ? (sort as CatalogSort) : undefined,
     filters,
-    selected: p.getAll(URL_KEYS.choice).map(decodeChoice).filter((s): s is SelectedChoice => s !== null),
+    selected: p
+      .getAll(URL_KEYS.choice)
+      .map(decodeChoice)
+      .filter((s): s is SelectedChoice => s !== null),
     categoryId: p.has(URL_KEYS.category) ? p.get(URL_KEYS.category) : undefined,
   };
 }
 
-function writeUrlState(s: { sort: CatalogSort; filters: ShopFilters; selected: SelectedChoice[]; activeCategoryId: string | null }, initialCategoryId: string | null): void {
+function writeUrlState(
+  s: {
+    sort: CatalogSort;
+    filters: ShopFilters;
+    selected: SelectedChoice[];
+    activeCategoryId: string | null;
+  },
+  initialCategoryId: string | null,
+): void {
   if (typeof window === "undefined") return;
   const p = new URLSearchParams(window.location.search);
   for (const k of Object.values(URL_KEYS)) p.delete(k);
   if (s.sort !== "featured") p.set(URL_KEYS.sort, s.sort);
-  if (s.filters.minPrice != null && s.filters.minPrice !== "") p.set(URL_KEYS.min, String(s.filters.minPrice));
-  if (s.filters.maxPrice != null && s.filters.maxPrice !== "") p.set(URL_KEYS.max, String(s.filters.maxPrice));
+  if (s.filters.minPrice != null && s.filters.minPrice !== "")
+    p.set(URL_KEYS.min, String(s.filters.minPrice));
+  if (s.filters.maxPrice != null && s.filters.maxPrice !== "")
+    p.set(URL_KEYS.max, String(s.filters.maxPrice));
   if (s.filters.inStockOnly) p.set(URL_KEYS.stock, "1");
   if (s.filters.search?.trim()) p.set(URL_KEYS.q, s.filters.search.trim());
   for (const c of s.selected) p.append(URL_KEYS.choice, encodeChoice(c));
-  if (s.activeCategoryId !== initialCategoryId) p.set(URL_KEYS.category, s.activeCategoryId ?? "");
+  if (s.activeCategoryId !== initialCategoryId)
+    p.set(URL_KEYS.category, s.activeCategoryId ?? "");
   const qs = p.toString();
   const next = `${window.location.pathname}${qs ? `?${qs}` : ""}${window.location.hash}`;
-  if (next !== `${window.location.pathname}${window.location.search}${window.location.hash}`) window.history.replaceState(window.history.state, "", next);
+  if (
+    next !==
+    `${window.location.pathname}${window.location.search}${window.location.hash}`
+  )
+    window.history.replaceState(window.history.state, "", next);
 }
 
-export function createShopStore({ initialProducts, initialCategories, initialCategoryId = null, pageSize = 24, syncUrl = true }: ShopStoreOptions = {}): ShopStore {
+export function createShopStore({
+  initialProducts,
+  initialCategories,
+  initialCategoryId = null,
+  pageSize = 24,
+  syncUrl = true,
+}: ShopStoreOptions = {}): ShopStore {
   // selection
   let activeCategoryId: string | null = initialCategoryId;
   let sort: CatalogSort = "featured";
@@ -176,8 +227,16 @@ export function createShopStore({ initialProducts, initialCategories, initialCat
     const groups = new Map<string, FacetSelection>();
     for (const s of selected) {
       const key = `${s.kind}:${s.facetId}`;
-      const g = groups.get(key) ?? { id: s.facetId, kind: s.kind, choiceIds: [] };
-      for (const cid of expandFacetChoiceIds(facets.find((f) => f.id === s.facetId), [s.choiceId])) if (!g.choiceIds.includes(cid)) g.choiceIds.push(cid);
+      const g = groups.get(key) ?? {
+        id: s.facetId,
+        kind: s.kind,
+        choiceIds: [],
+      };
+      for (const cid of expandFacetChoiceIds(
+        facets.find((f) => f.id === s.facetId),
+        [s.choiceId],
+      ))
+        if (!g.choiceIds.includes(cid)) g.choiceIds.push(cid);
       groups.set(key, g);
     }
     return [...groups.values()]
@@ -186,7 +245,17 @@ export function createShopStore({ initialProducts, initialCategories, initialCat
   }
 
   const selectionKey = () =>
-    JSON.stringify([pageSize, activeCategoryId, sort, filters.minPrice ?? null, filters.maxPrice ?? null, !!filters.inStockOnly, filters.search ?? "", facetSelections(), attempt]);
+    JSON.stringify([
+      pageSize,
+      activeCategoryId,
+      sort,
+      filters.minPrice ?? null,
+      filters.maxPrice ?? null,
+      !!filters.inStockOnly,
+      filters.search ?? "",
+      facetSelections(),
+      attempt,
+    ]);
 
   let snapshot: ShopState | null = null;
   const emit = () => {
@@ -248,25 +317,59 @@ export function createShopStore({ initialProducts, initialCategories, initialCat
     const key = selectionKey();
     const id = ++generation;
     pendingMore = null;
-    pageKey = key; total = null; cursor = null; hasMore = false; error = null; loadingMore = false;
+    pageKey = key;
+    total = null;
+    cursor = null;
+    hasMore = false;
+    error = null;
+    loadingMore = false;
     emit();
-    const [limit, categoryId, selectedSort, minPrice, maxPrice, inStockOnly, search, selections] = JSON.parse(key);
-    searchCatalog({ limit, categoryId, sort: selectedSort, minPrice, maxPrice, inStockOnly, search, facetSelections: selections })
+    const [
+      limit,
+      categoryId,
+      selectedSort,
+      minPrice,
+      maxPrice,
+      inStockOnly,
+      search,
+      selections,
+    ] = JSON.parse(key);
+    searchCatalog({
+      limit,
+      categoryId,
+      sort: selectedSort,
+      minPrice,
+      maxPrice,
+      inStockOnly,
+      search,
+      facetSelections: selections,
+    })
       .then((res) => {
         if (generation !== id || selectionKey() !== key) return; // superseded — drop it
-        products = res.products; total = res.total; cursor = res.nextCursor; hasMore = res.hasMore; error = null;
+        products = res.products;
+        total = res.total;
+        cursor = res.nextCursor;
+        hasMore = res.hasMore;
+        error = null;
         emit();
       })
       .catch((e) => {
         if (generation !== id || selectionKey() !== key) return;
-        products = []; total = null; cursor = null; hasMore = false;
+        products = [];
+        total = null;
+        cursor = null;
+        hasMore = false;
         error = e instanceof Error ? e.message : "Couldn't load products.";
         emit();
       });
   }
 
   function changed(): void {
-    if (syncUrl) writeUrlState({ sort, filters, selected, activeCategoryId }, initialCategoryId);
+    if (syncUrl)
+      writeUrlState(
+        { sort, filters, selected, activeCategoryId },
+        initialCategoryId,
+      );
     loadFacets();
     // A new filters object with the same values keeps the page (same selection, same query).
     if (selectionKey() === pageKey) emit();
@@ -288,10 +391,23 @@ export function createShopStore({ initialProducts, initialCategories, initialCat
         if (u.sort) sort = u.sort;
         if (Object.keys(u.filters).length) filters = u.filters;
         if (u.selected.length) selected = u.selected;
-        if (u.categoryId !== undefined && u.categoryId !== initialCategoryId) activeCategoryId = u.categoryId || null;
+        if (u.categoryId !== undefined && u.categoryId !== initialCategoryId)
+          activeCategoryId = u.categoryId || null;
       }
       if (!initialCategories) {
-        fetchCategories().then((list) => { if (started) { categories = list; emit(); } }).catch(() => { if (started) { categories = []; emit(); } });
+        fetchCategories()
+          .then((list) => {
+            if (started) {
+              categories = list;
+              emit();
+            }
+          })
+          .catch(() => {
+            if (started) {
+              categories = [];
+              emit();
+            }
+          });
       }
       loadFacets();
       query();
@@ -300,41 +416,77 @@ export function createShopStore({ initialProducts, initialCategories, initialCat
       started = false;
       generation++;
     },
-    setActiveCategoryId(id) { if (id === activeCategoryId) return; activeCategoryId = id; changed(); },
-    setSort(next) { if (next === sort) return; sort = next; changed(); },
-    setFilters(next) { filters = next; changed(); },
+    setActiveCategoryId(id) {
+      if (id === activeCategoryId) return;
+      activeCategoryId = id;
+      changed();
+    },
+    setSort(next) {
+      if (next === sort) return;
+      sort = next;
+      changed();
+    },
+    setFilters(next) {
+      filters = next;
+      changed();
+    },
     toggleChoice(choiceId) {
       const existing = selected.find((s) => s.choiceId === choiceId);
       if (existing) selected = selected.filter((s) => s !== existing);
       else {
-        const facet = facets.find((f) => f.choices.some((c) => c.id === choiceId));
+        const facet = facets.find((f) =>
+          f.choices.some((c) => c.id === choiceId),
+        );
         if (!facet) return; // not a choice of this scope's facets
-        selected = [...selected, { kind: facet.kind, facetId: facet.id, choiceId }];
+        selected = [
+          ...selected,
+          { kind: facet.kind, facetId: facet.id, choiceId },
+        ];
       }
       changed();
     },
-    clearFilters() { filters = {}; selected = []; changed(); },
-    retry() { attempt++; changed(); },
+    clearFilters() {
+      filters = {};
+      selected = [];
+      changed();
+    },
+    retry() {
+      attempt++;
+      changed();
+    },
     async loadMore() {
       const key = selectionKey();
       if (pageKey !== key || !cursor || !hasMore || pendingMore) return;
       const request = { generation, key };
       pendingMore = request; // blocks repeated clicks before a re-render
-      const isCurrent = () => generation === request.generation && selectionKey() === key;
-      loadingMore = true; error = null; emit();
+      const isCurrent = () =>
+        generation === request.generation && selectionKey() === key;
+      loadingMore = true;
+      error = null;
+      emit();
       try {
         const res = await searchCatalog({ limit: pageSize, cursor });
         if (isCurrent()) {
           const seen = new Set((products ?? []).map((p) => p.id));
-          products = [...(products ?? []), ...res.products.filter((p) => (seen.has(p.id) ? false : (seen.add(p.id), true)))];
+          products = [
+            ...(products ?? []),
+            ...res.products.filter((p) =>
+              seen.has(p.id) ? false : (seen.add(p.id), true),
+            ),
+          ];
           cursor = res.nextCursor;
           hasMore = res.hasMore;
         }
       } catch (e) {
-        if (isCurrent()) error = e instanceof Error ? e.message : "Couldn't load more products.";
+        if (isCurrent())
+          error =
+            e instanceof Error ? e.message : "Couldn't load more products.";
       } finally {
         if (pendingMore === request) pendingMore = null;
-        if (isCurrent()) { loadingMore = false; emit(); }
+        if (isCurrent()) {
+          loadingMore = false;
+          emit();
+        }
       }
     },
   };

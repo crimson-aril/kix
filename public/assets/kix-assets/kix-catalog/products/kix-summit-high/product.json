@@ -1,0 +1,302 @@
+{
+  "name": "Kix Summit High",
+  "slug": "kix-summit-high",
+  "productType": "PHYSICAL",
+  "price": {
+    "amount": "139.00",
+    "currency": "USD"
+  },
+  "descriptionHtml": "<p>Built for the climb, made for the street. Soft suede and a hook-and-loop ankle strap lock you in.</p><p>The gum rubber sole adds warm contrast and steady grip from the first step to the last.</p>",
+  "categories": [
+    "sports",
+    "men",
+    "new-arrivals",
+    "basketball"
+  ],
+  "options": {
+    "colors": [
+      {
+        "name": "Forest / Gum",
+        "hex": "#2F4A3A",
+        "photos": [
+          "photos/forest-gum.png"
+        ]
+      },
+      {
+        "name": "Navy / Gum",
+        "hex": "#1F2A44",
+        "photos": [
+          "photos/navy-gum.png"
+        ]
+      }
+    ],
+    "sizes": [
+      "7",
+      "7.5",
+      "8",
+      "8.5",
+      "9",
+      "9.5",
+      "10",
+      "10.5",
+      "11",
+      "12"
+    ],
+    "sizeOptionName": "Size"
+  },
+  "customTextFields": [
+    {
+      "title": "Design code",
+      "required": false,
+      "maxLength": 20
+    }
+  ],
+  "infoSections": [
+    {
+      "title": "Features",
+      "html": "<p>Suede high-top upper</p><p>Hook-and-loop ankle strap</p><p>Gum rubber outsole</p><p>Cushioned foam insole</p>"
+    },
+    {
+      "title": "Materials",
+      "html": "<p>Upper: suede. Lining: textile. Sole: gum rubber.</p>"
+    },
+    {
+      "title": "Care",
+      "html": "<p>Wipe clean with a soft, damp cloth.</p>"
+    }
+  ],
+  "photos": [
+    {
+      "file": "photos/forest-gum.png",
+      "color": "Forest / Gum",
+      "alt": "Kix Summit High in Forest / Gum",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 3147861,
+      "main": true
+    },
+    {
+      "file": "photos/navy-gum.png",
+      "color": "Navy / Gum",
+      "alt": "Kix Summit High in Navy / Gum",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 3147861,
+      "main": false
+    }
+  ],
+  "model": {
+    "file": "model.glb",
+    "bytes": 3133948,
+    "madeFromColor": "Forest / Gum",
+    "rotateYDegrees": 180,
+    "zones": [
+      "upper",
+      "sole",
+      "accent"
+    ],
+    "parts": [
+      {
+        "mesh": "tripo_part_0",
+        "zone": "upper",
+        "label": "Suede upper"
+      },
+      {
+        "mesh": "tripo_part_1",
+        "zone": "sole",
+        "label": "Gum sole"
+      },
+      {
+        "mesh": "tripo_part_2",
+        "zone": "accent",
+        "label": "Strap and collar"
+      },
+      {
+        "mesh": "tripo_part_3",
+        "zone": "accent",
+        "label": "Ankle strap"
+      },
+      {
+        "mesh": "tripo_part_4",
+        "zone": "accent",
+        "label": "Strap loop"
+      },
+      {
+        "mesh": "tripo_part_5",
+        "zone": "upper",
+        "label": "Collar lining"
+      },
+      {
+        "mesh": "tripo_part_6",
+        "zone": "accent",
+        "label": "Strap end"
+      },
+      {
+        "mesh": "tripo_part_7",
+        "zone": "accent",
+        "label": "Strap end"
+      }
+    ],
+    "colorPresets": [
+      {
+        "color": "Forest / Gum",
+        "zones": {
+          "accent": "#4F6B45",
+          "sole": "#B5652E",
+          "upper": "#4F6B45"
+        }
+      },
+      {
+        "color": "Navy / Gum",
+        "zones": {
+          "accent": "#262D52",
+          "sole": "#B5652E",
+          "upper": "#262D52"
+        }
+      }
+    ],
+    "matchesLocal": true
+  },
+  "variants": [
+    {
+      "color": "Forest / Gum",
+      "size": "7",
+      "price": "139.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Forest / Gum",
+      "size": "7.5",
+      "price": "139.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Forest / Gum",
+      "size": "8",
+      "price": "139.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Forest / Gum",
+      "size": "8.5",
+      "price": "139.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Forest / Gum",
+      "size": "9",
+      "price": "139.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Forest / Gum",
+      "size": "9.5",
+      "price": "139.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Forest / Gum",
+      "size": "10",
+      "price": "139.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Forest / Gum",
+      "size": "10.5",
+      "price": "139.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Forest / Gum",
+      "size": "11",
+      "price": "139.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Forest / Gum",
+      "size": "12",
+      "price": "139.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Navy / Gum",
+      "size": "7",
+      "price": "139.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Navy / Gum",
+      "size": "7.5",
+      "price": "139.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Navy / Gum",
+      "size": "8",
+      "price": "139.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Navy / Gum",
+      "size": "8.5",
+      "price": "139.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Navy / Gum",
+      "size": "9",
+      "price": "139.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Navy / Gum",
+      "size": "9.5",
+      "price": "139.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Navy / Gum",
+      "size": "10",
+      "price": "139.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Navy / Gum",
+      "size": "10.5",
+      "price": "139.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Navy / Gum",
+      "size": "11",
+      "price": "139.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Navy / Gum",
+      "size": "12",
+      "price": "139.00",
+      "compareAtPrice": null,
+      "inStock": true
+    }
+  ]
+}

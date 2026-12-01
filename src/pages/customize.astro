@@ -1,0 +1,179 @@
+---
+// Customize hub (/customize, plan 16): reads visible Sports sneakers and ProductModels from Wix
+// (4 sub-requests total), shows only sneakers with a 3D model, and deep-links into the product
+// page's 3D Customize panel (?customize=1). Shows the 16-color palette from palette.ts.
+import { ArrowRight, Bookmark, Palette, Rotate3d } from "@lucide/astro";
+import Button from "../components/ui/Button.astro";
+import FormCard from "../components/ui/FormCard.astro";
+import PerkCard from "../components/ui/PerkCard.astro";
+import ProductCard from "../components/ui/ProductCard.astro";
+import SectionHeading from "../components/ui/SectionHeading.astro";
+import type { TileTone } from "../components/ui/tones";
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { PALETTE } from "../wix/models/palette";
+import { modelZones, type ProductModel } from "../wix/models/presets";
+import { listProductModels } from "../wix/models/product-models";
+import {
+  fetchCategoryBySlug,
+  fetchProductsByCategory,
+} from "../wix/storefront/catalog";
+import type { ProductSummary } from "../wix/storefront/types";
+
+const tones: TileTone[] = [
+  "beige",
+  "aqua",
+  "rose",
+  "mint",
+  "peach",
+  "periwinkle",
+  "lilac",
+  "coral",
+];
+
+let customizable: { product: ProductSummary; zoneCount: number }[] = [];
+let readFailed = false;
+try {
+  const [sportsRead, modelsRead] = await Promise.allSettled([
+    fetchCategoryBySlug("sports"),
+    listProductModels(),
+  ]);
+  const sports = sportsRead.status === "fulfilled" ? sportsRead.value : null;
+  const models: Map<string, ProductModel> =
+    modelsRead.status === "fulfilled" ? modelsRead.value : new Map();
+  if (!sports) {
+    console.error("[customize] sports category missing or failed");
+    readFailed = true;
+  } else {
+    const products = await fetchProductsByCategory(sports.id, { limit: 24 });
+    customizable = products
+      .filter((product) => models.has(product.id))
+      .map((product) => ({
+        product,
+        zoneCount: modelZones(models.get(product.id)!).length,
+      }));
+  }
+} catch (error) {
+  readFailed = true;
+  console.error("[customize] catalog read failed", error);
+}
+---
+
+<SiteLayout
+  title="Customize in 3D · Kix"
+  description="Spin Kix sneakers in 3D, recolor their upper, sole, laces and accent, and order your custom pair."
+>
+  <div class="editorial editorial--wide">
+    <header class="editorial__head">
+      <p class="ui-eyebrow">3D Custom Studio</p>
+      <h1 class="ui-page-title ui-page-title--lg">Design Your Pair</h1>
+      <p class="ui-lead">
+        Pick a Kix silhouette below to launch the interactive 3D customizer.
+        Recolor each zone from our 16-color palette, save designs to your
+        account, or order directly with your KIX design code.
+      </p>
+      <div class="editorial__actions">
+        <Button
+          href="/account#saved-designs-title"
+          variant="secondary"
+          label="Saved Designs"
+        >
+          <Bookmark slot="leading" />
+        </Button>
+        <Button href="/shop" variant="quiet" label="Shop All Sneakers">
+          <ArrowRight slot="trailing" />
+        </Button>
+      </div>
+    </header>
+
+    <section class="editorial__section" aria-labelledby="customize-how">
+      <h2 id="customize-how" class="sr-only">How 3D customization works</h2>
+      <div class="editorial__grid">
+        <PerkCard
+          title="1. Spin in 3D"
+          text="Inspect every angle on desktop or phone before styling."
+        >
+          <Rotate3d />
+        </PerkCard>
+        <PerkCard
+          title="2. Style Each Zone"
+          text="Recolor upper, sole, laces and accent using 16 Kix colors."
+        >
+          <Palette />
+        </PerkCard>
+        <PerkCard
+          title="3. Save or Checkout"
+          text="Keep designs in your account or buy with a KIX-XXXX code."
+        >
+          <Bookmark />
+        </PerkCard>
+      </div>
+    </section>
+
+    <section class="editorial__section" aria-labelledby="customize-shoes">
+      <SectionHeading
+        id="customize-shoes"
+        title={customizable.length > 0
+          ? `Customizable Sneakers (${customizable.length})`
+          : "Customizable Sneakers"}
+        href="/shop"
+        linkLabel="All Sneakers"
+        compact
+      />
+      {customizable.length === 0 ? (
+        <div class="ui-empty">
+          <p class="ui-empty__title">
+            {readFailed
+              ? "We couldn't load customizable sneakers right now."
+              : "No 3D-customizable sneakers are available right now."}
+          </p>
+          <p class="ui-empty__text">
+            Browse the full catalog to see ready-to-wear colorways.
+          </p>
+          <div class="ui-empty__actions">
+            <Button href="/shop" size="lg" label="Browse Sneakers" />
+          </div>
+        </div>
+      ) : (
+        <div class="customize__grid">
+          {customizable.map(({ product, zoneCount }, index) => (
+            <ProductCard
+              product={{
+                ...product,
+                optionsSummary:
+                  zoneCount > 0 ? `${zoneCount} custom zones` : product.optionsSummary,
+              }}
+              tone={tones[index % tones.length]}
+              size="compact"
+              href={`/products/${product.slug}?customize=1`}
+            />
+          ))}
+        </div>
+      )}
+    </section>
+
+    <section class="editorial__section" aria-labelledby="the-16-color-kix-palette-title">
+      <FormCard title="The 16-Color Kix Palette" level={2}>
+        <div class="ui-prose">
+          <p>
+            Every custom sneaker combines each shoe's original colorway with our
+            16 studio-tuned colors. Your finished combination generates a short
+            code like <strong>KIX-D6S0</strong> so you can reopen it in 3D from
+            your bag or order history.
+          </p>
+          <ul class="ui-palette-strip" aria-label="Available custom colors">
+            {PALETTE.map((color) => (
+              <li class="ui-palette-chip">
+                <span
+                  class="ui-palette-chip__dot"
+                  style={`--swatch-color: ${color.hex}`}
+                  aria-hidden="true"
+                />
+                <span>{color.name}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </FormCard>
+    </section>
+  </div>
+</SiteLayout>

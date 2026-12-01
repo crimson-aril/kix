@@ -1,0 +1,82 @@
+---
+// Shipping policy (/help/shipping, plan 16): matches Home perks ($100+ free shipping)
+// alongside Wix's checkout rate calculation.
+import { ShieldCheck, Truck } from "@lucide/astro";
+import Button from "../../components/ui/Button.astro";
+import FormCard from "../../components/ui/FormCard.astro";
+import InfoBlock from "../../components/ui/InfoBlock.astro";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+---
+
+<SiteLayout
+  title="Shipping · Help Center · Kix"
+  description="Kix shipping details, free shipping on orders over $100, and checkout calculation."
+>
+  <div class="editorial">
+    <nav class="ui-breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/help">Help Center</a></li>
+        <li aria-current="page">Shipping</li>
+      </ol>
+    </nav>
+
+    <header class="editorial__head">
+      <p class="ui-eyebrow">Support</p>
+      <h1 class="ui-page-title">Shipping</h1>
+      <p class="ui-lead">
+        Free shipping on orders over $100, with exact shipping options and taxes
+        confirmed at checkout before you pay.
+      </p>
+    </header>
+
+    <section class="editorial__section" aria-labelledby="shipping-highlights">
+      <h2 id="shipping-highlights" class="sr-only">Shipping Overview</h2>
+      <FormCard title="Shipping Policy" level={2}>
+        <div class="editorial__stack">
+          <div class="editorial__grid editorial__grid--two">
+            <InfoBlock
+              title="Free Shipping Over $100"
+              text="Orders totaling over $100 qualify for free shipping, as shown in our member perks."
+            >
+              <Truck />
+            </InfoBlock>
+            <InfoBlock
+              title="Calculated at Checkout"
+              text="Available shipping options and totals are calculated from your address during hosted Wix checkout."
+            >
+              <ShieldCheck />
+            </InfoBlock>
+          </div>
+          <div class="ui-prose">
+            <h3>Before you place an order</h3>
+            <ul>
+              <li>
+                Review your sneaker size, stock color, and any{" "}
+                <strong>KIX-XXXX</strong> design code in{" "}
+                <a href="/cart">Your Cart</a> before heading to checkout.
+              </li>
+              <li>
+                Shipping costs and applicable taxes appear on Wix's checkout
+                screen once your delivery address is entered.
+              </li>
+              <li>
+                Signed-in members can check submitted orders anytime on{" "}
+                <a href="/account/orders">Order Status</a>.
+              </li>
+            </ul>
+          </div>
+          <div class="editorial__actions">
+            <Button href="/account/orders" size="lg" label="Order Status" />
+            <Button
+              href="/help/returns"
+              variant="secondary"
+              size="lg"
+              label="Returns Policy"
+            />
+          </div>
+        </div>
+      </FormCard>
+    </section>
+  </div>
+</SiteLayout>

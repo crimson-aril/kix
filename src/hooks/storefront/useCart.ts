@@ -41,7 +41,11 @@ export interface UseCart extends CartState {
 }
 
 export function useCart(): UseCart {
-  const state = useSyncExternalStore(subscribeCart, getCartState, () => SERVER_STATE);
+  const state = useSyncExternalStore(
+    subscribeCart,
+    getCartState,
+    () => SERVER_STATE,
+  );
   return {
     ...state,
     itemCount: state.cart?.itemCount ?? 0,

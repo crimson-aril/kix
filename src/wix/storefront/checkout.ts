@@ -20,9 +20,13 @@ export async function checkoutUrlWithReturn(): Promise<string> {
   const origin = typeof window !== "undefined" ? window.location.origin : "";
   const session = await redirects.createRedirectSession({
     ecomCheckout: { checkoutId: rawId(raw) },
-    callbacks: { postFlowUrl: origin ? `${origin}/cart` : undefined, thankYouPageUrl: origin ? `${origin}/thank-you` : undefined },
+    callbacks: {
+      postFlowUrl: origin ? `${origin}/cart` : undefined,
+      thankYouPageUrl: origin ? `${origin}/thank-you` : undefined,
+    },
   });
   const url = session?.redirectSession?.fullUrl;
-  if (!url) throw new Error("Checkout couldn't start: no redirect URL returned.");
+  if (!url)
+    throw new Error("Checkout couldn't start: no redirect URL returned.");
   return url;
 }

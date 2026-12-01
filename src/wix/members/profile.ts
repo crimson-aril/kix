@@ -18,9 +18,15 @@ export interface MemberName {
  * Saves the member's first and last name, and sets the nickname to "First Last" because the
  * kit's displayName prefers a nickname, which Wix may have set at signup. Throws on failure.
  */
-export async function updateMemberName(id: string, { firstName, lastName }: MemberName): Promise<CurrentMember> {
+export async function updateMemberName(
+  id: string,
+  { firstName, lastName }: MemberName,
+): Promise<CurrentMember> {
   const nickname = [firstName, lastName].filter(Boolean).join(" ");
-  const raw = (await membersApi.updateMember(id, { contact: { firstName, lastName }, profile: { nickname } })) as Raw;
+  const raw = (await membersApi.updateMember(id, {
+    contact: { firstName, lastName },
+    profile: { nickname },
+  })) as Raw;
   if (!memberId(raw)) throw new Error("Wix did not return the updated member.");
   return toCurrentMember(raw, imgSrc);
 }

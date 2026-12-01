@@ -3,14 +3,28 @@
 // exposes its state and actions under one name. Astro islands and React SPAs use this; a static
 // page, Vue, or Svelte uses the store directly.
 import { useEffect, useRef, useSyncExternalStore } from "react";
-import { createShopStore, type ShopState, type ShopStore, type ShopStoreOptions } from "../../wix/storefront/shop-store";
+import {
+  createShopStore,
+  type ShopState,
+  type ShopStore,
+  type ShopStoreOptions,
+} from "../../wix/storefront/shop-store";
 
 export { SORTS, type ShopFilters } from "../../wix/storefront/shop-store";
 
 export type UseShopOptions = ShopStoreOptions;
 
 export type UseShop = ShopState &
-  Pick<ShopStore, "setActiveCategoryId" | "setSort" | "setFilters" | "toggleChoice" | "clearFilters" | "retry" | "loadMore">;
+  Pick<
+    ShopStore,
+    | "setActiveCategoryId"
+    | "setSort"
+    | "setFilters"
+    | "toggleChoice"
+    | "clearFilters"
+    | "retry"
+    | "loadMore"
+  >;
 
 export function useShop(options: UseShopOptions = {}): UseShop {
   const ref = useRef<ShopStore | null>(null);
@@ -20,7 +34,11 @@ export function useShop(options: UseShopOptions = {}): UseShop {
     store.start();
     return () => store.stop();
   }, [store]);
-  const state = useSyncExternalStore(store.subscribe, store.getState, store.getState);
+  const state = useSyncExternalStore(
+    store.subscribe,
+    store.getState,
+    store.getState,
+  );
   return {
     ...state,
     setActiveCategoryId: store.setActiveCategoryId,

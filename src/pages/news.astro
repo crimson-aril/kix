@@ -1,0 +1,114 @@
+---
+// News (/news, plan 16): Kix platform highlights plus live New Arrivals read from Wix Stores
+// (3 sub-requests total; guarded fallback when empty or unreadable).
+import Button from "../components/ui/Button.astro";
+import FormCard from "../components/ui/FormCard.astro";
+import ProductCard from "../components/ui/ProductCard.astro";
+import SectionHeading from "../components/ui/SectionHeading.astro";
+import type { TileTone } from "../components/ui/tones";
+import SiteLayout from "../layouts/SiteLayout.astro";
+import {
+  fetchCategoryBySlug,
+  fetchProductsByCategory,
+} from "../wix/storefront/catalog";
+import type { ProductSummary } from "../wix/storefront/types";
+
+const newTones: TileTone[] = ["tan", "aqua", "rose"];
+let arrivals: ProductSummary[] = [];
+try {
+  const category = await fetchCategoryBySlug("new-arrivals");
+  if (category) {
+    arrivals = await fetchProductsByCategory(category.id, { limit: 3 });
+  } else {
+    console.error("[news] new-arrivals category not found");
+  }
+} catch (error) {
+  console.error("[news] new arrivals read failed", error);
+}
+---
+
+<SiteLayout
+  title="News · Kix"
+  description="Product releases, 3D customizer updates and highlights from Kix."
+>
+  <div class="editorial editorial--wide">
+    <nav class="ui-breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li>
+          <a href="/">Home</a>
+        </li>
+        <li>
+          <a href="/about">About Kix</a>
+        </li>
+        <li aria-current="page">News</li>
+      </ol>
+    </nav>
+
+    <header class="editorial__head">
+      <p class="ui-eyebrow">Company</p>
+      <h1 class="ui-page-title">Kix News</h1>
+      <p class="ui-lead">
+        Storefront updates, 3D customizer improvements, and the latest pairs in
+        rotation.
+      </p>
+    </header>
+
+    <section class="editorial__section" aria-labelledby="news-highlights">
+      <h2 id="news-highlights" class="sr-only">
+        Platform Highlights
+      </h2>
+      <div class="editorial__grid editorial__grid--two">
+        <FormCard title="Interactive 3D Studio & Codes" level={2}>
+          <div class="ui-prose">
+            <p>
+              Spin Kix sneakers directly on each product page, recolor upper,
+              sole, laces and accent zones from our 16-color palette, and take
+              your <strong>KIX-XXXX</strong> design code straight through
+              checkout.
+            </p>
+          </div>
+          <div class="editorial__actions">
+            <Button href="/customize" label="Open 3D Studio" />
+          </div>
+        </FormCard>
+
+        <FormCard title="Saved Designs in Your Account" level={2}>
+          <div class="ui-prose">
+            <p>
+              Members can save custom sneaker builds straight to their profile,
+              reopen them on any device, and review order status with one-click
+              3D design previews.
+            </p>
+          </div>
+          <div class="editorial__actions">
+            <Button
+              href="/membership"
+              variant="secondary"
+              label="Explore Membership"
+            />
+          </div>
+        </FormCard>
+      </div>
+    </section>
+
+    {arrivals.length > 0 && (
+      <section class="editorial__section" aria-labelledby="news-arrivals">
+        <SectionHeading
+          id="news-arrivals"
+          title="Latest New Arrivals"
+          href="/category/new-arrivals"
+          compact
+        />
+        <div class="home-new">
+          {arrivals.map((product, index) => (
+            <ProductCard
+              product={product}
+              tone={newTones[index % newTones.length]}
+              size="feature"
+            />
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+</SiteLayout>

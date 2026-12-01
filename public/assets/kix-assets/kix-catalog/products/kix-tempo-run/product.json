@@ -1,0 +1,276 @@
+{
+  "name": "Kix Tempo Run",
+  "slug": "kix-tempo-run",
+  "productType": "PHYSICAL",
+  "price": {
+    "amount": "139.00",
+    "currency": "USD"
+  },
+  "descriptionHtml": "<p>Find your pace and keep it. Breathable mesh and a springy foam midsole carry you mile after mile.</p><p>Reflective details keep you seen when the light fades.</p>",
+  "categories": [
+    "sports",
+    "running",
+    "women"
+  ],
+  "options": {
+    "colors": [
+      {
+        "name": "Silver / Sky",
+        "hex": "#C5CAD1",
+        "photos": [
+          "photos/silver-sky.png"
+        ]
+      },
+      {
+        "name": "Lavender Mist",
+        "hex": "#C9BBE8",
+        "photos": [
+          "photos/lavender-mist.png"
+        ]
+      }
+    ],
+    "sizes": [
+      "5",
+      "5.5",
+      "6",
+      "6.5",
+      "7",
+      "7.5",
+      "8",
+      "8.5",
+      "9",
+      "10"
+    ],
+    "sizeOptionName": "Size"
+  },
+  "customTextFields": [
+    {
+      "title": "Design code",
+      "required": false,
+      "maxLength": 20
+    }
+  ],
+  "infoSections": [
+    {
+      "title": "Features",
+      "html": "<p>Breathable engineered mesh upper</p><p>Springy foam midsole</p><p>Reflective heel details</p><p>Rubber outsole with flex grooves</p>"
+    },
+    {
+      "title": "Materials",
+      "html": "<p>Upper: engineered mesh. Sole: foam and rubber.</p>"
+    },
+    {
+      "title": "Care",
+      "html": "<p>Wipe clean with a soft, damp cloth.</p>"
+    }
+  ],
+  "photos": [
+    {
+      "file": "photos/silver-sky.png",
+      "color": "Silver / Sky",
+      "alt": "Kix Tempo Run in Silver / Sky",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 3147861,
+      "main": true
+    },
+    {
+      "file": "photos/lavender-mist.png",
+      "color": "Lavender Mist",
+      "alt": "Kix Tempo Run in Lavender Mist",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 3147861,
+      "main": false
+    }
+  ],
+  "model": {
+    "file": "model.glb",
+    "bytes": 2025980,
+    "madeFromColor": "Silver / Sky",
+    "rotateYDegrees": 0,
+    "zones": [
+      "upper",
+      "accent",
+      "sole"
+    ],
+    "parts": [
+      {
+        "mesh": "tripo_part_0",
+        "zone": "upper",
+        "label": "Mesh upper and laces"
+      },
+      {
+        "mesh": "tripo_part_1",
+        "zone": "accent",
+        "label": "Outsole"
+      },
+      {
+        "mesh": "tripo_part_2",
+        "zone": "sole",
+        "label": "Midsole"
+      }
+    ],
+    "colorPresets": [
+      {
+        "color": "Silver / Sky",
+        "zones": {
+          "accent": "#5AA9E0",
+          "sole": "#F2F3F5",
+          "upper": "#C5CAD1"
+        }
+      },
+      {
+        "color": "Lavender Mist",
+        "zones": {
+          "accent": "#B9A8DE",
+          "sole": "#CBBFE6",
+          "upper": "#C9BBE8"
+        }
+      }
+    ],
+    "matchesLocal": true
+  },
+  "variants": [
+    {
+      "color": "Silver / Sky",
+      "size": "5",
+      "price": "139.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Silver / Sky",
+      "size": "5.5",
+      "price": "139.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Silver / Sky",
+      "size": "6",
+      "price": "139.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Silver / Sky",
+      "size": "6.5",
+      "price": "139.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Silver / Sky",
+      "size": "7",
+      "price": "139.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Silver / Sky",
+      "size": "7.5",
+      "price": "139.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Silver / Sky",
+      "size": "8",
+      "price": "139.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Silver / Sky",
+      "size": "8.5",
+      "price": "139.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Silver / Sky",
+      "size": "9",
+      "price": "139.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Silver / Sky",
+      "size": "10",
+      "price": "139.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Lavender Mist",
+      "size": "5",
+      "price": "139.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Lavender Mist",
+      "size": "5.5",
+      "price": "139.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Lavender Mist",
+      "size": "6",
+      "price": "139.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Lavender Mist",
+      "size": "6.5",
+      "price": "139.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Lavender Mist",
+      "size": "7",
+      "price": "139.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Lavender Mist",
+      "size": "7.5",
+      "price": "139.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Lavender Mist",
+      "size": "8",
+      "price": "139.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Lavender Mist",
+      "size": "8.5",
+      "price": "139.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Lavender Mist",
+      "size": "9",
+      "price": "139.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Lavender Mist",
+      "size": "10",
+      "price": "139.00",
+      "compareAtPrice": null,
+      "inStock": true
+    }
+  ]
+}

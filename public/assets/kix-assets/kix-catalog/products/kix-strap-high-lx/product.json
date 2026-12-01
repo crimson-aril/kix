@@ -1,0 +1,292 @@
+{
+  "name": "Kix Strap High LX",
+  "slug": "kix-strap-high-lx",
+  "productType": "PHYSICAL",
+  "price": {
+    "amount": "179.00",
+    "currency": "USD"
+  },
+  "descriptionHtml": "<p>Locked in. Lifted up. Two straps and a padded high collar keep every move secure.</p><p>Bold suede panels and a foam-cushioned sole bring the energy from park to party.</p>",
+  "categories": [
+    "sports",
+    "skate",
+    "women",
+    "new-arrivals"
+  ],
+  "options": {
+    "colors": [
+      {
+        "name": "Berry / Pink Foam",
+        "hex": "#A3194F",
+        "photos": [
+          "photos/berry-pink-foam.png"
+        ]
+      },
+      {
+        "name": "Burgundy / Sail",
+        "hex": "#6B1F2E",
+        "photos": [
+          "photos/burgundy-sail.png"
+        ]
+      }
+    ],
+    "sizes": [
+      "5",
+      "5.5",
+      "6",
+      "6.5",
+      "7",
+      "7.5",
+      "8",
+      "8.5",
+      "9",
+      "10"
+    ],
+    "sizeOptionName": "Size"
+  },
+  "customTextFields": [
+    {
+      "title": "Design code",
+      "required": false,
+      "maxLength": 20
+    }
+  ],
+  "infoSections": [
+    {
+      "title": "Features",
+      "html": "<p>Double hook-and-loop straps</p><p>Padded high collar</p><p>Foam midsole cushioning</p><p>Vulcanized rubber outsole for board feel</p>"
+    },
+    {
+      "title": "Materials",
+      "html": "<p>Upper: suede and textile. Sole: rubber.</p>"
+    },
+    {
+      "title": "Care",
+      "html": "<p>Wipe clean with a soft, damp cloth.</p>"
+    }
+  ],
+  "photos": [
+    {
+      "file": "photos/berry-pink-foam.png",
+      "color": "Berry / Pink Foam",
+      "alt": "Kix Strap High LX in Berry / Pink Foam",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 3147861,
+      "main": true
+    },
+    {
+      "file": "photos/burgundy-sail.png",
+      "color": "Burgundy / Sail",
+      "alt": "Kix Strap High LX in Burgundy / Sail",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1652445,
+      "main": false
+    }
+  ],
+  "model": {
+    "file": "model.glb",
+    "bytes": 2011700,
+    "madeFromColor": "Berry / Pink Foam",
+    "rotateYDegrees": 0,
+    "zones": [
+      "upper",
+      "sole",
+      "accent"
+    ],
+    "parts": [
+      {
+        "mesh": "tripo_part_0",
+        "zone": "upper",
+        "label": "Upper"
+      },
+      {
+        "mesh": "tripo_part_1",
+        "zone": "sole",
+        "label": "Vulcanized sole"
+      },
+      {
+        "mesh": "tripo_part_2",
+        "zone": "accent",
+        "label": "Lower strap"
+      },
+      {
+        "mesh": "tripo_part_3",
+        "zone": "accent",
+        "label": "Top strap"
+      },
+      {
+        "mesh": "tripo_part_4",
+        "zone": "upper",
+        "label": "Collar pad"
+      },
+      {
+        "mesh": "tripo_part_5",
+        "zone": "accent",
+        "label": "Middle strap"
+      }
+    ],
+    "colorPresets": [
+      {
+        "color": "Berry / Pink Foam",
+        "zones": {
+          "accent": "#A3194F",
+          "sole": "#EC5FA0",
+          "upper": "#A3194F"
+        }
+      },
+      {
+        "color": "Burgundy / Sail",
+        "zones": {
+          "accent": "#EDE6D6",
+          "sole": "#EDE6D6",
+          "upper": "#6B1F2E"
+        }
+      }
+    ],
+    "matchesLocal": true
+  },
+  "variants": [
+    {
+      "color": "Berry / Pink Foam",
+      "size": "5",
+      "price": "179.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Berry / Pink Foam",
+      "size": "5.5",
+      "price": "179.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Berry / Pink Foam",
+      "size": "6",
+      "price": "179.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Berry / Pink Foam",
+      "size": "6.5",
+      "price": "179.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Berry / Pink Foam",
+      "size": "7",
+      "price": "179.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Berry / Pink Foam",
+      "size": "7.5",
+      "price": "179.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Berry / Pink Foam",
+      "size": "8",
+      "price": "179.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Berry / Pink Foam",
+      "size": "8.5",
+      "price": "179.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Berry / Pink Foam",
+      "size": "9",
+      "price": "179.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Berry / Pink Foam",
+      "size": "10",
+      "price": "179.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Burgundy / Sail",
+      "size": "5",
+      "price": "179.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Burgundy / Sail",
+      "size": "5.5",
+      "price": "179.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Burgundy / Sail",
+      "size": "6",
+      "price": "179.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Burgundy / Sail",
+      "size": "6.5",
+      "price": "179.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Burgundy / Sail",
+      "size": "7",
+      "price": "179.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Burgundy / Sail",
+      "size": "7.5",
+      "price": "179.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Burgundy / Sail",
+      "size": "8",
+      "price": "179.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Burgundy / Sail",
+      "size": "8.5",
+      "price": "179.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Burgundy / Sail",
+      "size": "9",
+      "price": "179.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Burgundy / Sail",
+      "size": "10",
+      "price": "179.00",
+      "compareAtPrice": null,
+      "inStock": true
+    }
+  ]
+}

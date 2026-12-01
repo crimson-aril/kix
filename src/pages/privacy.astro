@@ -1,0 +1,65 @@
+---
+// Privacy Policy (/privacy, plan 16): linked from create-account.astro.
+// Accurately reflects Wix Members, Wix eCommerce, SavedDesigns and PostHog behavior.
+import Button from "../components/ui/Button.astro";
+import FormCard from "../components/ui/FormCard.astro";
+import SiteLayout from "../layouts/SiteLayout.astro";
+---
+
+<SiteLayout
+  title="Privacy Policy · Kix"
+  description="How Kix handles account profiles, saved 3D designs, checkout data and privacy-focused analytics."
+>
+  <div class="editorial">
+    <nav class="ui-breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li aria-current="page">Privacy Policy</li>
+      </ol>
+    </nav>
+
+    <header class="editorial__head">
+      <p class="ui-eyebrow">Legal</p>
+      <h1 class="ui-page-title">Privacy Policy</h1>
+      <p class="ui-lead">
+        How Kix handles member profiles, saved 3D builds, checkout sessions and
+        product analytics.
+      </p>
+    </header>
+
+    <section class="editorial__section">
+      <FormCard title="Data &amp; Privacy" level={2}>
+        <div class="ui-prose">
+          <h3>1. Account &amp; Saved Design Data</h3>
+          <p>
+            When you register or sign in, your profile name and email are stored
+            with Wix Members. Custom color palettes you save are stored under
+            your member ID in Kix's Saved Designs collection and remain private
+            to your account; you can delete saved designs anytime in{" "}
+            <a href="/account">Account</a>.
+          </p>
+
+          <h3>2. Cart, Orders &amp; Checkout</h3>
+          <p>
+            Cart sessions, shipping details, and payment transactions are
+            processed through Wix eCommerce and Wix's hosted checkout. Order
+            history is scoped to your member account or order confirmation
+            session.
+          </p>
+
+          <h3>3. Analytics &amp; Masking</h3>
+          <p>
+            Kix uses PostHog to measure storefront reliability and product
+            interactions without recording personal details or text you type
+            into search or promo fields. Search parameters and order IDs are
+            masked before events leave your browser.
+          </p>
+        </div>
+        <div class="editorial__actions">
+          <Button href="/terms" variant="secondary" label="Terms of Service" />
+          <Button href="/help" variant="quiet" label="Help Center" />
+        </div>
+      </FormCard>
+    </section>
+  </div>
+</SiteLayout>

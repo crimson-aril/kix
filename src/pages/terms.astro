@@ -1,0 +1,62 @@
+---
+// Terms of Service (/terms, plan 16): linked from create-account.astro.
+import Button from "../components/ui/Button.astro";
+import FormCard from "../components/ui/FormCard.astro";
+import SiteLayout from "../layouts/SiteLayout.astro";
+---
+
+<SiteLayout
+  title="Terms of Service · Kix"
+  description="Terms governing accounts, 3D custom designs and purchases on Kix."
+>
+  <div class="editorial">
+    <nav class="ui-breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li aria-current="page">Terms of Service</li>
+      </ol>
+    </nav>
+
+    <header class="editorial__head">
+      <p class="ui-eyebrow">Legal</p>
+      <h1 class="ui-page-title">Terms of Service</h1>
+      <p class="ui-lead">
+        Clear guidelines for browsing, creating custom 3D sneaker designs, and
+        placing orders on Kix.
+      </p>
+    </header>
+
+    <section class="editorial__section">
+      <FormCard title="Storefront Terms" level={2}>
+        <div class="ui-prose">
+          <h3>1. Accounts &amp; Membership</h3>
+          <p>
+            Kix accounts are authenticated through Wix Members. You are
+            responsible for keeping your sign-in credentials secure and accurate
+            on your <a href="/account">Account</a> page.
+          </p>
+
+          <h3>2. Custom 3D Designs &amp; Design Codes</h3>
+          <p>
+            You may preview 3D sneakers, save color combinations to your
+            account, and submit orders carrying a <strong>KIX-XXXX</strong>{" "}
+            design code. Screen color rendering can vary slightly by display
+            hardware and lighting.
+          </p>
+
+          <h3>3. Orders, Pricing &amp; Checkout</h3>
+          <p>
+            Catalog pricing, promo codes, shipping calculations, and taxes are
+            confirmed at checkout through Wix eCommerce. See{" "}
+            <a href="/help/shipping">Shipping</a> and{" "}
+            <a href="/help/returns">Returns</a> for current store policies.
+          </p>
+        </div>
+        <div class="editorial__actions">
+          <Button href="/privacy" variant="secondary" label="Privacy Policy" />
+          <Button href="/shop" variant="quiet" label="Back to Shop" />
+        </div>
+      </FormCard>
+    </section>
+  </div>
+</SiteLayout>

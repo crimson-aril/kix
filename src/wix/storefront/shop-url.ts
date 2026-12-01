@@ -13,10 +13,18 @@ export interface ShopUrlState extends ShopFilters {
   choiceIds: string[];
 }
 
-function decodeChoice(token: string): { kind: FacetSelection["kind"]; facetId: string; choiceId: string } | null {
+function decodeChoice(
+  token: string,
+): { kind: FacetSelection["kind"]; facetId: string; choiceId: string } | null {
   const parts = token.split(":");
-  if (parts.length === 3 && (parts[0] === "option" || parts[0] === "modifier") && parts[2]) return { kind: parts[0], facetId: parts[1], choiceId: parts[2] };
-  if (parts.length === 1 && parts[0]) return { kind: "option", facetId: "", choiceId: parts[0] };
+  if (
+    parts.length === 3 &&
+    (parts[0] === "option" || parts[0] === "modifier") &&
+    parts[2]
+  )
+    return { kind: parts[0], facetId: parts[1], choiceId: parts[2] };
+  if (parts.length === 1 && parts[0])
+    return { kind: "option", facetId: "", choiceId: parts[0] };
   return null;
 }
 
@@ -64,10 +72,16 @@ export function parseShopUrl(params: URLSearchParams): ShopUrlState {
   for (const pick of params.getAll("choice").map(decodeChoice)) {
     if (!pick) continue;
     const key = `${pick.kind}:${pick.facetId}`;
-    const group = groups.get(key) ?? { id: pick.facetId, kind: pick.kind, choiceIds: [] };
-    if (!group.choiceIds.includes(pick.choiceId)) group.choiceIds.push(pick.choiceId);
+    const group = groups.get(key) ?? {
+      id: pick.facetId,
+      kind: pick.kind,
+      choiceIds: [],
+    };
+    if (!group.choiceIds.includes(pick.choiceId))
+      group.choiceIds.push(pick.choiceId);
     groups.set(key, group);
-    if (!state.choiceIds.includes(pick.choiceId)) state.choiceIds.push(pick.choiceId);
+    if (!state.choiceIds.includes(pick.choiceId))
+      state.choiceIds.push(pick.choiceId);
   }
   state.facetSelections = [...groups.values()]
     .map((g) => ({ ...g, choiceIds: [...g.choiceIds].sort() }))

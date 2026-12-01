@@ -1,0 +1,300 @@
+{
+  "name": "Kix Meridian Premium",
+  "slug": "kix-meridian-premium",
+  "productType": "PHYSICAL",
+  "price": {
+    "amount": "159.00",
+    "currency": "USD"
+  },
+  "descriptionHtml": "<p>Clean lines for long days. Premium leather and a soft-touch lining keep it easy from morning to night.</p><p>The low-profile cupsole moves with you and goes with everything.</p>",
+  "categories": [
+    "sports",
+    "lifestyle",
+    "women",
+    "popular"
+  ],
+  "options": {
+    "colors": [
+      {
+        "name": "Sail / Black",
+        "hex": "#EDE6D6",
+        "photos": [
+          "photos/sail-black.png"
+        ]
+      },
+      {
+        "name": "White / Sage",
+        "hex": "#A9C2A4",
+        "photos": [
+          "photos/white-sage.png"
+        ]
+      }
+    ],
+    "sizes": [
+      "5",
+      "5.5",
+      "6",
+      "6.5",
+      "7",
+      "7.5",
+      "8",
+      "8.5",
+      "9",
+      "10"
+    ],
+    "sizeOptionName": "Size"
+  },
+  "customTextFields": [
+    {
+      "title": "Design code",
+      "required": false,
+      "maxLength": 20
+    }
+  ],
+  "infoSections": [
+    {
+      "title": "Features",
+      "html": "<p>Premium leather upper</p><p>Soft-touch textile lining</p><p>Low-profile rubber cupsole</p><p>Cushioned footbed</p>"
+    },
+    {
+      "title": "Materials",
+      "html": "<p>Upper: leather. Lining: textile. Sole: rubber.</p>"
+    },
+    {
+      "title": "Care",
+      "html": "<p>Wipe clean with a soft, damp cloth.</p>"
+    }
+  ],
+  "photos": [
+    {
+      "file": "photos/sail-black.png",
+      "color": "Sail / Black",
+      "alt": "Kix Meridian Premium in Sail / Black",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 3147861,
+      "main": true
+    },
+    {
+      "file": "photos/white-sage.png",
+      "color": "White / Sage",
+      "alt": "Kix Meridian Premium in White / Sage",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1295983,
+      "main": false
+    }
+  ],
+  "model": {
+    "file": "model.glb",
+    "bytes": 2339376,
+    "madeFromColor": "White / Sage",
+    "rotateYDegrees": 180,
+    "zones": [
+      "sole",
+      "laces",
+      "upper",
+      "accent"
+    ],
+    "parts": [
+      {
+        "mesh": "tripo_part_0",
+        "zone": "sole",
+        "label": "Cupsole"
+      },
+      {
+        "mesh": "tripo_part_1",
+        "zone": "laces",
+        "label": "Laces and eyestay"
+      },
+      {
+        "mesh": "tripo_part_2",
+        "zone": "upper",
+        "label": "Quarter panel"
+      },
+      {
+        "mesh": "tripo_part_3",
+        "zone": "accent",
+        "label": "Heel tab and collar"
+      },
+      {
+        "mesh": "tripo_part_4",
+        "zone": "upper",
+        "label": "Heel panel"
+      },
+      {
+        "mesh": "tripo_part_5",
+        "zone": "upper",
+        "label": "Side panel"
+      },
+      {
+        "mesh": "tripo_part_6",
+        "zone": "upper",
+        "label": "Toe cap"
+      }
+    ],
+    "colorPresets": [
+      {
+        "color": "Sail / Black",
+        "zones": {
+          "accent": "#1C1C1C",
+          "laces": "#EDE6D6",
+          "sole": "#EDE6D6",
+          "upper": "#EDE6D6"
+        }
+      },
+      {
+        "color": "White / Sage",
+        "zones": {
+          "accent": "#A9C2A4",
+          "laces": "#F5F5F2",
+          "sole": "#F5F5F2",
+          "upper": "#F5F5F2"
+        }
+      }
+    ],
+    "matchesLocal": true
+  },
+  "variants": [
+    {
+      "color": "Sail / Black",
+      "size": "5",
+      "price": "159.00",
+      "compareAtPrice": "185.00",
+      "inStock": true
+    },
+    {
+      "color": "Sail / Black",
+      "size": "5.5",
+      "price": "159.00",
+      "compareAtPrice": "185.00",
+      "inStock": true
+    },
+    {
+      "color": "Sail / Black",
+      "size": "6",
+      "price": "159.00",
+      "compareAtPrice": "185.00",
+      "inStock": true
+    },
+    {
+      "color": "Sail / Black",
+      "size": "6.5",
+      "price": "159.00",
+      "compareAtPrice": "185.00",
+      "inStock": true
+    },
+    {
+      "color": "Sail / Black",
+      "size": "7",
+      "price": "159.00",
+      "compareAtPrice": "185.00",
+      "inStock": true
+    },
+    {
+      "color": "Sail / Black",
+      "size": "7.5",
+      "price": "159.00",
+      "compareAtPrice": "185.00",
+      "inStock": true
+    },
+    {
+      "color": "Sail / Black",
+      "size": "8",
+      "price": "159.00",
+      "compareAtPrice": "185.00",
+      "inStock": true
+    },
+    {
+      "color": "Sail / Black",
+      "size": "8.5",
+      "price": "159.00",
+      "compareAtPrice": "185.00",
+      "inStock": true
+    },
+    {
+      "color": "Sail / Black",
+      "size": "9",
+      "price": "159.00",
+      "compareAtPrice": "185.00",
+      "inStock": true
+    },
+    {
+      "color": "Sail / Black",
+      "size": "10",
+      "price": "159.00",
+      "compareAtPrice": "185.00",
+      "inStock": true
+    },
+    {
+      "color": "White / Sage",
+      "size": "5",
+      "price": "159.00",
+      "compareAtPrice": "185.00",
+      "inStock": true
+    },
+    {
+      "color": "White / Sage",
+      "size": "5.5",
+      "price": "159.00",
+      "compareAtPrice": "185.00",
+      "inStock": true
+    },
+    {
+      "color": "White / Sage",
+      "size": "6",
+      "price": "159.00",
+      "compareAtPrice": "185.00",
+      "inStock": true
+    },
+    {
+      "color": "White / Sage",
+      "size": "6.5",
+      "price": "159.00",
+      "compareAtPrice": "185.00",
+      "inStock": true
+    },
+    {
+      "color": "White / Sage",
+      "size": "7",
+      "price": "159.00",
+      "compareAtPrice": "185.00",
+      "inStock": true
+    },
+    {
+      "color": "White / Sage",
+      "size": "7.5",
+      "price": "159.00",
+      "compareAtPrice": "185.00",
+      "inStock": true
+    },
+    {
+      "color": "White / Sage",
+      "size": "8",
+      "price": "159.00",
+      "compareAtPrice": "185.00",
+      "inStock": true
+    },
+    {
+      "color": "White / Sage",
+      "size": "8.5",
+      "price": "159.00",
+      "compareAtPrice": "185.00",
+      "inStock": true
+    },
+    {
+      "color": "White / Sage",
+      "size": "9",
+      "price": "159.00",
+      "compareAtPrice": "185.00",
+      "inStock": true
+    },
+    {
+      "color": "White / Sage",
+      "size": "10",
+      "price": "159.00",
+      "compareAtPrice": "185.00",
+      "inStock": true
+    }
+  ]
+}

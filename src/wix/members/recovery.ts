@@ -31,7 +31,10 @@ async function isUnknownEmail(res: Response): Promise<boolean> {
 }
 
 /** Never throws. Every outcome except a send, an unknown email or a rate limit is `failed`. */
-export async function sendPasswordReset(email: string, redirect?: ResetRedirect): Promise<ResetOutcome> {
+export async function sendPasswordReset(
+  email: string,
+  redirect?: ResetRedirect,
+): Promise<ResetOutcome> {
   let res: Response;
   try {
     res = await wixFetch("/_api/iam/recovery/v1/send-email", {
@@ -44,6 +47,7 @@ export async function sendPasswordReset(email: string, redirect?: ResetRedirect)
   }
   if (res.ok || (await isUnknownEmail(res))) return "sent";
   if (res.status === 429) return "rate-limited";
-  if (import.meta.env.DEV) console.warn(`[kix] Send Recovery Email answered ${res.status}`);
+  if (import.meta.env.DEV)
+    console.warn(`[kix] Send Recovery Email answered ${res.status}`);
   return "failed";
 }

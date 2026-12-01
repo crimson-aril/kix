@@ -50,7 +50,7 @@ On `/products/<slug>`, once the 3D view (plan 11) is showing, a **Customize** pi
   - Permissions: read `SITE_MEMBER_AUTHOR`, insert `SITE_MEMBER`, update `SITE_MEMBER_AUTHOR`, remove `SITE_MEMBER_AUTHOR`.
   - Fields: `title` TEXT (product name at save time), `productId` TEXT, `productSlug` TEXT, `baseChoiceId` TEXT, `baseColor` TEXT (stock color name), `zones` OBJECT (`{ upper: "#RRGGBB", … }`, only the model's zones). System fields: `_id`, `_owner` (the member), `_createdDate`, `_updatedDate`.
   - Queries also filter on `_owner` = the member's ID, so a mistaken permission change can't widen what a page lists.
-  - "Newest first" and the shown "Saved <date>" both use `_updatedDate`, so Save Changes moves a design to the top.
+  - "Newest first" and the shown "Saved date" both use `_updatedDate`, so Save Changes moves a design to the top.
   - Reads right after a write (the panel list after a save, Get after insert) send `consistentRead: true`.
   - Every read is validated (zone keys, `#RRGGBB` hexes, string IDs) before use, because a member can write anything to their own item. An invalid item is skipped and logged.
 - **Account card reads on the server** as the member (the page already calls `fetchCurrentMember()`; this is one more sub-request: Query Data Items, limit 50, newest first). A failed read is logged with `console.error` (analytics can't run on the server). The card carries `data-designs-error`, so `saved-designs.ts` reports it with `captureError(…, 'design_list')` in the browser. Delete runs in the browser (`src/scripts/saved-designs.ts`) with a confirm step inside the row ("Delete this design?" Delete / Keep), not a browser dialog.
@@ -92,19 +92,19 @@ On `/products/<slug>`, once the 3D view (plan 11) is showing, a **Customize** pi
 
 - Read: `AGENTS.md`; plans 09, 10, 11 (Decisions and Result); `ProductView.tsx`, `ProductGallery.tsx`, `ShoeViewer.tsx`, `src/wix/models/{presets,product-models}.ts`, `src/pages/products/[slug].astro`, `src/pages/account.astro`, `src/wix/sdk.ts` (`wixFetch`, ambient auth), `member-store.ts`, `useMember.ts`, `members.ts`, `return-to.ts`, `analytics.ts`, `OptionGroup.tsx`, `global.css` (tokens, `ui-swatch`, `ui-size-option`, `ui-form-card`, `ui-gallery__*`), `site.css` (`.pdp*`, `.account*`), `design-system.astro` (Save Design specimen, CUSTOMIZABLE badge), `scripts/models/models.mjs` (`setup`, `wix()` token).
 - Wix docs (read for the installed `@wix/sdk` ^1.21 / REST v2):
-  - Create Data Collection (`SITE_MEMBER_AUTHOR`, `SITE_MEMBER` roles): https://dev.wix.com/docs/api-reference/business-solutions/cms/collection-management/data-collections/create-data-collection.md
-  - Insert `POST /wix-data/v2/items`: https://dev.wix.com/docs/api-reference/business-solutions/cms/data-items/insert-data-item.md
-  - Update `PUT /wix-data/v2/items/{id}`: https://dev.wix.com/docs/api-reference/business-solutions/cms/data-items/update-data-item.md (replaces the whole payload)
-  - Remove `DELETE /wix-data/v2/items/{id}?dataCollectionId=`: https://dev.wix.com/docs/api-reference/business-solutions/cms/data-items/remove-data-item.md
-  - Get `GET /wix-data/v2/items/{id}?dataCollectionId=` (`consistentRead` after a write): https://dev.wix.com/docs/api-reference/business-solutions/cms/data-items/get-data-item.md
-  - Query `POST /wix-data/v2/items/query` (filter, sort, offset paging): https://dev.wix.com/docs/api-reference/business-solutions/cms/data-items/query-data-items.md
+  - Create Data Collection (`SITE_MEMBER_AUTHOR`, `SITE_MEMBER` roles): <https://dev.wix.com/docs/api-reference/business-solutions/cms/collection-management/data-collections/create-data-collection.md>
+  - Insert `POST /wix-data/v2/items`: <https://dev.wix.com/docs/api-reference/business-solutions/cms/data-items/insert-data-item.md>
+  - Update `PUT /wix-data/v2/items/{id}`: <https://dev.wix.com/docs/api-reference/business-solutions/cms/data-items/update-data-item.md> (replaces the whole payload)
+  - Remove `DELETE /wix-data/v2/items/{id}?dataCollectionId=`: <https://dev.wix.com/docs/api-reference/business-solutions/cms/data-items/remove-data-item.md>
+  - Get `GET /wix-data/v2/items/{id}?dataCollectionId=` (`consistentRead` after a write): <https://dev.wix.com/docs/api-reference/business-solutions/cms/data-items/get-data-item.md>
+  - Query `POST /wix-data/v2/items/query` (filter, sort, offset paging): <https://dev.wix.com/docs/api-reference/business-solutions/cms/data-items/query-data-items.md>
 - Builds on plan 10 (`ProductModels`: parts → zones, presets) and plan 11 (`ShoeViewer` recolors from a `zones` prop; the gallery owns the 3D mode). The `ShoeViewer` API already takes arbitrary zone colors, so the viewer itself barely changes.
 
 ## Approach
 
 **State owner: `ProductView`.** The gallery and the buy column are siblings in the island, so `ProductView` holds the design state through a small hook, `useDesign` (in `CustomizePanel.tsx`'s module or `src/hooks/storefront/useDesign.ts`):
 
-```
+```ts
 { open: boolean, base: { choiceId, colorName, zones }, zones: ZoneColors, zone: Zone, savedId: string | null, dirty: boolean }
 ```
 
@@ -144,9 +144,10 @@ Errors carry the Wix error code (`details.applicationError.code`) or `network` f
 
 Focus: opening the panel moves focus to its heading (`tabIndex=-1`), and closing it returns focus to the Customize pill.
 
-**Account: `src/pages/account.astro`** gains a full-width `FormCard` "Saved Designs" (heading id `saved-designs-title`) below the two cards. Each row shows the product name (a link to Open), base color, zone dots, "Saved <date>", Open (`ui-button--quiet`) and Delete (`Trash2` icon button), with an inline confirm. With no designs: "No saved designs yet." plus a link to `/shop`. If the read fails: "We couldn't load your saved designs. Refresh to try again." Delete removes the row and announces "Design deleted." in a polite live region. A failed delete keeps the row and shows the error.
+**Account: `src/pages/account.astro`** gains a full-width `FormCard` "Saved Designs" (heading id `saved-designs-title`) below the two cards. Each row shows the product name (a link to Open), base color, zone dots, "Saved date", Open (`ui-button--quiet`) and Delete (`Trash` icon button), with an inline confirm. With no designs: "No saved designs yet." plus a link to `/shop`. If the read fails: "We couldn't load your saved designs. Refresh to try again." Delete removes the row and announces "Design deleted." in a polite live region. A failed delete keeps the row and shows the error.
 
 **New CSS** (`global.css`, primitives; sizes only, existing tokens):
+
 - `ui-customize` (+ `__head`, `__title`, `__zones`, `__swatches`, `__note`, `__list`, `__design`);
 - `ui-zone-option` (+ `__dot`);
 - `ui-swatch--sm`;
@@ -214,6 +215,7 @@ Each step is committed when its check passes.
 ## Result
 
 **Shipped.** In the 3D view, a Customize pill sits next to Photos and opens a panel in the buy column, under Color.
+
 - The panel has one chip per zone the model has (Court 1 Retro 4, Tempo Run 3, Nightshift High 2), each zone's Original swatch, and the 16-color palette. Every press recolors the shoe at once. Reset is there too.
 - Picking a stock color starts the design over from that color and says so.
 - Signed-in shoppers can Save Design, Save Changes and Save as New. Saves go to the `SavedDesigns` CMS collection straight from the browser as the member: no server route and no `elevate()`.
@@ -223,12 +225,14 @@ Each step is committed when its check passes.
 - The panel tells the shopper that Add to Cart adds the stock color.
 
 **Measured.**
+
 - Members: Wix enforces `SITE_MEMBER_AUTHOR` and `SITE_MEMBER`. Signed out, query and insert return 403 `WDE0027`. As the member, every call works.
 - `_owner` is the member's `id`, not `contactId`. The kit's comment in `members/types.ts` suggests `contactId`, which is wrong for this.
 - Bundles: the `ProductView` chunk is 10 KB gzipped. The 3D chunk is unchanged (247 KB gzipped). `dist/server` holds no three (7,944 KB).
 - Sub-requests: the product page is unchanged. `/account` goes from 1 to 2.
 
 **Differed from the plan, and why:**
+
 - **The phone's sticky frame applies while the panel is open,** not "while customized". That's when the shopper scrolls to the swatches.
 - **A palette color that equals the zone's Original is hidden.** Court 1 Retro's white Original and the palette's White were twin swatches.
 - **The account rows stack their actions on phones** (Open fills the line). At 390 the name and meta wrapped into a column 4 words wide.
@@ -246,6 +250,7 @@ Each step is committed when its check passes.
 - **Not built:** the plan's `dirty` flag. Clearing the status on a pick covers it.
 
 **Verification (run):**
+
 - `npm run models -- setup-designs`: the collection was created with read `SITE_MEMBER_AUTHOR`, insert `SITE_MEMBER`, update and remove `SITE_MEMBER_AUTHOR`, and 6 fields. A re-run reports "exists".
 - Spike as the member: insert, query by `_owner`, get, update and remove all returned 2xx, and Get after delete returned nothing.
 - In Chrome, on Court 1 Retro, Nightshift High and Tempo Run:
@@ -262,6 +267,7 @@ Each step is committed when its check passes.
 - PostHog events were seen in the debug log: `design_customize_opened`, `design_opened`, `design_saved`, `design_save_failed`. The MCP isn't authorized.
 
 **Not tested:**
+
 - A second member reading the first member's designs (no second account). Isolation rests on Wix's `SITE_MEMBER_AUTHOR` plus the `_owner` filter.
 - Real phones, Safari and Firefox.
 - The deep link with no WebGL (it follows plan 11's fallback).
@@ -271,6 +277,7 @@ Each step is committed when its check passes.
 **Test data left in Wix:** the two Court 1 Retro designs in your account (delete them from `/account` if you like).
 
 **Lessons:**
+
 - A CMS collection with `SITE_MEMBER_AUTHOR` permissions lets a headless site store member data from the browser, with no server route. `_owner` is the member ID.
 - In `global.css`, a variant declared before its base rule loses on equal specificity.
 - Async results that change UI state need a revision check, not just the closure's values.

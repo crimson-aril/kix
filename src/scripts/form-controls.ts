@@ -3,7 +3,7 @@
 // what the shopper typed.
 
 export interface Message {
-  tone: 'error' | 'info';
+  tone: "error" | "info";
   text: string;
   link?: { href: string; label: string };
   /** A button after the text (Start over, Sign out). */
@@ -15,45 +15,59 @@ export interface Message {
 export type Rule = (input: HTMLInputElement, form: HTMLFormElement) => string;
 
 export const emailRule: Rule = (input) => {
-  if (!input.value.trim()) return 'Enter your email address.';
-  if (input.validity.typeMismatch) return 'Enter a valid email address, like name@example.com.';
-  return '';
+  if (!input.value.trim()) return "Enter your email address.";
+  if (input.validity.typeMismatch)
+    return "Enter a valid email address, like name@example.com.";
+  return "";
 };
 
-export const firstNameRule: Rule = (input) => (input.value.trim() ? '' : 'Enter your first name.');
-export const lastNameRule: Rule = (input) => (input.value.trim() ? '' : 'Enter your last name.');
+export const firstNameRule: Rule = (input) =>
+  input.value.trim() ? "" : "Enter your first name.";
+export const lastNameRule: Rule = (input) =>
+  input.value.trim() ? "" : "Enter your last name.";
 
-export const NETWORK_ERROR: Message = { tone: 'error', text: "We couldn't reach Kix. Check your connection and try again." };
+export const NETWORK_ERROR: Message = {
+  tone: "error",
+  text: "We couldn't reach Kix. Check your connection and try again.",
+};
 
-function fillMessage(target: HTMLElement, message: Pick<Message, 'text' | 'link' | 'action'>) {
+function fillMessage(
+  target: HTMLElement,
+  message: Pick<Message, "text" | "link" | "action">,
+) {
   target.replaceChildren(document.createTextNode(message.text));
   if (message.link) {
-    const link = document.createElement('a');
+    const link = document.createElement("a");
     link.href = message.link.href;
     link.textContent = message.link.label;
-    target.append(' ', link);
+    target.append(" ", link);
   }
   if (message.action) {
     const { label, run } = message.action;
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'ui-form-alert__action';
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "ui-form-alert__action";
     button.textContent = label;
-    button.addEventListener('click', run);
-    target.append(' ', button);
+    button.addEventListener("click", run);
+    target.append(" ", button);
   }
 }
 
 const setFlag = (element: Element, name: string, on: boolean) => {
-  if (on) element.setAttribute(name, 'true');
+  if (on) element.setAttribute(name, "true");
   else element.removeAttribute(name);
 };
 
 /** Wires validation listeners on `form` and returns the controls its submit handler needs. */
-export function createFormControls(form: HTMLFormElement, rules: Record<string, Rule>) {
-  const alert = form.querySelector<HTMLElement>('[data-form-alert]');
-  const alertMessage = form.querySelector<HTMLElement>('[data-form-alert-message]');
-  const status = form.querySelector<HTMLElement>('[data-form-status]');
+export function createFormControls(
+  form: HTMLFormElement,
+  rules: Record<string, Rule>,
+) {
+  const alert = form.querySelector<HTMLElement>("[data-form-alert]");
+  const alertMessage = form.querySelector<HTMLElement>(
+    "[data-form-alert-message]",
+  );
+  const status = form.querySelector<HTMLElement>("[data-form-status]");
   const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
   const typedIn = new Set<string>();
   // Fields showing a message from the server: kept until the shopper edits them or submits again,
@@ -64,10 +78,14 @@ export function createFormControls(form: HTMLFormElement, rules: Record<string, 
   form.noValidate = true;
 
   const input = (id: string) => form.querySelector<HTMLInputElement>(`#${id}`);
-  const errorLine = (field: HTMLInputElement) => document.getElementById(`${field.id}-error`);
+  const errorLine = (field: HTMLInputElement) =>
+    document.getElementById(`${field.id}-error`);
 
-  function showFieldError(field: HTMLInputElement, message: Pick<Message, 'text' | 'link' | 'action'>) {
-    field.setAttribute('aria-invalid', 'true');
+  function showFieldError(
+    field: HTMLInputElement,
+    message: Pick<Message, "text" | "link" | "action">,
+  ) {
+    field.setAttribute("aria-invalid", "true");
     const line = errorLine(field);
     if (!line) return;
     fillMessage(line, message);
@@ -75,7 +93,7 @@ export function createFormControls(form: HTMLFormElement, rules: Record<string, 
   }
 
   function clearFieldError(field: HTMLInputElement) {
-    field.removeAttribute('aria-invalid');
+    field.removeAttribute("aria-invalid");
     const line = errorLine(field);
     if (!line) return;
     line.hidden = true;
@@ -84,7 +102,7 @@ export function createFormControls(form: HTMLFormElement, rules: Record<string, 
 
   /** Returns true when the field passes. */
   function validate(field: HTMLInputElement): boolean {
-    const text = rules[field.id]?.(field, form) ?? '';
+    const text = rules[field.id]?.(field, form) ?? "";
     if (text) showFieldError(field, { text });
     else clearFieldError(field);
     return !text;
@@ -95,7 +113,10 @@ export function createFormControls(form: HTMLFormElement, rules: Record<string, 
     serverErrors.clear();
     const invalid = Object.keys(rules)
       .map(input)
-      .filter((field): field is HTMLInputElement => field !== null && !field.closest('[hidden]'))
+      .filter(
+        (field): field is HTMLInputElement =>
+          field !== null && !field.closest("[hidden]"),
+      )
       .filter((field) => !validate(field));
     invalid[0]?.focus();
     return invalid.length === 0;
@@ -133,56 +154,78 @@ export function createFormControls(form: HTMLFormElement, rules: Record<string, 
 
   function setBusy(on: boolean) {
     busy = on;
-    setFlag(form, 'aria-busy', on);
-    form.querySelectorAll<HTMLInputElement>('input:not([type="checkbox"])').forEach((field) => { field.readOnly = on; });
-    form.querySelectorAll('button[type="submit"], [data-google], [data-verify-restart], input[type="checkbox"]').forEach((control) => setFlag(control, 'aria-disabled', on));
+    setFlag(form, "aria-busy", on);
+    form
+      .querySelectorAll<HTMLInputElement>('input:not([type="checkbox"])')
+      .forEach((field) => {
+        field.readOnly = on;
+      });
+    form
+      .querySelectorAll(
+        'button[type="submit"], [data-google], [data-verify-restart], input[type="checkbox"]',
+      )
+      .forEach((control) => setFlag(control, "aria-disabled", on));
     if (submit) {
-      setFlag(submit, 'aria-busy', on);
-      const label = submit.querySelector<HTMLElement>('[data-button-label]');
+      setFlag(submit, "aria-busy", on);
+      const label = submit.querySelector<HTMLElement>("[data-button-label]");
       const text = on ? submit.dataset.busyLabel : submit.dataset.label;
       if (label && text) label.textContent = text;
-      if (status) status.textContent = on && text ? text : '';
+      if (status) status.textContent = on && text ? text : "";
     }
   }
 
   /** Clears a field's value, typed state and error (Start over, a new code). */
   function resetField(field: HTMLInputElement) {
-    field.value = '';
+    field.value = "";
     typedIn.delete(field.id);
     serverErrors.delete(field.id);
     clearFieldError(field);
   }
 
-  form.addEventListener('input', (event) => {
+  form.addEventListener("input", (event) => {
     const field = event.target as HTMLInputElement;
     hideAlert();
     if (!rules[field.id]) return;
     typedIn.add(field.id);
     serverErrors.delete(field.id);
-    if (field.getAttribute('aria-invalid') === 'true' || field.type === 'checkbox') validate(field);
+    if (
+      field.getAttribute("aria-invalid") === "true" ||
+      field.type === "checkbox"
+    )
+      validate(field);
     // A new password can make a typed confirmation match or stop matching.
-    if (field.id === 'register-password' && typedIn.has('register-confirm')) {
-      const confirm = input('register-confirm');
+    if (field.id === "register-password" && typedIn.has("register-confirm")) {
+      const confirm = input("register-confirm");
       if (confirm) validate(confirm);
     }
   });
 
-  form.addEventListener('focusout', (event) => {
+  form.addEventListener("focusout", (event) => {
     const field = event.target as HTMLInputElement;
-    if (rules[field.id] && typedIn.has(field.id) && !serverErrors.has(field.id) && !busy) validate(field);
+    if (
+      rules[field.id] &&
+      typedIn.has(field.id) &&
+      !serverErrors.has(field.id) &&
+      !busy
+    )
+      validate(field);
   });
 
   // The checkbox can't be read-only, so block toggling while a submit is in flight.
-  form.querySelectorAll<HTMLInputElement>('input[type="checkbox"]').forEach((box) => {
-    box.addEventListener('click', (event) => { if (busy) event.preventDefault(); });
-  });
+  form
+    .querySelectorAll<HTMLInputElement>('input[type="checkbox"]')
+    .forEach((box) => {
+      box.addEventListener("click", (event) => {
+        if (busy) event.preventDefault();
+      });
+    });
 
   // No-JS: submit buttons render disabled, so nothing can post a password anywhere without this script.
-  submit?.removeAttribute('disabled');
+  submit?.removeAttribute("disabled");
 
   return {
     input,
-    value: (id: string) => input(id)?.value ?? '',
+    value: (id: string) => input(id)?.value ?? "",
     typed: (id: string) => typedIn.has(id),
     isBusy: () => busy,
     validate,

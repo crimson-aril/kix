@@ -15,7 +15,8 @@ export type ImgSrc = (value: any, width: number, height: number) => string;
 export const MEMBER_FIELDSETS = ["FULL"] as const;
 
 /** The member's id on either transport; "" when the raw object isn't a member. */
-export const memberId = (raw: Raw | undefined): string => raw?._id ?? raw?.id ?? "";
+export const memberId = (raw: Raw | undefined): string =>
+  raw?._id ?? raw?.id ?? "";
 
 /**
  * Raw member → CurrentMember. displayName is the first non-empty of nickname, "first last", the

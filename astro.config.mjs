@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig, envField, fontProviders } from 'astro/config';
+import { defineConfig, envField, fontProviders } from "astro/config";
 import wix from "@wix/astro";
 import wixPages from "@wix/astro-pages";
 
@@ -11,18 +11,68 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
-    // The lazy 3D viewer (plan 11): pre-bundle its packages at dev startup. Found mid-request, they
-    // make Vite re-bundle SSR deps while pages render, mixing two Reacts ("Invalid hook call").
-    // The Cloudflare adapter forwards this list to the server environment too.
     optimizeDeps: {
       include: ["three", "three/examples/jsm/environments/RoomEnvironment.js", "@react-three/fiber", "@react-three/drei"],
     },
+    environments: {
+      client: {
+        build: {
+          rolldownOptions: {
+            output: {
+              strictExecutionOrder: true,
+              codeSplitting: {
+                groups: [
+                  {
+                    name: 'three-core',
+                    test: /node_modules[\\/]three[\\/]/,
+                    maxSize: 400000,
+                    priority: 30,
+                  },
+                  {
+                    name: 'r3f-vendor',
+                    test: /node_modules[\\/](@react-three|three-stdlib|maath|troika)/,
+                    maxSize: 400000,
+                    priority: 25,
+                  },
+                  {
+                    name: 'react-vendor',
+                    test: /node_modules[\\/](react|react-dom|scheduler)/,
+                    priority: 20,
+                  },
+                  {
+                    name: 'wix-ecom',
+                    test: /node_modules[\\/]@wix[\\/](ecom|stores|categories)/,
+                    maxSize: 350000,
+                    priority: 18,
+                  },
+                  {
+                    name: 'wix-vendor',
+                    test: /node_modules[\\/]@wix/,
+                    maxSize: 350000,
+                    priority: 15,
+                  },
+                ],
+              },
+            },
+          },
+        },
+      },
+    },
   },
+
   // PostHog (plan 06). Public by design; optional so a missing value turns analytics off, never the site.
   env: {
     schema: {
-      PUBLIC_POSTHOG_PROJECT_TOKEN: envField.string({ context: "client", access: "public", optional: true }),
-      PUBLIC_POSTHOG_HOST: envField.string({ context: "client", access: "public", optional: true }),
+      PUBLIC_POSTHOG_PROJECT_TOKEN: envField.string({
+        context: "client",
+        access: "public",
+        optional: true,
+      }),
+      PUBLIC_POSTHOG_HOST: envField.string({
+        context: "client",
+        access: "public",
+        optional: true,
+      }),
     },
   },
   fonts: [

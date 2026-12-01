@@ -31,7 +31,13 @@ export interface CartState {
   open: boolean;
 }
 
-const EMPTY: CartState = { cart: null, busy: false, pendingProductId: null, error: null, open: false };
+const EMPTY: CartState = {
+  cart: null,
+  busy: false,
+  pendingProductId: null,
+  error: null,
+  open: false,
+};
 
 let state: CartState = EMPTY;
 const listeners = new Set<() => void>();
@@ -61,7 +67,10 @@ async function run(op: () => Promise<Cart>): Promise<void> {
   try {
     setState({ cart: await op(), busy: false });
   } catch (e) {
-    setState({ busy: false, error: e instanceof Error ? e.message : String(e) });
+    setState({
+      busy: false,
+      error: e instanceof Error ? e.message : String(e),
+    });
     throw e;
   }
 }
@@ -93,7 +102,10 @@ export async function addLine(
   }
 }
 
-export async function updateLineQuantity(lineItemId: string, quantity: number): Promise<void> {
+export async function updateLineQuantity(
+  lineItemId: string,
+  quantity: number,
+): Promise<void> {
   await run(() => apiUpdate(lineItemId, quantity));
 }
 
@@ -124,7 +136,10 @@ export async function goToCheckout(): Promise<void> {
     const url = await checkoutUrl();
     window.location.href = url;
   } catch (e) {
-    setState({ busy: false, error: e instanceof Error ? e.message : String(e) });
+    setState({
+      busy: false,
+      error: e instanceof Error ? e.message : String(e),
+    });
     throw e;
   }
 }

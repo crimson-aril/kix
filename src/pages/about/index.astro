@@ -1,0 +1,104 @@
+---
+// About Kix (/about, plan 16): brand overview, 3D customization story and company links.
+import { ArrowRight, Palette, Rotate3d, ShieldCheck } from "@lucide/astro";
+import Button from "../../components/ui/Button.astro";
+import FormCard from "../../components/ui/FormCard.astro";
+import InfoBlock from "../../components/ui/InfoBlock.astro";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+
+const companyLinks = [
+  {
+    title: "Sustainability",
+    text: "How made-to-order color customization and durable design guide how we build.",
+    href: "/about/sustainability",
+    cta: "Read Our Approach",
+  },
+  {
+    title: "Careers",
+    text: "Explore the craft, 3D engineering and storefront teams behind Kix.",
+    href: "/careers",
+    cta: "View Teams",
+  },
+  {
+    title: "News",
+    text: "Latest Kix sneaker drops, 3D studio updates and product highlights.",
+    href: "/news",
+    cta: "Read Updates",
+  },
+];
+---
+
+<SiteLayout
+  title="About Kix · Kix"
+  description="Meet Kix: interactive 3D sneakers designed to spin, recolor and wear your way."
+>
+  <div class="editorial">
+    <nav class="ui-breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li aria-current="page">About Kix</li>
+      </ol>
+    </nav>
+
+    <header class="editorial__head">
+      <p class="ui-eyebrow">Company</p>
+      <h1 class="ui-page-title ui-page-title--lg">Built to Move</h1>
+      <p class="ui-lead">
+        Kix pairs clean athletic silhouettes with an interactive 3D studio so
+        you can inspect every stitch, recolor each zone, and step out in a pair
+        that fits your rotation.
+      </p>
+      <div class="editorial__actions">
+        <Button href="/shop" size="lg" label="Explore Sneakers" />
+        <Button
+          href="/customize"
+          variant="secondary"
+          size="lg"
+          label="Customize in 3D"
+        />
+      </div>
+    </header>
+
+    <section class="editorial__section" aria-labelledby="about-pillars">
+      <h2 id="about-pillars" class="sr-only">What Kix Stands For</h2>
+      <FormCard title="Design Meets Motion" level={2}>
+        <div class="editorial__grid">
+          <InfoBlock
+            title="3D-First Inspection"
+            text="Spin silhouettes from any angle before choosing a stock colorway or building your own."
+          >
+            <Rotate3d />
+          </InfoBlock>
+          <InfoBlock
+            title="Custom Zone Palettes"
+            text="Tune upper, sole, laces and accent colors and share builds with a compact KIX code."
+          >
+            <Palette />
+          </InfoBlock>
+          <InfoBlock
+            title="Direct Checkout"
+            text="Transparent cart totals, member order tracking and secure Wix-hosted checkout."
+          >
+            <ShieldCheck />
+          </InfoBlock>
+        </div>
+      </FormCard>
+    </section>
+
+    <section class="editorial__section" aria-labelledby="about-more">
+      <h2 id="about-more" class="sr-only">More About Kix</h2>
+      <div class="editorial__grid">
+        {companyLinks.map((item) => (
+          <a class="ui-link-card" href={item.href}>
+            <h3 class="ui-link-card__title">{item.title}</h3>
+            <p class="ui-link-card__text">{item.text}</p>
+            <span class="ui-link-card__cta">
+              {item.cta}
+              <ArrowRight aria-hidden="true" />
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</SiteLayout>

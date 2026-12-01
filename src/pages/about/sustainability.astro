@@ -1,0 +1,77 @@
+---
+// Sustainability (/about/sustainability, plan 16): honest approach without invented metrics.
+import { Package, Palette, Rotate3d } from "@lucide/astro";
+import Button from "../../components/ui/Button.astro";
+import FeatureList from "../../components/ui/FeatureList.astro";
+import FormCard from "../../components/ui/FormCard.astro";
+import InfoBlock from "../../components/ui/InfoBlock.astro";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+
+const practices = [
+  "Made-to-order color customization through KIX design codes reduces speculative custom inventory.",
+  "Interactive 3D previews let shoppers inspect every angle and colorway before ordering.",
+  "Each product page lists the silhouette's Materials and Care details so pairs last longer in rotation.",
+];
+---
+
+<SiteLayout
+  title="Sustainability · About Kix · Kix"
+  description="How Kix approaches made-to-order custom sneakers, transparent product care and intentional drops."
+>
+  <div class="editorial">
+    <nav class="ui-breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/about">About Kix</a></li>
+        <li aria-current="page">Sustainability</li>
+      </ol>
+    </nav>
+
+    <header class="editorial__head">
+      <p class="ui-eyebrow">Company</p>
+      <h1 class="ui-page-title">Sustainability</h1>
+      <p class="ui-lead">
+        Thoughtful silhouettes, clear care details, and made-to-order color
+        builds that focus on pairs you actually want to wear.
+      </p>
+    </header>
+
+    <section class="editorial__section" aria-labelledby="sustainability-pillars">
+      <h2 id="sustainability-pillars" class="sr-only">Our Approach</h2>
+      <FormCard title="Intentional Footwear" level={2}>
+        <div class="editorial__stack">
+          <div class="editorial__grid">
+            <InfoBlock
+              title="Custom on Demand"
+              text="Personalized zone palettes are encoded only when you choose to build and order."
+            >
+              <Palette />
+            </InfoBlock>
+            <InfoBlock
+              title="Preview Before You Buy"
+              text="Spin models in 3D and verify color combinations so fewer pairs miss the mark."
+            >
+              <Rotate3d />
+            </InfoBlock>
+            <InfoBlock
+              title="Care &amp; Longevity"
+              text="Every sneaker lists clear material and care guidance directly on its product page."
+            >
+              <Package />
+            </InfoBlock>
+          </div>
+          <FeatureList items={practices} />
+          <div class="editorial__actions">
+            <Button href="/customize" size="lg" label="Customize Your Pair" />
+            <Button
+              href="/about"
+              variant="secondary"
+              size="lg"
+              label="About Kix"
+            />
+          </div>
+        </div>
+      </FormCard>
+    </section>
+  </div>
+</SiteLayout>

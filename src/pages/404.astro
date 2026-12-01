@@ -1,0 +1,28 @@
+---
+// Custom 404 page (plan 16): catches unmatched routes in SSR mode and returns HTTP 404.
+import Button from "../components/ui/Button.astro";
+import SiteLayout from "../layouts/SiteLayout.astro";
+
+Astro.response.status = 404;
+---
+
+<SiteLayout
+  title="Page not found · Kix"
+  description="The page you requested could not be found."
+>
+  <div class="explore-missing ui-empty">
+    <h1 class="ui-page-title">This page doesn't exist.</h1>
+    <p class="ui-empty__text">
+      The link may have moved or the address may be misspelled.
+    </p>
+    <div class="ui-empty__actions">
+      <Button href="/shop" size="lg" label="Shop All Sneakers" />
+      <Button
+        href="/"
+        variant="secondary"
+        size="lg"
+        label="Back to Home"
+      />
+    </div>
+  </div>
+</SiteLayout>

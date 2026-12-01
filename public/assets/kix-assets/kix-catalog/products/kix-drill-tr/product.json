@@ -1,0 +1,281 @@
+{
+  "name": "Kix Drill TR",
+  "slug": "kix-drill-tr",
+  "productType": "PHYSICAL",
+  "price": {
+    "amount": "109.00",
+    "currency": "USD"
+  },
+  "descriptionHtml": "<p>Lift, jump, sprint, repeat. A wide, stable base keeps you grounded through every set.</p><p>Side support wraps the midfoot for quick cuts and lateral moves.</p>",
+  "categories": [
+    "sports",
+    "training",
+    "men"
+  ],
+  "options": {
+    "colors": [
+      {
+        "name": "Black / Blaze",
+        "hex": "#1C1C1C",
+        "photos": [
+          "photos/black-blaze.png"
+        ]
+      },
+      {
+        "name": "Stone",
+        "hex": "#BDB6A8",
+        "photos": [
+          "photos/stone.png"
+        ]
+      }
+    ],
+    "sizes": [
+      "7",
+      "7.5",
+      "8",
+      "8.5",
+      "9",
+      "9.5",
+      "10",
+      "10.5",
+      "11",
+      "12"
+    ],
+    "sizeOptionName": "Size"
+  },
+  "customTextFields": [
+    {
+      "title": "Design code",
+      "required": false,
+      "maxLength": 20
+    }
+  ],
+  "infoSections": [
+    {
+      "title": "Features",
+      "html": "<p>Wide, flat base for lifting</p><p>Midfoot side support</p><p>Durable mesh and synthetic upper</p><p>Rubber outsole with multi-directional grip</p>"
+    },
+    {
+      "title": "Materials",
+      "html": "<p>Upper: mesh and synthetic. Sole: rubber.</p>"
+    },
+    {
+      "title": "Care",
+      "html": "<p>Wipe clean with a soft, damp cloth.</p>"
+    }
+  ],
+  "photos": [
+    {
+      "file": "photos/black-blaze.png",
+      "color": "Black / Blaze",
+      "alt": "Kix Drill TR in Black / Blaze",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 3147861,
+      "main": true
+    },
+    {
+      "file": "photos/stone.png",
+      "color": "Stone",
+      "alt": "Kix Drill TR in Stone",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 3147861,
+      "main": false
+    }
+  ],
+  "model": {
+    "file": "model.glb",
+    "bytes": 3589180,
+    "madeFromColor": "Stone",
+    "rotateYDegrees": 0,
+    "zones": [
+      "upper",
+      "sole",
+      "accent"
+    ],
+    "parts": [
+      {
+        "mesh": "tripo_part_0",
+        "zone": "upper",
+        "label": "Upper, cage and laces"
+      },
+      {
+        "mesh": "tripo_part_1",
+        "zone": "sole",
+        "label": "Outsole"
+      },
+      {
+        "mesh": "tripo_part_2",
+        "zone": "accent",
+        "label": "Midsole"
+      },
+      {
+        "mesh": "tripo_part_3",
+        "zone": "accent",
+        "label": "Tongue top"
+      }
+    ],
+    "colorPresets": [
+      {
+        "color": "Black / Blaze",
+        "zones": {
+          "accent": "#F2561D",
+          "sole": "#1C1C1C",
+          "upper": "#1C1C1C"
+        }
+      },
+      {
+        "color": "Stone",
+        "zones": {
+          "accent": "#A39A8B",
+          "sole": "#8C8476",
+          "upper": "#A39A8B"
+        }
+      }
+    ],
+    "matchesLocal": true
+  },
+  "variants": [
+    {
+      "color": "Black / Blaze",
+      "size": "7",
+      "price": "109.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Black / Blaze",
+      "size": "7.5",
+      "price": "109.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Black / Blaze",
+      "size": "8",
+      "price": "109.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Black / Blaze",
+      "size": "8.5",
+      "price": "109.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Black / Blaze",
+      "size": "9",
+      "price": "109.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Black / Blaze",
+      "size": "9.5",
+      "price": "109.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Black / Blaze",
+      "size": "10",
+      "price": "109.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Black / Blaze",
+      "size": "10.5",
+      "price": "109.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Black / Blaze",
+      "size": "11",
+      "price": "109.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Black / Blaze",
+      "size": "12",
+      "price": "109.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Stone",
+      "size": "7",
+      "price": "109.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Stone",
+      "size": "7.5",
+      "price": "109.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Stone",
+      "size": "8",
+      "price": "109.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Stone",
+      "size": "8.5",
+      "price": "109.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Stone",
+      "size": "9",
+      "price": "109.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Stone",
+      "size": "9.5",
+      "price": "109.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Stone",
+      "size": "10",
+      "price": "109.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Stone",
+      "size": "10.5",
+      "price": "109.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Stone",
+      "size": "11",
+      "price": "109.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Stone",
+      "size": "12",
+      "price": "109.00",
+      "compareAtPrice": null,
+      "inStock": true
+    }
+  ]
+}

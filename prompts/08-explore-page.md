@@ -26,7 +26,7 @@ A shopper opens `/shop` (every Kix sneaker) or any `/category/<slug>` page (a sp
 ## Decisions
 
 - **One category per page** (user). `/shop` and `/category/[slug]` mount the same island. Sidebar sport links and header gender links are each a page; nothing combines two categories, so the kit's shop store is used unchanged.
-- **Bag button links to `/products/<slug>`** (user), labelled "Choose options for <name>", exactly as `ProductCard.astro` does on home.
+- **Bag button links to `/products/<slug>`** (user), labelled "Choose options for name", exactly as `ProductCard.astro` does on home.
 - **One analytics event, `catalog_filtered`** (user). Properties: `filter: 'category' | 'price' | 'color' | 'search' | 'clear'` and `category: <slug> | 'all'`. Never the search text, prices or color names.
 - **Search text stays out of PostHog.** The kit writes the search into the URL (`?q=`), and PostHog records URLs on every event. Two layers in `PostHog.astro`:
   - `mask_personal_data_properties: true` and `custom_personal_data_properties: ['q']` (posthog-js config, `@posthog/types/dist/posthog-config.d.ts`). This masks `q` in `$current_url`, `$pageleave`, heatmaps and session replay (the review traced each in the SDK source).
@@ -93,6 +93,7 @@ Canvas 1055px wide; I treat it as a downscaled 1440px page (×1.365), the lesson
 **Layout.** White page. Left sidebar ≈ 290px wide with a 1px light-grey right border running the page height; text inset ≈ 53px (aligned with the logo). Main column starts ≈ 33px after the border and ends aligned with the header's account icon.
 
 **Sidebar, top to bottom.**
+
 1. "SNEAKER'S" heading: condensed uppercase, ≈ 36px, weight 600, black.
 2. Category list, ≈ 58px line pitch, starting ≈ 53px below the heading. Items condensed uppercase ≈ 21px weight 500 in grey with the count in parentheses ("RUNNING (320)"). The active item ("LIFESTYLE (632)") is black, weight 600, indented ≈ 23px, with a 2px light-grey vertical bar ≈ 31px tall at the list's left edge.
 3. ≈ 95px gap, then "FILTER" heading (same style as 1).
@@ -101,6 +102,7 @@ Canvas 1055px wide; I treat it as a downscaled 1440px page (×1.365), the lesson
 6. "COLOR" label (same as 4), then 15 round dots ≈ 27px in 5 columns, ≈ 15px column gap and ≈ 22px row gap; light dots have a faint border.
 
 **Main column.**
+
 1. Headline "632 LIFESTYLE SNEAKERS": condensed uppercase ≈ 64px, weight 600, black, top-aligned with the sidebar heading.
 2. Search, right-aligned on the headline row: a light-grey filled field ≈ 358 × 68px with "SEARCH" placeholder (condensed uppercase ≈ 24px, grey), joined to a black square button ≈ 75 × 68px holding a white search icon. Square corners (≈ 2px).
 3. Grid: 3 columns, ≈ 33px column gap, ≈ 41px row gap, starting ≈ 68px under the headline.
@@ -112,7 +114,7 @@ Canvas 1055px wide; I treat it as a downscaled 1440px page (×1.365), the lesson
 
 **Data flow.**
 
-```
+```astro
 /shop.astro                                   /category/[slug].astro
   fetchCategories() → sports (by slug)          fetchCategoryBySlug(slug) → 404 page when null
   parseShopUrl(Astro.url.searchParams)          then in parallel: searchCatalog({ categoryId, ...url }),
@@ -136,6 +138,7 @@ Canvas 1055px wide; I treat it as a downscaled 1440px page (×1.365), the lesson
 **Owners.** Catalog, counts, prices, facets: Wix Stores through the kit's `catalog.ts` and `useShop`. URL state: the kit's `shop-store.ts`. Rendering: our React primitives. Analytics: PostHog through `track()`.
 
 **New tokens** (in `global.css` `:root`, next to `--ds-option-swatch`):
+
 - `--ds-filter-swatch: 28px` (color filter dot)
 - `--ds-range-thumb: 15px`, `--ds-range-track: 2px` (price slider)
 - `--ds-busy-opacity: .5` (dimmed grid while a query runs)
@@ -143,6 +146,7 @@ Canvas 1055px wide; I treat it as a downscaled 1440px page (×1.365), the lesson
 Every color maps to an existing token: field fill `--color-muted-fill`, inactive category and slider labels `--color-text-secondary`, active bar `--color-state-disabled`, sidebar border `--color-border`, track, thumbs and buttons `--color-black`, skeleton tiles `--color-muted-fill`, swatch border as `.ds-color-option` (`rgb(17 17 17 / 12%)`, moved into the new primitive), radii `--radius-xs`. Tile tones while an image loads cycle `beige, aqua, rose, mint, peach, periwinkle, lilac, coral` from `tones.ts`. Swatch fill is the data's hex, passed as `--swatch-color` (data, not a design value).
 
 **New primitive classes** (styles in `global.css`, sizes with `clamp()` so desktop values shrink with the viewport):
+
 - `ui-product-card--listing`: square image with no radius, name and price on one wrapping row, the bag flush right. Shared `ui-product-card__*` classes otherwise.
 - `ui-product-card--skeleton`: a muted square and two muted text bars.
 - `ui-filter-heading` (SNEAKERS, FILTER), `ui-filter-label` (PRICE, COLOR)
@@ -237,7 +241,7 @@ Each step ends with `npm run check` passing and a commit.
 
 ## Result
 
-**What shipped**
+### What shipped?
 
 - `/shop` (every sneaker, scoped to Sports) and `/category/[slug]` (any category, with the kit's SEO item-page machinery) render on the server from Wix with the URL's filters, then hand over to the `ShopView` island on the kit's `useShop`.
 - **Sidebar:** All plus the five sports with Wix's counts (4, 2, 2, 2, 2), the price slider and 24 color dots. On phones it becomes category pills and a Filters toggle.
@@ -246,7 +250,7 @@ Each step ends with `npm run check` passing and a commit.
 - **Analytics:** `catalog_filtered` goes to PostHog. Search text never reaches PostHog: URL properties are masked, and referrers are masked in `before_send`.
 - **Kit fix:** the result count now includes the search.
 
-**Differences from the plan and why**
+### Differences from the plan and why
 
 - `src/components/storefront/explore.ts` (nav, labels, URL view) holds logic the two pages share. It wasn't in the file list.
 - The slider commits on the native `change` event, with a 500ms pause for keyboard steps. My first version committed on every key-up, and 50 arrow presses sent 50 queries.
@@ -274,7 +278,7 @@ Each step ends with `npm run check` passing and a commit.
 
 Every size is estimated from the 1055px image as ×1.365.
 
-**Lessons**
+### Lessons
 
 - A kit store's `loading` flag is true during SSR and its own revalidation. Dim only on the shopper's changes.
 - React's `onChange` on a range input fires per step. Commit on the native `change` event.

@@ -4,7 +4,7 @@ Status: approved
 
 <!-- review → approved → done, or dropped. Only the user approves. -->
 
-**Request:** "Read `.posthog/wizard-spellbook-FgsbwX/README.md` and complete the task described in the Wizard's spell books. Inspect what has already been done before making changes." The spell book's task is "Set up PostHog SDK integration" (Wizard program `posthog-integration`, detected framework Astro). Its docs: https://posthog.com/docs/libraries/astro and https://posthog.com/docs.
+**Request:** "Read `.posthog/wizard-spellbook-FgsbwX/README.md` and complete the task described in the Wizard's spell books. Inspect what has already been done before making changes." The spell book's task is "Set up PostHog SDK integration" (Wizard program `posthog-integration`, detected framework Astro). Its docs: <https://posthog.com/docs/libraries/astro> and <https://posthog.com/docs>.
 
 ## Goal
 
@@ -107,18 +107,18 @@ When this plan is done:
   - `posthog:instrument-error-tracking`.
   - `posthog:building-a-dashboard`.
 - **Docs:**
-  - https://posthog.com/docs/libraries/astro (snippet, `is:inline`, `defaults: '2026-08-30'`)
-  - https://posthog.com/docs/libraries/js/config (`defaults` history, `capture_exceptions`, `mask_all_element_attributes`, `before_send`)
-  - https://posthog.com/docs/session-replay/privacy (`ph-no-capture`, `maskAllInputs`)
-  - https://posthog.com/docs/session-replay/network-recording (`recordBody` and `recordHeaders`)
-  - https://posthog.com/docs/product-analytics/autocapture
-  - https://posthog.com/docs/getting-started/identify-users
+  - <https://posthog.com/docs/libraries/astro> (snippet, `is:inline`, `defaults: '2026-08-30'`)
+  - <https://posthog.com/docs/libraries/js/config> (`defaults` history, `capture_exceptions`, `mask_all_element_attributes`, `before_send`)
+  - <https://posthog.com/docs/session-replay/privacy> (`ph-no-capture`, `maskAllInputs`)
+  - <https://posthog.com/docs/session-replay/network-recording> (`recordBody` and `recordHeaders`)
+  - <https://posthog.com/docs/product-analytics/autocapture>
+  - <https://posthog.com/docs/getting-started/identify-users>
 - **Source checked by the plan reviewer:** posthog-js 1.439.1 and `@posthog/types` (option names, the `sendBeacon` transport, `$user_state`, `ph-no-capture` in autocapture and replay, the localhost test-user default).
 - **Builds on:** plan 05 (Wix Members: member store, account menu, auth forms, sign-out routes).
 
 ## Approach
 
-```
+```astro
 SiteLayout <head> ─ PostHog.astro (snippet + init, reads astro:env/client via define:vars)
                           │ window.posthog (stub, then the SDK)
 src/scripts/analytics.ts ─┤ track(event, props, {beacon}) · identifyMember(id) · resetIdentity({ifIdentified})
@@ -156,7 +156,7 @@ else posthog.init(token, { api_host: host, defaults: '2026-08-30', capture_excep
 ### Event catalog
 
 | Event | Properties | Where it fires |
-|---|---|---|
+| --- | --- | --- |
 | `auth_submitted` | `flow: 'sign_in' \| 'create_account'`, `method: 'email' \| 'google'` | `auth-form.ts`: email submit after validation passes; Google click (after the terms check on create account) |
 | `auth_failed` | `flow`, `step: 'credentials' \| 'email_code'`, `reason: string` | `auth-form.ts`, see the rules below |
 | `email_code_requested` | `flow` | `auth-form.ts`: the credentials result is `EMAIL_VERIFICATION_REQUIRED` and the code step opens |
@@ -171,7 +171,7 @@ else posthog.init(token, { api_host: host, defaults: '2026-08-30', capture_excep
 `auth_failed` fires with these values:
 
 | Case | `step` | `reason` |
-|---|---|---|
+| --- | --- | --- |
 | Credentials submit returns anything but SUCCESS or EMAIL_VERIFICATION_REQUIRED | `credentials` | the Wix `errorCode`, else the `state` (for example `OWNER_APPROVAL_REQUIRED`) |
 | Credentials submit throws (its catch) | `credentials` | `network` |
 | Code step returns a non-SUCCESS result, including a repeat `EMAIL_VERIFICATION_REQUIRED` (wrong code, new one sent) | `email_code` | the `errorCode`, else the `state` |

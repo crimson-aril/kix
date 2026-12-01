@@ -1,0 +1,77 @@
+---
+// Size Guide (/help/size-guide, plan 16): presents the catalog's real US size ranges (7 to 12 adult,
+// 1Y to 7Y youth) and foot-measuring guidance without invented fit claims.
+import { Footprints } from "@lucide/astro";
+import Button from "../../components/ui/Button.astro";
+import FeatureList from "../../components/ui/FeatureList.astro";
+import FormCard from "../../components/ui/FormCard.astro";
+import InfoBlock from "../../components/ui/InfoBlock.astro";
+import SpecTable from "../../components/ui/SpecTable.astro";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+
+const catalogRanges = [
+  { label: "Men's Sneakers", value: "US 7 to 12 (half sizes included)" },
+  { label: "Women's Sneakers", value: "US 7 to 12 (half sizes included)" },
+  { label: "Kids' Sneakers (Youth)", value: "US 1Y to 7Y" },
+];
+
+const measureSteps = [
+  "Stand barefoot or in your usual socks on a flat sheet of paper against a wall.",
+  "Mark the tip of your longest toe on both feet and measure from the wall edge.",
+  "Use the larger foot's measurement when choosing between two sizes.",
+  "Check each sneaker page's Fit & Sizing block for that model's exact available sizes.",
+];
+---
+
+<SiteLayout
+  title="Size Guide · Help Center · Kix"
+  description="Kix sneaker size ranges for Men's, Women's and Kids' silhouettes plus measuring steps."
+>
+  <div class="editorial">
+    <nav class="ui-breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/help">Help Center</a></li>
+        <li aria-current="page">Size Guide</li>
+      </ol>
+    </nav>
+
+    <header class="editorial__head">
+      <p class="ui-eyebrow">Support</p>
+      <h1 class="ui-page-title">Size Guide</h1>
+      <p class="ui-lead">
+        Standard US sizing across Men's, Women's and Kids' Kix sneakers. Check
+        the Fit &amp; Sizing section on any product page for live availability.
+      </p>
+    </header>
+
+    <section class="editorial__section" aria-labelledby="catalog-size-ranges-title">
+      <div class="editorial__grid editorial__grid--two">
+        <FormCard title="Catalog Size Ranges" level={2}>
+          <SpecTable rows={catalogRanges} />
+        </FormCard>
+
+        <FormCard title="How to Measure" level={2}>
+          <div class="editorial__stack">
+            <InfoBlock
+              title="Measure At Home"
+              text="Measure late in the day when feet are at their natural full length."
+            >
+              <Footprints />
+            </InfoBlock>
+            <FeatureList items={measureSteps} />
+          </div>
+        </FormCard>
+      </div>
+      <div class="editorial__actions">
+        <Button href="/shop" size="lg" label="Shop All Sneakers" />
+        <Button
+          href="/category/kids"
+          variant="secondary"
+          size="lg"
+          label="Shop Kids' Sneakers"
+        />
+      </div>
+    </section>
+  </div>
+</SiteLayout>

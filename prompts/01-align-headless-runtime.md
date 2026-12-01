@@ -26,8 +26,8 @@ Deploying the storefront or members templates, seeding Wix, changing the site or
 - Read `AGENTS.md`, `package.json`, `astro.config.mjs`, the installed `wix-headless-kit` and `wix-docs` skills, the shipped storefront and members `project/package.json`, and the Wix CLI instructions.
 - Installed: Astro 5.18.2, `@wix/astro` 2.75.4, `@wix/astro-pages` 2.0.9, hosting adapter 2.0.5, `@astrojs/react` 4.4.2.
 - Shipped storefront lockfile: Astro 7.3.3, Wix Astro integration family 3.0.0, `@astrojs/react` 6.0.6. The Wix 3 packages require Astro `^7.2.0` as a peer.
-- Wix docs: https://dev.wix.com/docs/go-headless/wix-managed-headless/full-integration-astro/get-started/connect-an-existing-astro-project ; https://dev.wix.com/docs/wix-cli/command-reference/project-creation/create-headless-link
-- Astro docs: https://docs.astro.build/en/reference/cli-reference/ ; https://v7-2.previews.docs.astro.build/en/guides/upgrade-to/v7/
+- Wix docs: <https://dev.wix.com/docs/go-headless/wix-managed-headless/full-integration-astro/get-started/connect-an-existing-astro-project> ; <https://dev.wix.com/docs/wix-cli/command-reference/project-creation/create-headless-link>
+- Astro docs: <https://docs.astro.build/en/reference/cli-reference/> ; <https://v7-2.previews.docs.astro.build/en/guides/upgrade-to/v7/>
 - Baseline on shell Node 22: `npm run build` fails at the Wix CLI Node gate. On Node 24.18: build passes with warnings. `npm run check` fails because the script is absent.
 
 ## Approach

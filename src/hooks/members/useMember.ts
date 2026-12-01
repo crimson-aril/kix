@@ -23,7 +23,11 @@ export interface UseMemberOptions {
 
 export interface UseMember extends MemberState {
   /** Submit the shipped in-app credential form; `returnTo` is where a SUCCESS lands. */
-  login: (email: string, password: string, options?: LoginOptions) => Promise<LoginResult>;
+  login: (
+    email: string,
+    password: string,
+    options?: LoginOptions,
+  ) => Promise<LoginResult>;
   register: (
     email: string,
     password: string,

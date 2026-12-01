@@ -10,16 +10,35 @@ import type { CartLine } from "../../wix/storefront/types";
 // Wix's line statuses in buyer words; IN_STOCK says nothing.
 function lineStatusCopy(line: CartLine): string | null {
   switch (line.status) {
-    case "IN_STOCK": return null;
-    case "PARTIALLY_IN_STOCK": return line.availableQuantity !== null ? `Only ${line.availableQuantity} available — lower the quantity` : "Only part of this quantity is available";
-    case "REMOVED_FROM_CATALOG": return "No longer sold";
-    case "OUT_OF_STOCK": return "Out of stock";
-    default: return "No longer available at this quantity";
+    case "IN_STOCK":
+      return null;
+    case "PARTIALLY_IN_STOCK":
+      return line.availableQuantity !== null
+        ? `Only ${line.availableQuantity} available — lower the quantity`
+        : "Only part of this quantity is available";
+    case "REMOVED_FROM_CATALOG":
+      return "No longer sold";
+    case "OUT_OF_STOCK":
+      return "Out of stock";
+    default:
+      return "No longer available at this quantity";
   }
 }
 
 export default function CartDrawer() {
-  const { cart, open, closeCart, busy, error, updateQuantity, removeLine, applyCoupon, removeCoupon, setNote, checkout } = useCart();
+  const {
+    cart,
+    open,
+    closeCart,
+    busy,
+    error,
+    updateQuantity,
+    removeLine,
+    applyCoupon,
+    removeCoupon,
+    setNote,
+    checkout,
+  } = useCart();
   const [code, setCode] = useState("");
   const [codeOpen, setCodeOpen] = useState(false);
   const [note, setNoteDraft] = useState<string | null>(null); // null = not edited: show the cart's
@@ -77,11 +96,15 @@ export default function CartDrawer() {
 
         <div className="flex-1 overflow-y-auto px-6 py-5">
           {lines.length === 0 && (
-            <p className="py-16 text-center text-sm text-muted-foreground">Your cart is empty.</p>
+            <p className="py-16 text-center text-sm text-muted-foreground">
+              Your cart is empty.
+            </p>
           )}
           {lines.map((line) => {
             const status = lineStatusCopy(line);
-            const atMax = line.availableQuantity !== null && line.quantity >= line.availableQuantity;
+            const atMax =
+              line.availableQuantity !== null &&
+              line.quantity >= line.availableQuantity;
             return (
               <div className="mb-6 flex gap-4" key={line.lineItemId}>
                 {line.imageUrl ? (
@@ -92,7 +115,10 @@ export default function CartDrawer() {
                     className="h-16 w-16 flex-shrink-0 rounded-md bg-secondary object-cover"
                   />
                 ) : (
-                  <div aria-hidden="true" className="h-16 w-16 flex-shrink-0 rounded-md bg-secondary" />
+                  <div
+                    aria-hidden="true"
+                    className="h-16 w-16 flex-shrink-0 rounded-md bg-secondary"
+                  />
                 )}
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-medium">{line.productName}</p>
@@ -102,26 +128,42 @@ export default function CartDrawer() {
                     </p>
                   ))}
                   {line.subscription && (
-                    <p className="mt-0.5 text-xs text-muted-foreground">Subscription: {line.subscription}</p>
+                    <p className="mt-0.5 text-xs text-muted-foreground">
+                      Subscription: {line.subscription}
+                    </p>
                   )}
-                  {status && <p className="mt-1 text-xs text-destructive">{status}</p>}
+                  {status && (
+                    <p className="mt-1 text-xs text-destructive">{status}</p>
+                  )}
                   <div className="mt-2 flex items-center">
                     <div className="inline-flex items-center gap-3 rounded-control border border-border px-2 py-0.5">
                       <button
                         type="button"
                         aria-label="Decrease quantity"
                         disabled={busy || line.quantity <= 1}
-                        onClick={() => updateQuantity(line.lineItemId, line.quantity - 1).catch(() => {})}
+                        onClick={() =>
+                          updateQuantity(
+                            line.lineItemId,
+                            line.quantity - 1,
+                          ).catch(() => {})
+                        }
                         className="px-1 text-base disabled:opacity-40"
                       >
                         −
                       </button>
-                      <span className="text-sm tabular-nums">{line.quantity}</span>
+                      <span className="text-sm tabular-nums">
+                        {line.quantity}
+                      </span>
                       <button
                         type="button"
                         aria-label="Increase quantity"
                         disabled={busy || atMax}
-                        onClick={() => updateQuantity(line.lineItemId, line.quantity + 1).catch(() => {})}
+                        onClick={() =>
+                          updateQuantity(
+                            line.lineItemId,
+                            line.quantity + 1,
+                          ).catch(() => {})
+                        }
                         className="px-1 text-base disabled:opacity-40"
                       >
                         +
@@ -130,7 +172,9 @@ export default function CartDrawer() {
                     <button
                       type="button"
                       disabled={busy}
-                      onClick={() => removeLine(line.lineItemId).catch(() => {})}
+                      onClick={() =>
+                        removeLine(line.lineItemId).catch(() => {})
+                      }
                       className="ml-3 text-xs text-muted-foreground underline transition-colors hover:text-foreground disabled:opacity-40"
                     >
                       Remove
@@ -139,7 +183,11 @@ export default function CartDrawer() {
                 </div>
                 <div className="text-right">
                   <p className="text-sm font-medium">{line.linePrice}</p>
-                  {line.compareAtLinePrice && <p className="text-xs text-muted-foreground line-through">{line.compareAtLinePrice}</p>}
+                  {line.compareAtLinePrice && (
+                    <p className="text-xs text-muted-foreground line-through">
+                      {line.compareAtLinePrice}
+                    </p>
+                  )}
                 </div>
               </div>
             );
@@ -150,24 +198,58 @@ export default function CartDrawer() {
               {/* Coupon */}
               {cart?.coupon ? (
                 <div className={row}>
-                  <span className="text-muted-foreground">Code <span className="font-medium text-foreground">{cart.coupon.code}</span></span>
-                  <button type="button" disabled={busy} onClick={() => removeCoupon().catch(() => {})} className="text-xs underline disabled:opacity-40">Remove</button>
+                  <span className="text-muted-foreground">
+                    Code{" "}
+                    <span className="font-medium text-foreground">
+                      {cart.coupon.code}
+                    </span>
+                  </span>
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={() => removeCoupon().catch(() => {})}
+                    className="text-xs underline disabled:opacity-40"
+                  >
+                    Remove
+                  </button>
                 </div>
               ) : codeOpen ? (
                 <form
                   className="flex gap-2"
                   onSubmit={(e) => {
                     e.preventDefault();
-                    applyCoupon(code).then(() => setCode("")).catch(() => {});
+                    applyCoupon(code)
+                      .then(() => setCode(""))
+                      .catch(() => {});
                   }}
                 >
-                  <label className="sr-only" htmlFor="cart-coupon">Promo code</label>
-                  <input id="cart-coupon" value={code} onChange={(e) => setCode(e.target.value)} placeholder="Promo code" autoFocus
-                    className="min-w-0 flex-1 rounded-md border border-border bg-background px-3 py-2 text-sm" />
-                  <button type="submit" disabled={busy || !code.trim()} className="rounded-control border border-foreground px-4 py-2 text-sm font-medium disabled:opacity-40">Apply</button>
+                  <label className="sr-only" htmlFor="cart-coupon">
+                    Promo code
+                  </label>
+                  <input
+                    id="cart-coupon"
+                    value={code}
+                    onChange={(e) => setCode(e.target.value)}
+                    placeholder="Promo code"
+                    autoFocus
+                    className="min-w-0 flex-1 rounded-md border border-border bg-background px-3 py-2 text-sm"
+                  />
+                  <button
+                    type="submit"
+                    disabled={busy || !code.trim()}
+                    className="rounded-control border border-foreground px-4 py-2 text-sm font-medium disabled:opacity-40"
+                  >
+                    Apply
+                  </button>
                 </form>
               ) : (
-                <button type="button" onClick={() => setCodeOpen(true)} className="self-start text-sm underline">Have a promo code?</button>
+                <button
+                  type="button"
+                  onClick={() => setCodeOpen(true)}
+                  className="self-start text-sm underline"
+                >
+                  Have a promo code?
+                </button>
               )}
 
               {/* Note to the merchant — saved on blur */}
@@ -177,7 +259,12 @@ export default function CartDrawer() {
                   rows={2}
                   value={note ?? cart?.note ?? ""}
                   onChange={(e) => setNoteDraft(e.target.value)}
-                  onBlur={() => { if (note !== null) setNote(note).then(() => setNoteDraft(null)).catch(() => {}); }}
+                  onBlur={() => {
+                    if (note !== null)
+                      setNote(note)
+                        .then(() => setNoteDraft(null))
+                        .catch(() => {});
+                  }}
                   className="rounded-md border border-border bg-background px-3 py-2 text-sm normal-case tracking-normal text-foreground"
                 />
               </label>
@@ -196,22 +283,29 @@ export default function CartDrawer() {
               )}
               {(cart?.discounts ?? []).map((d, i) => (
                 <div className={row} key={`d${i}`}>
-                  <span className="text-muted-foreground">{d.name || "Discount"}</span>
+                  <span className="text-muted-foreground">
+                    {d.name || "Discount"}
+                  </span>
                   <span>−{d.amount}</span>
                 </div>
               ))}
               {(cart?.fees ?? []).map((f, i) => (
                 <div className={row} key={`f${i}`}>
-                  <span className="text-muted-foreground">{f.name || "Fee"}</span>
+                  <span className="text-muted-foreground">
+                    {f.name || "Fee"}
+                  </span>
                   <span>{f.amount}</span>
                 </div>
               ))}
-              {!cart?.pricesIncludeTax && (cart?.taxes ?? []).map((t, i) => (
-                <div className={row} key={`t${i}`}>
-                  <span className="text-muted-foreground">{t.name || "Tax"}</span>
-                  <span>{t.amount}</span>
-                </div>
-              ))}
+              {!cart?.pricesIncludeTax &&
+                (cart?.taxes ?? []).map((t, i) => (
+                  <div className={row} key={`t${i}`}>
+                    <span className="text-muted-foreground">
+                      {t.name || "Tax"}
+                    </span>
+                    <span>{t.amount}</span>
+                  </div>
+                ))}
               {cart?.total && (
                 <div className={`${row} mt-1 border-t border-border pt-2`}>
                   <span className="font-semibold">Total</span>
@@ -220,7 +314,11 @@ export default function CartDrawer() {
               )}
             </div>
             <p className="mb-4 text-xs text-muted-foreground">
-              {cart?.pricesIncludeTax ? "Prices include tax. Shipping is calculated at checkout." : cart?.taxes.length ? "Shipping is calculated at checkout." : "Shipping and taxes are calculated at checkout."}
+              {cart?.pricesIncludeTax
+                ? "Prices include tax. Shipping is calculated at checkout."
+                : cart?.taxes.length
+                  ? "Shipping is calculated at checkout."
+                  : "Shipping and taxes are calculated at checkout."}
             </p>
             {error && <p className="mb-3 text-xs text-destructive">{error}</p>}
             <button

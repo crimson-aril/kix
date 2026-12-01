@@ -20,6 +20,7 @@ import type { IOAuthStrategy, TokenStorage, Tokens } from "@wix/sdk";
 import { WIX_CLIENT_ID } from "./config";
 
 const STORAGE_KEY = `wix-session-${WIX_CLIENT_ID ?? "ambient"}`;
+const isBrowser = typeof window !== "undefined";
 
 function browserTokenStorage(): TokenStorage {
   return {
@@ -45,14 +46,17 @@ function browserTokenStorage(): TokenStorage {
   };
 }
 
-const client = WIX_CLIENT_ID
-  ? createClient({
-      auth: OAuthStrategy({
-        clientId: WIX_CLIENT_ID,
-        tokenStorage: browserTokenStorage(),
-      }),
-    })
-  : null;
+// Use manual OAuthStrategy only in the browser when WIX_CLIENT_ID is set;
+// on Wix-managed Astro SSR (server), leave null so @wix/astro ambient auth handles requests.
+const client =
+  isBrowser && WIX_CLIENT_ID
+    ? createClient({
+        auth: OAuthStrategy({
+          clientId: WIX_CLIENT_ID,
+          tokenStorage: browserTokenStorage(),
+        }),
+      })
+    : null;
 
 /**
  * Bind an SDK module to this app's auth. Usage (identical in both modes):

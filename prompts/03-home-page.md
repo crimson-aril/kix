@@ -62,7 +62,7 @@ Shop, category, product, cart, account, customize and footer pages (links point 
 
 - Read: `AGENTS.md`, `prompts/02-design-system.md`, `src/styles/global.css`, all of `src/components/ui/*`, both layouts, `src/pages/index.astro`, `astro.config.mjs`, `package.json` (Astro 7.4.2, @wix/astro 3.1.0, Tailwind 4.3.3, @lucide/astro 1.61.0 resolved).
 - Skill loaded: `wix-headless-kit` (`node_modules/@wix/agent-skills/skills/wix-headless-kit/SKILL.md`). The storefront playbook `wix-headless-templates/storefront/INSTRUCTIONS.md` covers the home page rules, the DTO contracts and the `SiteLayout` contract. Also read `storefront/app/wix/storefront/types.ts`, `storefront/app-astro/layouts/SiteLayout.astro`, and `install/deploy.mjs` (no overwrite).
-- Astro Fonts API: https://docs.astro.build/en/guides/fonts/ (top-level `fonts`, `fontProviders.fontsource()`, `<Font>` from `astro:assets`, Tailwind 4 `@theme inline`). Confirmed in the installed `astro/dist/core/config/schemas/base.d.ts` and `assets/fonts/providers/index.d.ts`.
+- Astro Fonts API: <https://docs.astro.build/en/guides/fonts/> (top-level `fonts`, `fontProviders.fontsource()`, `<Font>` from `astro:assets`, Tailwind 4 `@theme inline`). Confirmed in the installed `astro/dist/core/config/schemas/base.d.ts` and `assets/fonts/providers/index.d.ts`.
 - Lucide 1.61 icons confirmed present: `ShoppingBag`, `UserRound`, `ArrowLeft`, `ArrowRight`, `Truck`, `RefreshCcw`, `LockKeyhole`. No brand icons.
 - Wix CLI: logged in as the project owner under Node 24.18.0 (`~/.nvm/versions/node/v24.18.0`). The default shell Node is 22.12, so every Wix command runs with Node 24.18 on `PATH`.
 - Builds on plan 02 (tokens, primitives, Pexels sourcing approach).
@@ -269,9 +269,10 @@ None. Astro downloads the font from Fontsource at build time, so no npm package 
 
 ## Result
 
-**What shipped.** The home page is live at https://my-site-1-sujata03-0908.wix-site-host.com (two minor releases: the page, then the review fixes). It has every section in the design's order, built only from `src/components/ui/` primitives and fed by `src/data/mock.ts`. The mock is typed with the kit's `ProductSummary` and `Category` DTOs (`src/wix/storefront/types.ts` is byte-identical to the kit's). Barlow Condensed is self-hosted through Astro's Fonts API, with no npm dependency. Seven new vetted Pexels photos are in use, credited in `public/images/home/SOURCES.md`.
+**What shipped.** The home page is live at <https://my-site-1-sujata03-0908.wix-site-host.com> (two minor releases: the page, then the review fixes). It has every section in the design's order, built only from `src/components/ui/` primitives and fed by `src/data/mock.ts`. The mock is typed with the kit's `ProductSummary` and `Category` DTOs (`src/wix/storefront/types.ts` is byte-identical to the kit's). Barlow Condensed is self-hosted through Astro's Fonts API, with no npm dependency. Seven new vetted Pexels photos are in use, credited in `public/images/home/SOURCES.md`.
 
 **Verification.**
+
 - `npm run check`: 0 errors, 0 warnings, 0 hints. `npm run build`: passes.
 - `/design-system` was pixel-identical to its step 1 baseline after step 4.
 - Exact-viewport captures (Chrome DevTools protocol) at 1440 and 390: `scrollWidth` equals the viewport width at both.
@@ -282,6 +283,7 @@ None. Astro downloads the font from Fontsource at build time, so no npm package 
 - Live: `/` returns 200, the Barlow woff2 is served (200, `font/woff2`), and `document.fonts.check` is true.
 
 **How it differed from the plan, and why.**
+
 - **Desktop scale.** The plan estimated the design as a 1024px canvas (×1.32). Side by side at 1440, the build was clearly too small, so the screenshot loop re-tuned every desktop size to the design's proportions at 1440 (×1.86 of the 774px image), using `clamp()` so sizes shrink with the viewport. Every size is still an estimate from the image.
 - **Category labels and perk titles** use the condensed display font, as the design shows, not the body sans.
 - **Primitives added beyond the plan:** `Photo` (shared image plus fallback) and an `IconButton` `plain` shape (bare header icons with a 44px target).
@@ -296,6 +298,7 @@ None. Astro downloads the font from Fontsource at build time, so no npm package 
 **Still intentionally different from the design:** no star ratings; no social icons; no "Sale" or "Investors" footer links; no nav item bolded on `/`; the `KIX` wordmark; stock photos instead of floating studio shoes. Wix also adds its own "Built on Wix Headless" badge in the bottom-right corner of the live site.
 
 **Lessons.**
+
 - Measure the design's scale against the target viewport before planning sizes. Text-height ratios against the design-system tokens pointed to the wrong canvas width.
 - Desktop Chrome can't lay out narrower than about 500px. Phone captures need DevTools device emulation, and they must scroll the page so lazy images load.
 - `npm run release` takes `--version-type minor --comment …`, which avoids its prompts.

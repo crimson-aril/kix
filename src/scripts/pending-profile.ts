@@ -1,12 +1,12 @@
 // Names typed on /create-account wait here (this tab only) until the new member is signed in,
 // then account-menu.ts saves them to Wix. Scoped by email so a failed signup followed by signing
 // in to another account can't rename that account. Never logged or sent anywhere but Wix.
-import { refreshMember } from '../wix/members/member-store';
-import { updateMemberName, type MemberName } from '../wix/members/profile';
-import type { CurrentMember } from '../wix/members/types';
-import { track } from './analytics';
+import { refreshMember } from "../wix/members/member-store";
+import { updateMemberName, type MemberName } from "../wix/members/profile";
+import type { CurrentMember } from "../wix/members/types";
+import { track } from "./analytics";
 
-const KEY = 'kix:pending-name';
+const KEY = "kix:pending-name";
 
 interface PendingName extends MemberName {
   email: string;
@@ -14,8 +14,8 @@ interface PendingName extends MemberName {
 
 function read(): PendingName | null {
   try {
-    const value = JSON.parse(sessionStorage.getItem(KEY) ?? 'null');
-    return value && typeof value.email === 'string' ? value : null;
+    const value = JSON.parse(sessionStorage.getItem(KEY) ?? "null");
+    return value && typeof value.email === "string" ? value : null;
   } catch {
     return null;
   }
@@ -23,7 +23,10 @@ function read(): PendingName | null {
 
 export function savePendingName(email: string, name: MemberName) {
   try {
-    sessionStorage.setItem(KEY, JSON.stringify({ email: email.toLowerCase(), ...name }));
+    sessionStorage.setItem(
+      KEY,
+      JSON.stringify({ email: email.toLowerCase(), ...name }),
+    );
   } catch {
     /* storage blocked: the member sets their name on /account instead */
   }
@@ -49,8 +52,11 @@ export async function applyPendingName(member: CurrentMember): Promise<void> {
   }
   applying = true;
   try {
-    await updateMemberName(member.id, { firstName: pending.firstName, lastName: pending.lastName });
-    track('profile_name_saved', { source: 'signup' });
+    await updateMemberName(member.id, {
+      firstName: pending.firstName,
+      lastName: pending.lastName,
+    });
+    track("profile_name_saved", { source: "signup" });
     clearPendingName();
     await refreshMember();
   } catch {

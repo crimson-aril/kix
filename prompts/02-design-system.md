@@ -25,9 +25,9 @@ Wix catalog/cart/checkout wiring; accounts; saved designs; 3D models; real stock
 ## Context
 
 - Inspected the supplied `wix-design-system.png` at 1536 × 1024, `AGENTS.md`, `package.json`, `astro.config.mjs`, the current starter page/layout, and the Headless kit storefront theme example. The repository has no design tokens, storefront primitives, icon package, licensed font, or product photos yet.
-- Astro 7 styling and scripts: https://docs.astro.build/en/guides/styling/ and https://docs.astro.build/en/guides/client-side-scripts/ .
-- Tailwind 4 Astro setup: https://tailwindcss.com/docs/installation/framework-guides/astro . Lucide Astro package: https://lucide.dev/packages .
-- Potential photo search pages (each selected photo must be visually vetted): https://www.pexels.com/search/unbranded%20sneakers/ and https://www.pexels.com/search/basic%20sneakers/ . A candidate stock photo is https://www.pexels.com/photo/a-pair-of-running-shoes-6746706/ . Do not use it if inspection finds a brand mark/design.
+- Astro 7 styling and scripts: <https://docs.astro.build/en/guides/styling/> and <https://docs.astro.build/en/guides/client-side-scripts/> .
+- Tailwind 4 Astro setup: <https://tailwindcss.com/docs/installation/framework-guides/astro> . Lucide Astro package: <https://lucide.dev/packages> .
+- Potential photo search pages (each selected photo must be visually vetted): <https://www.pexels.com/search/unbranded%20sneakers/> and <https://www.pexels.com/search/basic%20sneakers/> . A candidate stock photo is <https://www.pexels.com/photo/a-pair-of-running-shoes-6746706/> . Do not use it if inspection finds a brand mark/design.
 - This is a storefront sheet. The installed `wix-design-system` skill concerns Wix dashboard UI, so it does not govern these shopper-facing primitives. No Wix API calls are needed.
 
 ## Approach

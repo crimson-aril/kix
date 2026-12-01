@@ -134,6 +134,7 @@ Canvas 866px wide. I treat it as a downscaled 1440px page (×1.663). Every size 
 **Header** (shared, unchanged): MEN active. Same accepted differences as plan 08.
 
 **Top section** (content aligned with the header's logo and account icon, ≈ 70px under the header):
+
 1. **Thumbnail rail**, left: 6 tiles ≈ 123 × 133px (ratio 0.92), ≈ 13px apart, radius ≈ 6px, photo cover. No visible selected state in the design; we use the design system's 2px black border for `aria-pressed`.
 2. **Main photo** ≈ 32px right of the rail: ≈ 667px wide, radius ≈ 6px, the photo's own beige background. Its controls:
    - Expand: top-right, ≈ 33px inset. A white square ≈ 40px, radius ≈ 4px, with the `Maximize` icon.
@@ -145,7 +146,7 @@ Canvas 866px wide. I treat it as a downscaled 1440px page (×1.663). Every size 
    - Price row, ≈ 20px below: price in the display face ≈ 40px weight 600. The struck was-price is grey, ≈ 28px. The badge (pink fill, red text) sits ≈ 30px after.
    - Stars and count: dropped.
    - Short description: sans ≈ 18px, line-height ≈ 1.6, grey, max ≈ 420px.
-   - "Color: <name>", ≈ 30px below: the label is ≈ 18px weight 600 black, the name regular grey. Under it, round swatches ≈ 52px with ≈ 22px gaps. White swatches get a faint border. The selected one gets an outer 1px black ring with a ≈ 4px gap (the design system's `ds-color-option` ring).
+   - "Color: name", ≈ 30px below: the label is ≈ 18px weight 600 black, the name regular grey. Under it, round swatches ≈ 52px with ≈ 22px gaps. White swatches get a faint border. The selected one gets an outer 1px black ring with a ≈ 4px gap (the design system's `ds-color-option` ring).
    - "Size" label (as Color), with "Size Guide" right-aligned (dropped). Under it a 5-column grid of pills ≈ 85 × 60px with ≈ 11px gaps: white, 1px control border, radius ≈ 6px, display face ≈ 20px weight 600. The selected pill gets a black border plus a 1px inset ring (as `ds-size-option`).
    - Buy row, ≈ 45px below: Add to Cart is ≈ 389 × 80px, black, radius ≈ 4px, with a white bag icon and "Add to Cart" in sans ≈ 22px weight 500. Beside it, ≈ 15px away, the heart button ≈ 67 × 80px: white, 1px control border, radius ≈ 6px.
 4. **Perk strip**, ≈ 43px under the photo: 3 cards, ≈ 103px tall, ≈ 15px gaps, muted fill. Each card has an outline icon ≈ 46px, a title (display face ≈ 22px weight 600) and a grey line. This is the home page's `PerkCard` look.
@@ -162,7 +163,7 @@ Canvas 866px wide. I treat it as a downscaled 1440px page (×1.663). Every size 
 
 **Data flow.**
 
-```
+```astro
 /products/[slug].astro  (wixMetadata: checkoutAndOrders.productPageMetadata, as the kit skeleton)
   allSettled: fetchProductBySlug(slug) · loadSEOTagsServiceConfig(STORES_PRODUCT) · fetchCategories()
   no product → 404 page (logged)
@@ -185,6 +186,7 @@ SiteLayout header: <BagButton client:only="react"> (useCart → count badge), fa
 **Owners.** Product, variants, prices, photos, categories, recommendations: Wix Stores through the kit's `catalog.ts` and `useProductDetail`. The add: Wix eCommerce through the kit's `cart-store.ts` (`addLine`). SEO: Wix SEO through the kit's skeleton. Rendering: our primitives. Analytics: PostHog through `track()` and `captureError()`.
 
 **New tokens** (`global.css` `:root`):
+
 - `--color-scrim: rgb(17 17 17 / 80%)`, for the lightbox backdrop.
 
 Every other value maps to an existing token:
@@ -208,6 +210,7 @@ Every other value maps to an existing token:
 Swatch fill is the data's hex, passed as `--swatch-color`, as plan 08 does. Sizes live in the primitive classes, with `clamp()` so desktop values shrink with the viewport (plan 08's rule).
 
 **New primitive classes** (`global.css`):
+
 - `ui-gallery`, with `__rail`, `__frame`, `__arrow--prev`/`--next`, `__expand` and `__3d`
 - `ui-thumbnail`: the design system's `ds-thumbnail` look as a real primitive, with an optional label; `ui-thumbnail--3d` is the muted icon tile
 - `ui-swatch`: the PDP color option, 52px at 1440, with the selected ring and the unavailable state
@@ -225,10 +228,12 @@ Swatch fill is the data's hex, passed as `--swatch-color`, as plan 08 does. Size
 - `ui-product-card--wide`: aspect 1.41, compact type
 
 The new React components reuse these classes:
+
 - `ProductGallery.tsx`, `OptionGroup.tsx`, `BagButton.tsx`
 - The `IconButton` markup is reused in JSX, as `ProductCard.tsx` does
 
 **Page layout** (`site.css`, sizes and grids only):
+
 - `.pdp`: the container as `.site-header__bar`, so content aligns with the logo
 - `.pdp__top`: grid `clamp(72px, 8.5vw, 123px) minmax(0, 667fr) minmax(320px, 471fr)`, gaps ≈ 32px and 47px
 - `.pdp__perks`: 3 columns
@@ -237,6 +242,7 @@ The new React components reuse these classes:
 - The 1023px and 767px breakpoints described in Decisions
 
 **Server helpers** (`src/components/storefront/product-page.ts`, pure, no Wix calls):
+
 - `paragraphs(html)`: the inner HTML of each `<p>`
 - `plainText(html)`: tags stripped, entities decoded for `&amp; &lt; &gt; &quot; &#39; &nbsp;`
 - `productPage(product, categories)`: the shape in the data flow above
@@ -328,7 +334,7 @@ Each step ends with `npm run check` passing and a commit.
 
 ## Result
 
-**What shipped**
+### What shipped?
 
 - **`/products/[slug]`**: server-rendered from Wix with the owner-editable SEO tags. A failed SEO read never 404s the product. An unknown slug is a 404 page with a way back.
 - **`ProductView` island** on the kit's `useProductDetail`:
@@ -342,7 +348,7 @@ Each step ends with `npm run check` passing and a commit.
 - **Analytics**: `product_added_to_cart` (`product_id` only), plus `captureError(…, 'cart_add')` on a failed add.
 - **Wix data fix** (user-approved during step 2): every sneaker now has its own Features and Materials info sections (see Decisions).
 
-**Differences from the plan and why**
+### Differences from the plan and why
 
 - **The info-section data fix** wasn't planned. Step 2 exposed the shared sections, and the user chose to fix the data.
 - **The phone photo band is 29vh, not 38vh, and the thumbnails are 52px, not 56px.** After the review moved the status line into the sticky bar, the bar grew taller. The Color swatches had to clear it at 390 × 664.
@@ -356,7 +362,7 @@ Each step ends with `npm run check` passing and a commit.
 - **Hardened HTML parsing** in `product-page.ts` (from review): numeric and named entities, and list items as separate lines. The summary renders as a `<div>`, so block HTML can't break hydration.
 - **Tablet thumbnail row** sits directly under the photo (`grid-template-rows: auto 1fr`), with padding so the focus rings aren't clipped.
 
-**Known differences from the design**
+### Known differences from the design
 
 - The shared header (as plan 08).
 - Content aligns with our logo at 65px rather than 53px.
@@ -385,13 +391,13 @@ Every size is estimated from the 866px image as ×1.663. Measured at 1440 × 900
 | Heart | 67 × 80 | 67 × 80 |
 | Perk cards | 100px tall | 103px tall |
 
-**Follow-ups**
+### Follow-ups
 
 - `@wix/astro` adds a second `<title>` to every page, and the kit's `SEO.Tags` logs a React `schemaType` warning on the server.
 - `fetchProductBySlug` turns a Wix outage into a 404 (Risks).
 - The old shared "Features" and "Materials" info sections remain in Wix, unassigned. The owner can delete them.
 
-**Lessons**
+### Lessons
 
 - The kit's seed shares info sections by title. Give each product's sections a unique name, or read one product back before building on its info sections.
 - A sticky phone bar must carry its own feedback line. Anything after it in the flow is hidden while it's stuck.

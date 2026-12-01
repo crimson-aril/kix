@@ -1,0 +1,292 @@
+{
+  "name": "Kix Orbit High",
+  "slug": "kix-orbit-high",
+  "productType": "PHYSICAL",
+  "price": {
+    "amount": "119.00",
+    "currency": "USD"
+  },
+  "descriptionHtml": "<p>Bold color, big moves. A high-top with a strap that snaps your fit into place.</p><p>Lightweight foam keeps every step springy, from first bell to last call.</p>",
+  "categories": [
+    "sports",
+    "lifestyle",
+    "women",
+    "popular"
+  ],
+  "options": {
+    "colors": [
+      {
+        "name": "Grape / Teal",
+        "hex": "#5B2A86",
+        "photos": [
+          "photos/grape-teal.png"
+        ]
+      },
+      {
+        "name": "Petal Pink",
+        "hex": "#F2B5C4",
+        "photos": [
+          "photos/petal-pink.png"
+        ]
+      }
+    ],
+    "sizes": [
+      "5",
+      "5.5",
+      "6",
+      "6.5",
+      "7",
+      "7.5",
+      "8",
+      "8.5",
+      "9",
+      "10"
+    ],
+    "sizeOptionName": "Size"
+  },
+  "customTextFields": [
+    {
+      "title": "Design code",
+      "required": false,
+      "maxLength": 20
+    }
+  ],
+  "infoSections": [
+    {
+      "title": "Features",
+      "html": "<p>Suede and leather high-top upper</p><p>Hook-and-loop ankle strap</p><p>Lightweight foam midsole</p><p>Rubber cupsole</p>"
+    },
+    {
+      "title": "Materials",
+      "html": "<p>Upper: suede and leather. Sole: rubber.</p>"
+    },
+    {
+      "title": "Care",
+      "html": "<p>Wipe clean with a soft, damp cloth.</p>"
+    }
+  ],
+  "photos": [
+    {
+      "file": "photos/grape-teal.png",
+      "color": "Grape / Teal",
+      "alt": "Kix Orbit High in Grape / Teal",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 3147861,
+      "main": true
+    },
+    {
+      "file": "photos/petal-pink.png",
+      "color": "Petal Pink",
+      "alt": "Kix Orbit High in Petal Pink",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1442818,
+      "main": false
+    }
+  ],
+  "model": {
+    "file": "model.glb",
+    "bytes": 2036872,
+    "madeFromColor": "Petal Pink",
+    "rotateYDegrees": 180,
+    "zones": [
+      "sole",
+      "upper",
+      "accent"
+    ],
+    "parts": [
+      {
+        "mesh": "tripo_part_0",
+        "zone": "sole",
+        "label": "Cupsole"
+      },
+      {
+        "mesh": "tripo_part_1",
+        "zone": "upper",
+        "label": "Upper"
+      },
+      {
+        "mesh": "tripo_part_2",
+        "zone": "accent",
+        "label": "Collar strap"
+      },
+      {
+        "mesh": "tripo_part_3",
+        "zone": "accent",
+        "label": "Ankle strap"
+      },
+      {
+        "mesh": "tripo_part_4",
+        "zone": "accent",
+        "label": "Strap tab"
+      },
+      {
+        "mesh": "tripo_part_5",
+        "zone": "accent",
+        "label": "Strap tab"
+      }
+    ],
+    "colorPresets": [
+      {
+        "color": "Grape / Teal",
+        "zones": {
+          "accent": "#5B2A86",
+          "sole": "#5B2A86",
+          "upper": "#5B2A86"
+        }
+      },
+      {
+        "color": "Petal Pink",
+        "zones": {
+          "accent": "#E9B8C2",
+          "sole": "#EEC9D0",
+          "upper": "#E9B8C2"
+        }
+      }
+    ],
+    "matchesLocal": true
+  },
+  "variants": [
+    {
+      "color": "Grape / Teal",
+      "size": "5",
+      "price": "119.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Grape / Teal",
+      "size": "5.5",
+      "price": "119.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Grape / Teal",
+      "size": "6",
+      "price": "119.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Grape / Teal",
+      "size": "6.5",
+      "price": "119.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Grape / Teal",
+      "size": "7",
+      "price": "119.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Grape / Teal",
+      "size": "7.5",
+      "price": "119.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Grape / Teal",
+      "size": "8",
+      "price": "119.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Grape / Teal",
+      "size": "8.5",
+      "price": "119.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Grape / Teal",
+      "size": "9",
+      "price": "119.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Grape / Teal",
+      "size": "10",
+      "price": "119.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Petal Pink",
+      "size": "5",
+      "price": "119.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Petal Pink",
+      "size": "5.5",
+      "price": "119.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Petal Pink",
+      "size": "6",
+      "price": "119.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Petal Pink",
+      "size": "6.5",
+      "price": "119.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Petal Pink",
+      "size": "7",
+      "price": "119.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Petal Pink",
+      "size": "7.5",
+      "price": "119.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Petal Pink",
+      "size": "8",
+      "price": "119.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Petal Pink",
+      "size": "8.5",
+      "price": "119.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Petal Pink",
+      "size": "9",
+      "price": "119.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Petal Pink",
+      "size": "10",
+      "price": "119.00",
+      "compareAtPrice": null,
+      "inStock": true
+    }
+  ]
+}

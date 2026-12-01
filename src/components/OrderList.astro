@@ -1,0 +1,133 @@
+---
+// Shared order list for /account (plan 13) and /account/orders (plan 16).
+// Orders render on the server; initOrders (src/scripts/orders.ts) formats each <time> in local
+// time and reports any data-orders-error read failure to PostHog.
+import { imgAttrs } from "../wix/media";
+import { designLink } from "../wix/models/design-code";
+import { orderBadge, type OrderSummary } from "../wix/storefront/orders";
+
+interface Props {
+  orders: OrderSummary[];
+  failed?: boolean;
+}
+const { orders, failed = false } = Astro.props;
+
+// UTC here; orders.ts rewrites each <time> in the shopper's time zone.
+const orderDate = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+});
+---
+
+<div data-orders data-orders-error={failed ? "" : undefined}>
+  {failed ? (
+    <p class="ui-design-list__empty">
+      We couldn't load your orders. Refresh to try again.
+    </p>
+  ) : orders.length === 0 ? (
+    <p class="ui-design-list__empty">
+      No orders yet. <a href="/shop">Find your pair</a>
+    </p>
+  ) : (
+    <ul class="ui-order-list">
+      {orders.map((order) => {
+        const badge = orderBadge(order);
+        return (
+          <li class="ui-order">
+            <div class="ui-order-head">
+              <div>
+                <h3 class="ui-order-head__title">
+                  {order.number ? `Order #${order.number}` : "Order"}
+                </h3>
+                {order.createdDate && (
+                  <p class="ui-order-head__meta">
+                    <time datetime={order.createdDate} data-order-date>
+                      {orderDate.format(new Date(order.createdDate))}
+                    </time>{" "}
+                    · {order.itemCount}{" "}
+                    {order.itemCount === 1 ? "item" : "items"}
+                  </p>
+                )}
+              </div>
+              <span class={`ui-badge ui-badge--${badge.tone}`}>
+                {badge.label}
+              </span>
+              <p class="ui-order-head__total">
+                <span class="sr-only">Total </span>
+                {order.total}
+              </p>
+            </div>
+            <ul class="ui-order-lines">
+              {order.lines.map((line) => {
+                const image = imgAttrs(line.imageUrl, "72px");
+                return (
+                  <li class="ui-order-line">
+                    <span class="ui-photo ui-order-line__media ui-tone--sand">
+                      {"src" in image ? (
+                        <img {...image} alt="" />
+                      ) : (
+                        <span class="ui-photo__fallback">
+                          Image placeholder
+                        </span>
+                      )}
+                    </span>
+                    <div class="ui-order-line__body">
+                      <p class="ui-order-line__name">
+                        {line.productSlug ? (
+                          <a
+                            href={`/products/${encodeURIComponent(line.productSlug)}`}
+                          >
+                            {line.name}
+                          </a>
+                        ) : (
+                          line.name
+                        )}
+                        {line.quantity > 1 && (
+                          <span class="ui-order-line__qty">
+                            {" "}
+                            × {line.quantity}
+                          </span>
+                        )}
+                        {line.designCode && (
+                          <span class="ui-badge ui-badge--custom">Custom</span>
+                        )}
+                      </p>
+                      <p class="ui-order-line__meta">
+                        {[line.color, ...line.details]
+                          .filter(Boolean)
+                          .join(" · ")}
+                      </p>
+                      {line.designCode && (
+                        <p class="ui-order-line__design">
+                          Design {line.designCode}
+                          {line.productSlug && (
+                            <>
+                              {" "}
+                              ·{" "}
+                              <a
+                                href={designLink(
+                                  line.productSlug,
+                                  line.designCode,
+                                  line.color,
+                                )}
+                              >
+                                See it in 3D
+                              </a>
+                            </>
+                          )}
+                        </p>
+                      )}
+                    </div>
+                    <p class="ui-order-line__price">{line.price}</p>
+                  </li>
+                );
+              })}
+            </ul>
+          </li>
+        );
+      })}
+    </ul>
+  )}
+</div>

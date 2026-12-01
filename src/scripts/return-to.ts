@@ -1,17 +1,22 @@
 // Where a page may send the shopper next. No imports, so .astro frontmatter and browser scripts
 // share it. Every redirect, link and returnToUrl goes through safeReturnTo.
 
-export const DEFAULT_RETURN_TO = '/account';
+export const DEFAULT_RETURN_TO = "/account";
 
 /**
  * A same-origin path, or null. Resolving against the origin rejects `//evil.com`, `/\evil.com`
  * (browsers read `\` as `/`) and other schemes, which a "starts with /" check lets through.
  */
-export function safeReturnTo(value: string | null | undefined, origin: string): string | null {
+export function safeReturnTo(
+  value: string | null | undefined,
+  origin: string,
+): string | null {
   if (!value) return null;
   try {
     const url = new URL(value, origin);
-    return url.origin === origin ? `${url.pathname}${url.search}${url.hash}` : null;
+    return url.origin === origin
+      ? `${url.pathname}${url.search}${url.hash}`
+      : null;
   } catch {
     return null;
   }

@@ -7,7 +7,12 @@
 // docs: https://dev.wix.com/docs/api-reference/crm/members-contacts/members/member-management/members/get-my-member.md
 import { membersApi } from "./client";
 import { imgSrc } from "../media";
-import { MEMBER_FIELDSETS, memberId, toCurrentMember, type Raw } from "./members-core";
+import {
+  MEMBER_FIELDSETS,
+  memberId,
+  toCurrentMember,
+  type Raw,
+} from "./members-core";
 import type { CurrentMember } from "./types";
 
 /**
@@ -20,7 +25,9 @@ import type { CurrentMember } from "./types";
  */
 export async function fetchCurrentMember(): Promise<CurrentMember | null> {
   try {
-    const res = await membersApi.getCurrentMember({ fieldsets: [...MEMBER_FIELDSETS] as any });
+    const res = await membersApi.getCurrentMember({
+      fieldsets: [...MEMBER_FIELDSETS] as any,
+    });
     const raw = res.member as Raw | undefined;
     return raw && memberId(raw) ? toCurrentMember(raw, imgSrc) : null;
   } catch {

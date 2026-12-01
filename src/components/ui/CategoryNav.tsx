@@ -14,15 +14,29 @@ interface Props {
   className?: string;
 }
 
-export default function CategoryNav({ label, items, onNavigate, className = '' }: Props) {
+export default function CategoryNav({
+  label,
+  items,
+  onNavigate,
+  className = "",
+}: Props) {
   return (
-    <nav className={['ui-category-nav', className].filter(Boolean).join(' ')} aria-label={label}>
+    <nav
+      className={["ui-category-nav", className].filter(Boolean).join(" ")}
+      aria-label={label}
+    >
       <ul>
         {items.map((item) => (
           <li key={item.href}>
-            <a href={item.href} aria-current={item.current ? 'page' : undefined} onClick={() => onNavigate?.(item.href)}>
+            <a
+              href={item.href}
+              aria-current={item.current ? "page" : undefined}
+              onClick={() => onNavigate?.(item.href)}
+            >
               {item.label}
-              {item.count !== null && <span className="ui-category-nav__count">({item.count})</span>}
+              {item.count !== null && (
+                <span className="ui-category-nav__count">({item.count})</span>
+              )}
             </a>
           </li>
         ))}

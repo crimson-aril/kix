@@ -5,7 +5,11 @@
 // failure — lives HERE, once. No imports: a strip to JS emits a plain module.
 
 /** The four outcomes every credential operation resolves to; the shipped LoginForm renders each. */
-export type LoginState = "SUCCESS" | "EMAIL_VERIFICATION_REQUIRED" | "OWNER_APPROVAL_REQUIRED" | "FAILURE";
+export type LoginState =
+  | "SUCCESS"
+  | "EMAIL_VERIFICATION_REQUIRED"
+  | "OWNER_APPROVAL_REQUIRED"
+  | "FAILURE";
 
 export interface LoginResult {
   state: LoginState;
@@ -42,8 +46,10 @@ const REST_STATES: Record<string, LoginState> = {
  * error?, errorCode? }` or REST `{ state, sessionToken?, stateToken? }`. Anything else is a FAILURE.
  */
 export function authOutcome(raw: RawAuth | null | undefined): AuthOutcome {
-  const state: LoginState = raw?.loginState ?? REST_STATES[raw?.state ?? ""] ?? "FAILURE";
-  const stateToken: string | undefined = raw?.stateToken ?? raw?.data?.stateToken;
+  const state: LoginState =
+    raw?.loginState ?? REST_STATES[raw?.state ?? ""] ?? "FAILURE";
+  const stateToken: string | undefined =
+    raw?.stateToken ?? raw?.data?.stateToken;
   return {
     state,
     sessionToken: raw?.data?.sessionToken ?? raw?.sessionToken ?? null,
@@ -54,7 +60,10 @@ export function authOutcome(raw: RawAuth | null | undefined): AuthOutcome {
 }
 
 /** The outcome as callers see it — without the session token, which the transport has consumed. */
-export function toLoginResult({ sessionToken: _consumed, ...result }: AuthOutcome): LoginResult {
+export function toLoginResult({
+  sessionToken: _consumed,
+  ...result
+}: AuthOutcome): LoginResult {
   return result;
 }
 
@@ -69,8 +78,10 @@ export const NO_SESSION_ERROR = "Wix did not return a member session.";
 const AUTH_ROUTE_ERRORS: Record<string, string> = {
   ALREADY_LOGGED_IN: "You are already signed in.",
   AUTH_SERVICE_ERROR: "Wix could not process the sign-in right now. Try again.",
-  VERIFICATION_FAILED: "That code did not match. Check the email and try again.",
-  VERIFICATION_STATE_EXPIRED: "The verification code expired. Sign in again to get a new one.",
+  VERIFICATION_FAILED:
+    "That code did not match. Check the email and try again.",
+  VERIFICATION_STATE_EXPIRED:
+    "The verification code expired. Sign in again to get a new one.",
   INVALID_REQUEST: "The form sent something Wix did not accept.",
   FORBIDDEN: "This request was refused.",
 };
@@ -82,24 +93,44 @@ const AUTH_ROUTE_ERRORS: Record<string, string> = {
  * a widget. Failure: `{ loginState: "FAILURE", errorCode }` (422, or 403 for resetPassword). Request
  * errors: `{ error: CODE }` without a loginState.
  */
-export function fromAuthRoute(status: number, body: RawAuth | null): LoginResult {
+export function fromAuthRoute(
+  status: number,
+  body: RawAuth | null,
+): LoginResult {
   const loginState: string | undefined = body?.loginState;
   switch (loginState) {
     case "SUCCESS":
-      return body?.redirectUrl ? { state: "SUCCESS", redirectUrl: body.redirectUrl } : failure(NO_SESSION_ERROR);
+      return body?.redirectUrl
+        ? { state: "SUCCESS", redirectUrl: body.redirectUrl }
+        : failure(NO_SESSION_ERROR);
     case "EMAIL_VERIFICATION_REQUIRED":
     case "OWNER_APPROVAL_REQUIRED":
       return { state: loginState };
     case "SILENT_CAPTCHA_REQUIRED":
     case "USER_CAPTCHA_REQUIRED":
-      return failure("This site requires a CAPTCHA to sign up; the form has no CAPTCHA widget yet.", "captchaRequired");
+      return failure(
+        "This site requires a CAPTCHA to sign up; the form has no CAPTCHA widget yet.",
+        "captchaRequired",
+      );
     case "FAILURE":
-      return failure(body?.error ?? FAILURE_TEXT[body?.errorCode ?? ""] ?? "Could not sign in.", body?.errorCode ?? "unknown");
+      return failure(
+        body?.error ??
+          FAILURE_TEXT[body?.errorCode ?? ""] ??
+          "Could not sign in.",
+        body?.errorCode ?? "unknown",
+      );
     default: {
       // No route at all: the project's @wix/astro predates the built-in credential routes (2.75).
-      if (status === 404 || status === 405) return failure("This site's @wix/astro has no /api/auth credential routes; update it to 2.75 or later.", "authRoutesMissing");
+      if (status === 404 || status === 405)
+        return failure(
+          "This site's @wix/astro has no /api/auth credential routes; update it to 2.75 or later.",
+          "authRoutesMissing",
+        );
       const code: string | undefined = body?.error;
-      return failure(AUTH_ROUTE_ERRORS[code ?? ""] ?? `Sign-in request failed (${status}).`, code);
+      return failure(
+        AUTH_ROUTE_ERRORS[code ?? ""] ?? `Sign-in request failed (${status}).`,
+        code,
+      );
     }
   }
 }
@@ -109,7 +140,8 @@ const FAILURE_TEXT: Record<string, string> = {
   invalidCredentials: "Wrong email or password.",
   invalidEmail: "That email is not valid here.",
   invalidPassword: "Wrong password.",
-  emailAlreadyExists: "An account with this email already exists. Sign in instead.",
+  emailAlreadyExists:
+    "An account with this email already exists. Sign in instead.",
   resetPassword: "You need to reset your password before signing in.",
   missingCaptchaToken: "This site requires a CAPTCHA to sign up.",
   invalidCaptchaToken: "The CAPTCHA check failed. Try again.",
@@ -144,7 +176,10 @@ export function loginErrorCode(code: string | undefined): string {
  * A failed registration's applicationError code (+ the response `details`) → the SDK's errorCode
  * name; undefined when the SDK would name none. A validation error on the EMAIL field is `invalidEmail`.
  */
-export function registerErrorCode(code: string | undefined, details?: RawAuth): string | undefined {
+export function registerErrorCode(
+  code: string | undefined,
+  details?: RawAuth,
+): string | undefined {
   const violations: RawAuth[] = details?.validationError?.fieldViolations ?? [];
   if (violations.some((v) => v?.data?.type === "EMAIL")) return "invalidEmail";
   switch (code) {

@@ -80,7 +80,7 @@ When this is done, every element of the six designs has a named data owner (Wix 
 
 Owners: **Stores** = Wix Stores catalog (products, variants, categories, media, ribbons, info sections) through the kit's `catalog.ts`. **eCom** = Wix eCommerce cart and hosted checkout through the kit's `cart.ts`/`useCart`. **Members** = Wix Members (built in plan 05). **CMS** = a Wix CMS collection keyed by product ID as text (AGENTS.md). **Static** = copy in our code.
 
-**Site chrome (every page)**
+### **Site chrome (every page)**
 
 | Element | Source | Field / call |
 | --- | --- | --- |
@@ -95,7 +95,7 @@ Owners: **Stores** = Wix Stores catalog (products, variants, categories, media, 
 | Footer Order Status | eCom + Members | A member's orders. No page yet |
 | Newsletter | No source | Form shows "Sign-ups open soon." (plan 03) |
 
-**Home**
+### **Home**
 
 | Element | Source | Field / call |
 | --- | --- | --- |
@@ -108,7 +108,7 @@ Owners: **Stores** = Wix Stores catalog (products, variants, categories, media, 
 | Card stars | No source | Not rendered (plan 03) |
 | Members Get More | Static | `memberPerks` in `mock.ts` (user-confirmed copy) |
 
-**Explore (listing)**
+### **Explore (listing)**
 
 | Element | Source | Field / call |
 | --- | --- | --- |
@@ -120,7 +120,7 @@ Owners: **Stores** = Wix Stores catalog (products, variants, categories, media, 
 | Grid cards (image, name, price, bag) | Stores + eCom | `ProductSummary`; bag = kit `QuickAdd` (size picker, then cart) |
 | Card stars and review counts | No source | Wix Reviews would need its own plan |
 
-**Product page**
+### **Product page**
 
 | Element | Source | Field / call |
 | --- | --- | --- |
@@ -148,7 +148,7 @@ Owners: **Stores** = Wix Stores catalog (products, variants, categories, media, 
 | Customer Reviews block, Write a Review | No source | Hidden until a reviews source exists |
 | You Might Also Like | Stores | `fetchProductsByCategory(<shared sport category>)`, excluding the current product |
 
-**Cart**
+### **Cart**
 
 | Element | Source | Field / call |
 | --- | --- | --- |
@@ -164,7 +164,7 @@ Owners: **Stores** = Wix Stores catalog (products, variants, categories, media, 
 | Perk list | Static | Copy. The design's "$50" contradicts "$100" elsewhere; we use $100 (plan 03) |
 | You Might Also Like (stars) | Stores (stars: no source) | Products from a cart line's category |
 
-**Sign in / Create account**
+### **Sign in / Create account**
 
 | Element | Source | Field / call |
 | --- | --- | --- |
@@ -218,9 +218,9 @@ Every product also gets the shared info section `{ "title": "Care", "description
 
 **Image prompt** (one per colorway; `<shoe>` is the product's whole Features list as one phrase, identical in both colorway prompts so the two photos show the same model; `<colorway>` spelled out; `<bg>` per product):
 
-> Studio product photo of a single sneaker: <shoe>. <colorway> colorway. Right shoe, side three-quarter view facing left, floating at a slight upward angle with a soft shadow below, plain <bg> background, soft even commercial lighting, original unbranded design with plain side panels, no logos, no emblems, no text, no watermarks
+> Studio product photo of a single sneaker: shoe. colorway colorway. Right shoe, side three-quarter view facing left, floating at a slight upward angle with a soft shadow below, plain bg background, soft even commercial lighting, original unbranded design with plain side panels, no logos, no emblems, no text, no watermarks
 
-Backgrounds (both colorways share one): 1 warm beige, 2 pale aqua, 3 soft rose, 4 pale mint, 5 soft peach, 6 pale periwinkle, 7 pale lilac, 8 pale sky blue, 9 pale mint, 10 warm sand, 11 pale aqua, 12 soft peach. `altText`: "<Name> in <colorway>".
+Backgrounds (both colorways share one): 1 warm beige, 2 pale aqua, 3 soft rose, 4 pale mint, 5 soft peach, 6 pale periwinkle, 7 pale lilac, 8 pale sky blue, 9 pale mint, 10 warm sand, 11 pale aqua, 12 soft peach. `altText`: "Name in colorway".
 
 ### Seed plan file shape (`.seed/store-plan.json`)
 
@@ -349,14 +349,14 @@ No new tokens, events or secrets.
 
 ## Result
 
-**What shipped**
+### **What shipped**
 
 - **Data map:** above, under Approach.
 - **Kit storefront code:** deployed unchanged into `src/wix/storefront/`, `src/hooks/storefront/` and `src/components/storefront/`, with `@wix/stores`, `@wix/categories`, `@wix/ecom`, `@wix/redirects` and `@wix/seo`. Our `config.ts`, `SiteLayout.astro` and `global.css` are unchanged.
 - **Live Wix store:** Stores installed, currency USD, and the 12 sneakers with 24 colorway photos linked to their colors and sizes as variants, all untracked stock. 11 categories with the planned slugs: Sports with Lifestyle, Running, Basketball, Skate and Training under it, in that order and each with an image.
 - **Home page:** Shop by Category, New Arrivals and Popular Right Now are server-rendered from Wix. They log and hide on any failure: an empty category list, a missing curated slug, or a failed product read. `mock.ts` now holds only the slides, perks and header nav.
 
-**Differences from the plan**
+### **Differences from the plan**
 
 - **Photos.** Step 4 failed 3 products:
   - Nightshift High: both photos are low-tops, and they show two different models.
@@ -371,7 +371,7 @@ No new tokens, events or secrets.
 - **Extra files in the git-ignored `.seed/` folder:** `store-plan.v1.json`, `seed-result-2.json`, the seed logs and `category-tree-result.json`.
 - **npm audit** reports 19 findings, the same 19 as before this plan. The 5 new packages added none.
 
-**Lessons**
+### **Lessons**
 
 - Generate both colorways of a product from one detailed silhouette description. Feature lists alone produced different shoes per call.
 - Check Wix AI credit eligibility before planning a regeneration.

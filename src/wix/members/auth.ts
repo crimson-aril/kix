@@ -48,10 +48,15 @@ export function loggedInHint(): boolean | null {
 // ---- ambient: the built-in routes ----------------------------------------------------------------
 
 function safeReturnTo(returnTo: string | undefined): string {
-  return returnTo && returnTo.startsWith("/") && !returnTo.startsWith("//") ? returnTo : "/";
+  return returnTo && returnTo.startsWith("/") && !returnTo.startsWith("//")
+    ? returnTo
+    : "/";
 }
 
-async function postAuthRoute(path: string, body: Record<string, string>): Promise<LoginResult> {
+async function postAuthRoute(
+  path: string,
+  body: Record<string, string>,
+): Promise<LoginResult> {
   const res = await fetch(path, {
     method: "POST",
     headers: { Accept: "application/json", "Content-Type": "application/json" },
@@ -70,7 +75,9 @@ async function finish(raw: RawAuth): Promise<LoginResult> {
   const outcome = authOutcome(raw);
   if (outcome.state === "SUCCESS") {
     if (!outcome.sessionToken || !membersAuth) return failure(NO_SESSION_ERROR);
-    const tokens = await membersAuth.getMemberTokensForDirectLogin(outcome.sessionToken);
+    const tokens = await membersAuth.getMemberTokensForDirectLogin(
+      outcome.sessionToken,
+    );
     membersAuth.setTokens(tokens);
     return { state: "SUCCESS" };
   }
@@ -79,8 +86,17 @@ async function finish(raw: RawAuth): Promise<LoginResult> {
 
 // ---- the exports (same on both transports) ---------------------------------------------------------
 
-export async function loginMember(email: string, password: string, options: LoginOptions = {}): Promise<LoginResult> {
-  if (!membersAuth) return postAuthRoute("/api/auth/login", { email, password, returnToUrl: safeReturnTo(options.returnTo) });
+export async function loginMember(
+  email: string,
+  password: string,
+  options: LoginOptions = {},
+): Promise<LoginResult> {
+  if (!membersAuth)
+    return postAuthRoute("/api/auth/login", {
+      email,
+      password,
+      returnToUrl: safeReturnTo(options.returnTo),
+    });
   return finish((await membersAuth.login({ email, password })) as RawAuth);
 }
 
@@ -90,14 +106,30 @@ export async function registerMember(
   profile?: { firstName?: string; lastName?: string },
   options: LoginOptions = {},
 ): Promise<LoginResult> {
-  if (!membersAuth) return postAuthRoute("/api/auth/signup", { email, password, returnToUrl: safeReturnTo(options.returnTo) });
-  return finish((await membersAuth.register({ email, password, ...(profile ? { profile } : {}) })) as RawAuth);
+  if (!membersAuth)
+    return postAuthRoute("/api/auth/signup", {
+      email,
+      password,
+      returnToUrl: safeReturnTo(options.returnTo),
+    });
+  return finish(
+    (await membersAuth.register({
+      email,
+      password,
+      ...(profile ? { profile } : {}),
+    })) as RawAuth,
+  );
 }
 
 /** Continue an EMAIL_VERIFICATION_REQUIRED flow with the code from the email; the transport holds the state. */
-export async function verifyMemberEmail(verificationCode: string): Promise<LoginResult> {
-  if (!membersAuth) return postAuthRoute("/api/auth/verify-email", { verificationCode });
-  return finish((await membersAuth.processVerification({ verificationCode })) as RawAuth);
+export async function verifyMemberEmail(
+  verificationCode: string,
+): Promise<LoginResult> {
+  if (!membersAuth)
+    return postAuthRoute("/api/auth/verify-email", { verificationCode });
+  return finish(
+    (await membersAuth.processVerification({ verificationCode })) as RawAuth,
+  );
 }
 
 /** Log out through Wix (clears the session) and land on `returnTo` — navigates away. */
@@ -112,6 +144,8 @@ export async function logoutMember(returnTo = "/"): Promise<void> {
     form.submit();
     return;
   }
-  const { logoutUrl } = await membersAuth.logout(new URL(target, window.location.origin).href);
+  const { logoutUrl } = await membersAuth.logout(
+    new URL(target, window.location.origin).href,
+  );
   window.location.assign(logoutUrl);
 }

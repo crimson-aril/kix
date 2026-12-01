@@ -6,10 +6,16 @@
 // docs: https://dev.wix.com/docs/api-reference/business-solutions/stores/catalog-v3/products-v3/search-products.md
 // docs: https://dev.wix.com/docs/api-reference/business-solutions/stores/catalog-v3/products-v3/get-product-by-slug.md
 // docs: https://dev.wix.com/docs/api-reference/business-solutions/stores/catalog-v3/categories/query-categories.md
-import { customizationsV3, inventoryItemsV3, productsV3, storesLocationsV3 } from "@wix/stores";
+import {
+  customizationsV3,
+  inventoryItemsV3,
+  productsV3,
+  readOnlyVariantsV3,
+  storesLocationsV3,
+} from "@wix/stores";
 import { categories as categoriesModule } from "@wix/categories";
 import { backInStockNotifications, backInStockSettings } from "@wix/ecom";
-import { wixModule } from "../sdk";
+import { wixFetch, wixModule } from "../sdk";
 import { imgSrc, mediaKey } from "../media";
 import {
   CATALOG_SORTS,
@@ -35,9 +41,24 @@ import {
   type Raw,
 } from "./catalog-core";
 import { WIX_STORES_APP_ID, errorCode } from "./cart-core";
-import type { Category, Facet, FacetData, ProductDetail, ProductSummary, VariantInventory } from "./types";
+import type {
+  Category,
+  Facet,
+  FacetData,
+  ProductDetail,
+  ProductSummary,
+  VariantInventory,
+} from "./types";
 
-export { CATALOG_SORTS, choiceAvailability, resolveVariant, sellingPrice, type CatalogSearchOptions, type CatalogSort, type FacetSelection };
+export {
+  CATALOG_SORTS,
+  choiceAvailability,
+  resolveVariant,
+  sellingPrice,
+  type CatalogSearchOptions,
+  type CatalogSort,
+  type FacetSelection,
+};
 
 const products = wixModule(productsV3);
 const customizations = wixModule(customizationsV3);
@@ -46,6 +67,7 @@ const locations = wixModule(storesLocationsV3);
 const categories = wixModule(categoriesModule);
 const backInStock = wixModule(backInStockNotifications);
 const backInStockConfig = wixModule(backInStockSettings);
+const variantsApi = wixModule(readOnlyVariantsV3);
 
 /**
  * Search visible catalog products — sorted, filtered, faceted, and searched by Wix across the
@@ -53,24 +75,44 @@ const backInStockConfig = wixModule(backInStockSettings);
  * whenever any selection changes. `total` (the "N products" line) is issued alongside the first
  * page; `hasMore` is the API's own `hasNext`.
  */
-export async function searchCatalog(o: CatalogSearchOptions = {}): Promise<{ products: ProductSummary[]; nextCursor: string | null; hasMore: boolean; total: number | null }> {
+export async function searchCatalog(
+  o: CatalogSearchOptions = {},
+): Promise<{
+  products: ProductSummary[];
+  nextCursor: string | null;
+  hasMore: boolean;
+  total: number | null;
+}> {
   const query = searchQuery(o);
   const [res, count] = await Promise.all([
-    products.searchProducts(query as any, { fields: LIST_FIELDS as any }) as Promise<Raw>,
+    products.searchProducts(query as any, {
+      fields: LIST_FIELDS as any,
+    }) as Promise<Raw>,
     // the count is a nicety — the page is still valid without it.
     // Kix change (plan 08): the count carries the search too, or "?q=orbit" counts the whole scope.
     // A kit re-deploy of this file drops it.
-    !o.cursor && query.filter ? (products.countProducts({ filter: query.filter, ...(query.search ? { search: query.search } : {}) }) as Promise<Raw>).catch(() => null) : Promise.resolve(null),
+    !o.cursor && query.filter
+      ? (
+          products.countProducts({
+            filter: query.filter,
+            ...(query.search ? { search: query.search } : {}),
+          }) as Promise<Raw>
+        ).catch(() => null)
+      : Promise.resolve(null),
   ]);
   return {
-    products: ((res.products ?? []) as Raw[]).map((p) => toSummary(p, imgSrc, mediaKey)),
+    products: ((res.products ?? []) as Raw[]).map((p) =>
+      toSummary(p, imgSrc, mediaKey),
+    ),
     ...pageInfo(res),
     total: typeof count?.count === "number" ? count.count : null,
   };
 }
 
 /** The filterable options of the catalog (or one category). Non-fatal: [] when the read fails. */
-export async function fetchFacets(scope: { categoryId?: string | null } = {}): Promise<Facet[]> {
+export async function fetchFacets(
+  scope: { categoryId?: string | null } = {},
+): Promise<Facet[]> {
   return (await fetchFacetData(scope)).facets;
 }
 
@@ -79,11 +121,19 @@ export async function fetchFacets(scope: { categoryId?: string | null } = {}): P
  * however large the catalog) and the customization entities the aggregation named, for names,
  * colors, and choice order. Non-fatal: empty on failure.
  */
-export async function fetchFacetData({ categoryId }: { categoryId?: string | null } = {}): Promise<FacetData> {
+export async function fetchFacetData({
+  categoryId,
+}: { categoryId?: string | null } = {}): Promise<FacetData> {
   try {
-    const res: Raw = await products.searchProducts(facetSearchBody(categoryId) as any, {});
+    const res: Raw = await products.searchProducts(
+      facetSearchBody(categoryId) as any,
+      {},
+    );
     const agg = readFacetAggregates(res);
-    return toFacetData(agg, await fetchCustomizations(facetCustomizationIds(agg)));
+    return toFacetData(
+      agg,
+      await fetchCustomizations(facetCustomizationIds(agg)),
+    );
   } catch {
     return { facets: [], priceRange: null };
   }
@@ -95,41 +145,141 @@ async function fetchCustomizations(ids: string[]): Promise<Raw[]> {
   const batches: string[][] = [];
   for (let i = 0; i < ids.length; i += 100) batches.push(ids.slice(i, i + 100));
   const pages = await Promise.all(
-    batches.map((batch) => customizations.queryCustomizations().in("_id", batch).ne("customizationRenderType", "FREE_TEXT").limit(100).find()),
+    batches.map((batch) =>
+      customizations
+        .queryCustomizations()
+        .in("_id", batch)
+        .ne("customizationRenderType", "FREE_TEXT")
+        .limit(100)
+        .find(),
+    ),
   );
   return pages.flatMap((p) => p.items as Raw[]);
 }
 
 /** First page of visible products in the default order — a thin wrap of searchCatalog. */
-export async function fetchProducts({ limit = 24 } = {}): Promise<ProductSummary[]> {
+export async function fetchProducts({ limit = 24 } = {}): Promise<
+  ProductSummary[]
+> {
   return (await searchCatalog({ limit })).products;
 }
 
 /** First page of a category — same wrap; category filtering only works through search. */
-export async function fetchProductsByCategory(categoryId: string, { limit = 24 } = {}): Promise<ProductSummary[]> {
+export async function fetchProductsByCategory(
+  categoryId: string,
+  { limit = 24 } = {},
+): Promise<ProductSummary[]> {
   return (await searchCatalog({ limit, categoryId })).products;
 }
 
 /** Fetch one product by its URL slug, with options/modifiers/variants/plans/breadcrumbs. Null when not found. */
-export async function fetchProductBySlug(slug: string): Promise<ProductDetail | null> {
+export async function fetchProductBySlug(
+  slug: string,
+): Promise<ProductDetail | null> {
+  const clean = decodeSlug(slug);
+  const fields = DETAIL_FIELDS.filter((f) => f !== "MIN_PRICE_VARIANT");
+
+  // 1. Try Catalog V3 getProductBySlug
   try {
-    const res = await products.getProductBySlug(decodeSlug(slug), { fields: DETAIL_FIELDS as any });
-    return res.product ? toDetail(res.product as Raw, imgSrc, mediaKey) : null;
+    const res = await products.getProductBySlug(clean, {
+      fields: fields as any,
+    });
+    const raw = (res as any)?.product ?? res;
+    if (raw?._id || raw?.id) return toDetail(raw as Raw, imgSrc, mediaKey);
   } catch {
-    return null;
+    // Fall through
   }
+
+  // 2. Fallback: Use the exact searchProducts query proven working on /shop
+  try {
+    const res = (await products.searchProducts(
+      {
+        filter: { $and: [{ visible: true }] },
+        cursorPaging: { limit: 100 },
+      } as any,
+      { fields: LIST_FIELDS as any },
+    )) as Raw;
+    const hit = ((res.products ?? []) as Raw[]).find((p) => p.slug === clean);
+    const productId = (hit?._id ?? hit?.id) as string | undefined;
+
+    if (productId) {
+      // Try fetching full detail fields by ID first
+      const fullRes = await products
+        .getProduct(productId, { fields: fields as any })
+        .catch(() => null);
+      const fullRaw = (fullRes as any)?.product ?? fullRes;
+      if (fullRaw?._id || fullRaw?.id) {
+        return toDetail(fullRaw as Raw, imgSrc, mediaKey);
+      }
+
+      // Otherwise enrich the search hit with variants from readOnlyVariantsV3
+      const vRes = (await variantsApi
+        .queryVariants(
+          {
+            filter: { productId: { $eq: productId } },
+            cursorPaging: { limit: 100 },
+          } as any,
+          {
+            fields: [
+              "CURRENCY",
+              "DISCOUNT_INFO",
+              "SUBSCRIPTION_PRICES_INFO",
+            ] as any,
+          },
+        )
+        .catch(() => null)) as Raw | null;
+      if (vRes?.variants?.length) {
+        hit!.variantsInfo = { variants: vRes.variants };
+      }
+      return toDetail(hit as Raw, imgSrc, mediaKey);
+    }
+  } catch (err) {
+    console.error("[catalog] fetchProductBySlug fallback failed:", clean, err);
+  }
+
+  return null;
 }
 
 /**
  * Kix addition: the main photo (URL and alt text) of each visible product slug, from ONE Query
  * Products call (slug filters there, not in search). Slugs not found are left out. Throws on failure.
  */
-export async function fetchMainImagesBySlug(slugs: string[], size = 1024): Promise<Record<string, { url: string; alt: string }>> {
+export async function fetchMainImagesBySlug(
+  slugs: string[],
+  size = 1024,
+): Promise<Record<string, { url: string; alt: string }>> {
   if (!slugs.length) return {};
-  const res = await products.queryProducts().in("slug", slugs).eq("visible", true).limit(slugs.length).find();
-  const entries = (res.items as Raw[]).flatMap((p) => {
+  let items: Raw[] = [];
+  try {
+    const res = await products
+      .queryProducts()
+      .in("slug", slugs)
+      .eq("visible", true)
+      .limit(slugs.length)
+      .find();
+    items = res.items as Raw[];
+  } catch {
+    const res = (await products.searchProducts(
+      {
+        filter: { $and: [{ visible: true }] },
+        cursorPaging: { limit: 100 },
+      } as any,
+      { fields: LIST_FIELDS as any },
+    )) as Raw;
+    items = ((res.products ?? []) as Raw[]).filter((p) =>
+      slugs.includes(p.slug as string),
+    );
+  }
+  const entries = items.flatMap((p) => {
     const url = imgSrc(p.media?.main, size, size);
-    return p.slug && url ? [[p.slug as string, { url, alt: (p.media?.main?.altText ?? p.name ?? "") as string }] as const] : [];
+    return p.slug && url
+      ? [
+          [
+            p.slug as string,
+            { url, alt: (p.media?.main?.altText ?? p.name ?? "") as string },
+          ] as const,
+        ]
+      : [];
   });
   return Object.fromEntries(entries);
 }
@@ -165,11 +315,16 @@ export async function fetchAllProductsCategoryId(): Promise<string | null> {
  */
 export async function fetchCategories(): Promise<Category[]> {
   try {
-    const [allProductsId, items] = await Promise.all([fetchAllProductsCategoryId(), readCategoryPages()]);
+    const [allProductsId, items] = await Promise.all([
+      fetchAllProductsCategoryId(),
+      readCategoryPages(),
+    ]);
     return items
       .filter((c) => c.visible !== false)
       .map((c) => toCategory(c, imgSrc))
-      .filter((c) => (allProductsId ? c.id !== allProductsId : c.slug !== "all-products"));
+      .filter((c) =>
+        allProductsId ? c.id !== allProductsId : c.slug !== "all-products",
+      );
   } catch {
     return [];
   }
@@ -177,7 +332,10 @@ export async function fetchCategories(): Promise<Category[]> {
 
 async function readCategoryPages(): Promise<Raw[]> {
   let page = await categories
-    .queryCategories({ treeReference: STORES_TREE, fields: ["DESCRIPTION"] as any })
+    .queryCategories({
+      treeReference: STORES_TREE,
+      fields: ["DESCRIPTION"] as any,
+    })
     .eq("visible", true)
     .limit(100)
     .find();
@@ -195,9 +353,15 @@ async function readCategoryPages(): Promise<Raw[]> {
  * response is WRAPPED: { category }. Null when not found or hidden, which the page turns into a
  * real 404 — never a fallback to all products.
  */
-export async function fetchCategoryBySlug(slug: string): Promise<Category | null> {
+export async function fetchCategoryBySlug(
+  slug: string,
+): Promise<Category | null> {
   try {
-    const res: Raw = await categories.getCategoryBySlug(decodeSlug(slug), STORES_TREE, { fields: ["BREADCRUMBS_INFO", "DESCRIPTION"] as any });
+    const res: Raw = await categories.getCategoryBySlug(
+      decodeSlug(slug),
+      STORES_TREE,
+      { fields: ["BREADCRUMBS_INFO", "DESCRIPTION"] as any },
+    );
     const raw: Raw | undefined = res?.category;
     if (!raw || raw.visible === false) return null;
     return toCategory(raw, imgSrc);
@@ -214,7 +378,10 @@ export function fetchDefaultLocationId(): Promise<string | null> {
     .queryStoresLocations()
     .eq("defaultLocation", true)
     .find()
-    .then((r) => ((r.items?.[0] as Raw | undefined)?._id as string | undefined) ?? null)
+    .then(
+      (r) =>
+        ((r.items?.[0] as Raw | undefined)?._id as string | undefined) ?? null,
+    )
     .catch(() => null);
   return defaultLocation;
 }
@@ -224,7 +391,9 @@ export function fetchDefaultLocationId(): Promise<string | null> {
  * PREORDER), the counted units, the pre-order allowance and message. Keyed by variantId; {} on
  * failure (the catalog's own flags stand in). Merge with mergeInventory() from ./catalog-core.
  */
-export async function fetchInventory(productId: string): Promise<Record<string, VariantInventory>> {
+export async function fetchInventory(
+  productId: string,
+): Promise<Record<string, VariantInventory>> {
   try {
     const locationId = await fetchDefaultLocationId();
     let q = inventory.queryInventoryItems().eq("productId", productId);
@@ -247,7 +416,11 @@ let backInStockEnabled: Promise<boolean> | null = null;
 export function fetchBackInStockEnabled(): Promise<boolean> {
   backInStockEnabled ??= backInStockConfig
     .getSettings()
-    .then((r) => ((r?.settings?.collectionStates ?? []) as Raw[]).some((s) => s.appId === WIX_STORES_APP_ID && s.collectingRequests === true))
+    .then((r) =>
+      ((r?.settings?.collectionStates ?? []) as Raw[]).some(
+        (s) => s.appId === WIX_STORES_APP_ID && s.collectingRequests === true,
+      ),
+    )
     .catch(() => false);
   return backInStockEnabled;
 }
@@ -265,12 +438,24 @@ export async function requestBackInStock(
 ): Promise<"created" | "already-subscribed"> {
   try {
     await backInStock.createBackInStockNotificationRequest(
-      { catalogReference: { catalogItemId: productId, appId: WIX_STORES_APP_ID, ...(variantId ? { options: { variantId } } : {}) }, email },
-      { name: item.name, price: item.price, ...(item.imageUrl ? { image: item.imageUrl } : {}) },
+      {
+        catalogReference: {
+          catalogItemId: productId,
+          appId: WIX_STORES_APP_ID,
+          ...(variantId ? { options: { variantId } } : {}),
+        },
+        email,
+      },
+      {
+        name: item.name,
+        price: item.price,
+        ...(item.imageUrl ? { image: item.imageUrl } : {}),
+      },
     );
     return "created";
   } catch (e) {
-    if (errorCode(e) === "BACK_IN_STOCK_NOTIFICATION_REQUEST_ALREADY_EXISTS") return "already-subscribed";
+    if (errorCode(e) === "BACK_IN_STOCK_NOTIFICATION_REQUEST_ALREADY_EXISTS")
+      return "already-subscribed";
     throw e;
   }
 }

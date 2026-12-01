@@ -1,0 +1,295 @@
+{
+  "name": "Kix Court 1 Retro",
+  "slug": "kix-court-1-retro",
+  "productType": "PHYSICAL",
+  "price": {
+    "amount": "229.00",
+    "currency": "USD"
+  },
+  "descriptionHtml": "<p>Court heritage, cut high. Full-grain leather and a padded collar carry the classic shape into every day.</p><p>A cupsole with a pivot circle grips clean on court and city streets alike. Lace it tight, roll out, repeat.</p>",
+  "categories": [
+    "sports",
+    "lifestyle",
+    "men",
+    "new-arrivals"
+  ],
+  "options": {
+    "colors": [
+      {
+        "name": "Team Red / White",
+        "hex": "#B3202A",
+        "photos": [
+          "photos/team-red-white.png"
+        ]
+      },
+      {
+        "name": "Black / Sail",
+        "hex": "#1F1F1F",
+        "photos": [
+          "photos/black-sail.png"
+        ]
+      }
+    ],
+    "sizes": [
+      "7",
+      "7.5",
+      "8",
+      "8.5",
+      "9",
+      "9.5",
+      "10",
+      "10.5",
+      "11",
+      "12"
+    ],
+    "sizeOptionName": "Size"
+  },
+  "customTextFields": [
+    {
+      "title": "Design code",
+      "required": false,
+      "maxLength": 20
+    }
+  ],
+  "infoSections": [
+    {
+      "title": "Features",
+      "html": "<p>High-top leather upper</p><p>Padded collar for ankle support</p><p>Rubber cupsole with pivot circle</p><p>Perforated toe box for airflow</p>"
+    },
+    {
+      "title": "Materials",
+      "html": "<p>Upper: full-grain leather. Lining: textile. Sole: rubber.</p>"
+    },
+    {
+      "title": "Care",
+      "html": "<p>Wipe clean with a soft, damp cloth.</p>"
+    }
+  ],
+  "photos": [
+    {
+      "file": "photos/team-red-white.png",
+      "color": "Team Red / White",
+      "alt": "Kix Court 1 Retro in Team Red / White",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 3147861,
+      "main": true
+    },
+    {
+      "file": "photos/black-sail.png",
+      "color": "Black / Sail",
+      "alt": "Kix Court 1 Retro in Black / Sail",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 3147861,
+      "main": false
+    }
+  ],
+  "model": {
+    "file": "model.glb",
+    "bytes": 2278568,
+    "madeFromColor": "Team Red / White",
+    "rotateYDegrees": -135,
+    "zones": [
+      "sole",
+      "upper",
+      "laces",
+      "accent"
+    ],
+    "parts": [
+      {
+        "mesh": "tripo_part_0",
+        "zone": "sole",
+        "label": "Midsole and outsole"
+      },
+      {
+        "mesh": "tripo_part_1",
+        "zone": "upper",
+        "label": "Side panels and collar"
+      },
+      {
+        "mesh": "tripo_part_2",
+        "zone": "laces",
+        "label": "Laces"
+      },
+      {
+        "mesh": "tripo_part_3",
+        "zone": "accent",
+        "label": "Heel overlay"
+      },
+      {
+        "mesh": "tripo_part_4",
+        "zone": "upper",
+        "label": "Perforated toe box"
+      },
+      {
+        "mesh": "tripo_part_5",
+        "zone": "accent",
+        "label": "Toe and eyestay overlay"
+      }
+    ],
+    "colorPresets": [
+      {
+        "color": "Team Red / White",
+        "zones": {
+          "accent": "#B3202A",
+          "laces": "#B3202A",
+          "sole": "#F4F4F2",
+          "upper": "#F4F4F2"
+        }
+      },
+      {
+        "color": "Black / Sail",
+        "zones": {
+          "accent": "#1F1F1F",
+          "laces": "#1F1F1F",
+          "sole": "#EDE6D6",
+          "upper": "#EDE6D6"
+        }
+      }
+    ],
+    "matchesLocal": true
+  },
+  "variants": [
+    {
+      "color": "Team Red / White",
+      "size": "7",
+      "price": "229.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Team Red / White",
+      "size": "7.5",
+      "price": "229.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Team Red / White",
+      "size": "8",
+      "price": "229.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Team Red / White",
+      "size": "8.5",
+      "price": "229.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Team Red / White",
+      "size": "9",
+      "price": "229.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Team Red / White",
+      "size": "9.5",
+      "price": "229.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Team Red / White",
+      "size": "10",
+      "price": "229.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Team Red / White",
+      "size": "10.5",
+      "price": "229.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Team Red / White",
+      "size": "11",
+      "price": "229.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Team Red / White",
+      "size": "12",
+      "price": "229.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Black / Sail",
+      "size": "7",
+      "price": "229.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Black / Sail",
+      "size": "7.5",
+      "price": "229.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Black / Sail",
+      "size": "8",
+      "price": "229.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Black / Sail",
+      "size": "8.5",
+      "price": "229.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Black / Sail",
+      "size": "9",
+      "price": "229.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Black / Sail",
+      "size": "9.5",
+      "price": "229.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Black / Sail",
+      "size": "10",
+      "price": "229.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Black / Sail",
+      "size": "10.5",
+      "price": "229.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Black / Sail",
+      "size": "11",
+      "price": "229.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Black / Sail",
+      "size": "12",
+      "price": "229.00",
+      "compareAtPrice": null,
+      "inStock": true
+    }
+  ]
+}

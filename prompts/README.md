@@ -14,3 +14,5 @@
 - [12 · Customize in 3D and saved designs](12-customize-and-saved-designs.md) — done (member isolation checked with one account; untested on real phones and Safari)
 - [13 · Cart page, checkout, design codes on orders, order history and paid-order revenue](13-cart-checkout-and-orders.md) — approved
 - [14 · Experiment: product page opens in 3D first vs photos first](14-product-3d-first-experiment.md) — approved
+- [15 · Import the Kix catalog, product photos and 3D models into Wix](15-import-kix-catalog-assets.md) — review
+- [16 · Missing storefront, support, company, membership and legal pages](16-missing-pages.md) — approved

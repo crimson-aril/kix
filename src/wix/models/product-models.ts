@@ -3,10 +3,15 @@
 // package; the collection is readable by anyone. No row, a failed read or an invalid row all mean
 // "no 3D", logged, never an error for the page.
 // docs: https://dev.wix.com/docs/api-reference/business-solutions/cms/data-items/get-data-item.md
-import { wixFetch } from '../sdk';
-import { ZONES, type ProductModel, type Zone, type ZoneColors } from './presets';
+import { wixFetch } from "../sdk";
+import {
+  ZONES,
+  type ProductModel,
+  type Zone,
+  type ZoneColors,
+} from "./presets";
 
-const COLLECTION = 'ProductModels';
+const COLLECTION = "ProductModels";
 const HEX = /^#[0-9a-f]{6}$/i;
 
 const isZone = (value: unknown): value is Zone => ZONES.includes(value as Zone);
@@ -14,19 +19,30 @@ const isZone = (value: unknown): value is Zone => ZONES.includes(value as Zone);
 /** The row → the island's DTO, or null when any field is off. */
 function toModel(data: Record<string, any>): ProductModel | null {
   const { modelUrl, parts, presets } = data;
-  if (typeof modelUrl !== 'string' || !modelUrl.startsWith('https://static.wixstatic.com/')) return null;
-  if (!Array.isArray(parts) || !Array.isArray(presets) || parts.length === 0) return null;
-  const outParts: ProductModel['parts'] = [];
+  if (
+    typeof modelUrl !== "string" ||
+    !modelUrl.startsWith("https://static.wixstatic.com/")
+  )
+    return null;
+  if (!Array.isArray(parts) || !Array.isArray(presets) || parts.length === 0)
+    return null;
+  const outParts: ProductModel["parts"] = [];
   for (const part of parts) {
-    if (typeof part?.node !== 'string' || !isZone(part.zone)) return null;
+    if (typeof part?.node !== "string" || !isZone(part.zone)) return null;
     outParts.push({ node: part.node, zone: part.zone });
   }
-  const outPresets: ProductModel['presets'] = [];
+  const outPresets: ProductModel["presets"] = [];
   for (const preset of presets) {
-    if (typeof preset?.choiceId !== 'string' || !preset.zones || typeof preset.zones !== 'object') return null;
+    if (
+      typeof preset?.choiceId !== "string" ||
+      !preset.zones ||
+      typeof preset.zones !== "object"
+    )
+      return null;
     const zones: ZoneColors = {};
     for (const [zone, hex] of Object.entries(preset.zones)) {
-      if (!isZone(zone) || typeof hex !== 'string' || !HEX.test(hex)) return null;
+      if (!isZone(zone) || typeof hex !== "string" || !HEX.test(hex))
+        return null;
       zones[zone] = hex;
     }
     outPresets.push({ choiceId: preset.choiceId, zones });
@@ -34,20 +50,69 @@ function toModel(data: Record<string, any>): ProductModel | null {
   return { modelUrl, parts: outParts, presets: outPresets };
 }
 
-export async function fetchProductModel(productId: string): Promise<ProductModel | null> {
+export async function fetchProductModel(
+  productId: string,
+): Promise<ProductModel | null> {
   try {
-    const res = await wixFetch(`/wix-data/v2/items/${encodeURIComponent(productId)}?dataCollectionId=${COLLECTION}`);
+    const res = await wixFetch(
+      `/wix-data/v2/items/${encodeURIComponent(productId)}?dataCollectionId=${COLLECTION}`,
+    );
     if (res.status === 404) return null;
     if (!res.ok) {
-      console.error('[models] ProductModels read failed', productId, res.status);
+      console.error(
+        "[models] ProductModels read failed",
+        productId,
+        res.status,
+      );
       return null;
     }
-    const body = (await res.json()) as { dataItem?: { data?: Record<string, any> } };
+    const body = (await res.json()) as {
+      dataItem?: { data?: Record<string, any> };
+    };
     const model = body.dataItem?.data ? toModel(body.dataItem.data) : null;
-    if (!model) console.error('[models] invalid ProductModels row', productId);
+    if (!model) console.error("[models] invalid ProductModels row", productId);
     return model;
   } catch (error) {
-    console.error('[models] ProductModels read failed', productId, error);
+    console.error("[models] ProductModels read failed", productId, error);
     return null;
   }
+}
+
+/**
+ * Lists all valid ProductModels rows keyed by Stores product ID (plan 16).
+ * Non-fatal: returns an empty map on failure so /customize shows its empty state.
+ * docs: https://dev.wix.com/docs/api-reference/business-solutions/cms/data-items/query-data-items.md
+ */
+export async function listProductModels(
+  limit = 100,
+): Promise<Map<string, ProductModel>> {
+  const models = new Map<string, ProductModel>();
+  try {
+    const res = await wixFetch("/wix-data/v2/items/query", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        dataCollectionId: COLLECTION,
+        query: { paging: { limit } },
+      }),
+    });
+    if (!res.ok) {
+      console.error("[models] ProductModels query failed", res.status);
+      return models;
+    }
+    const body = (await res.json()) as {
+      dataItems?: { id?: string; data?: Record<string, any> }[];
+    };
+    for (const item of body.dataItems ?? []) {
+      const data = item.data;
+      const id = data?.productId ?? item.id ?? data?._id;
+      if (typeof id !== "string" || !id || !data) continue;
+      const model = toModel(data);
+      if (model) models.set(id, model);
+      else console.error("[models] invalid ProductModels row", id);
+    }
+  } catch (error) {
+    console.error("[models] ProductModels query failed", error);
+  }
+  return models;
 }

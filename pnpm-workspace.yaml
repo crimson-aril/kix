@@ -1,0 +1,12 @@
+allowBuilds:
+  core-js: true
+  esbuild: true
+  workerd: true
+minimumReleaseAgeExclude:
+  - '@posthog/core@1.69.3'
+  - '@posthog/types@1.428.0'
+  - '@wix/auto_sdk_members_members@1.0.167'
+  - '@wix/auto_sdk_seo_robots-txt@1.0.29'
+  - '@wix/members@1.0.574'
+  - '@wix/seo@1.0.117'
+  - posthog-js@1.456.0

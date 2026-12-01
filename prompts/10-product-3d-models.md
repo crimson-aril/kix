@@ -195,6 +195,7 @@ One script, `scripts/models/models.mjs`, run as `npm run models -- <command> <sl
 | Tempo Run | 63.3 → 2.03 MB | 3 | upper, sole, accent | laces |
 
 **Differed from the plan, and why:**
+
 - **Neutral shading method** (step 4, allowed as tuning): the 95th-percentile method ghosted two-tone parts dark gray. The shipped method is max-channel brightness divided by a blurred copy (see Decisions → Recoloring).
 - **Normal maps stay JPEG,** not PNG, because the source is already JPEG.
 - **Zone choices that don't follow the part's label:** Drill TR's midsole and Tempo Run's outsole are `accent`, so the orange midsole (Black / Blaze) and the sky-blue outsole (Silver / Sky) can be colored separately from the sole.
@@ -211,6 +212,7 @@ One script, `scripts/models/models.mjs`, run as `npm run models -- <command> <sl
 - **A network error and a re-run test left 2 unused files in Wix Media:** `b8d82d_7cb51db94f7d45e1b2a7dee5013d528a.glb` and `b8d82d_6c2f48782b9d4da8b63ad2bc44fecfe7.glb`. The script never deletes.
 
 **Verification (run):**
+
 - `npm run check`: 0 errors. `npm run build`: Complete.
 - 12 rows by consistent read, each with `_id` = `productId` and fields deep-equal to their specs (reviewer).
 - Every model URL returns CORS `*` with a matching sha256, and every file is under 5 MB.
@@ -219,6 +221,7 @@ One script, `scripts/models/models.mjs`, run as `npm run models -- <command> <sl
 - Contact sheet of all 12, loaded from Wix Media.
 
 **Lessons:**
+
 - Tripo fuses details by its own logic, so recolorable zones depend on the export; check parts before writing presets.
 - Gray-shading a texture needs local normalization: global scaling ghosts two-tone parts.
 - glTF Transform's `simplify` needs an explicit `error`, or it stops short of its budget.

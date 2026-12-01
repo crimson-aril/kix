@@ -125,7 +125,11 @@ async function runLogin(
  * Submit the branded in-app sign-in form. `returnTo` is where a SUCCESS lands (managed Astro: the
  * callback's destination; the caller navigates itself otherwise).
  */
-export function login(email: string, password: string, options?: LoginOptions): Promise<LoginResult> {
+export function login(
+  email: string,
+  password: string,
+  options?: LoginOptions,
+): Promise<LoginResult> {
   return runLogin(() => loginMember(email, password, options));
 }
 

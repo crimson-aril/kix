@@ -3,7 +3,10 @@
 // boundary. Image values are already-resolved https URLs (never wix:image://), and every
 // displayable price is a ready formatted string.
 
-export type Availability = "IN_STOCK" | "OUT_OF_STOCK" | "PARTIALLY_OUT_OF_STOCK";
+export type Availability =
+  | "IN_STOCK"
+  | "OUT_OF_STOCK"
+  | "PARTIALLY_OUT_OF_STOCK";
 
 /** A product as a listing/grid tile needs it. */
 export interface ProductSummary {

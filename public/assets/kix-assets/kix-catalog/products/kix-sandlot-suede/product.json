@@ -1,0 +1,292 @@
+{
+  "name": "Kix Sandlot Suede",
+  "slug": "kix-sandlot-suede",
+  "productType": "PHYSICAL",
+  "price": {
+    "amount": "119.00",
+    "currency": "USD"
+  },
+  "descriptionHtml": "<p>Low, loose and ready to roll. Brushed suede wears in, not out.</p><p>A grippy rubber sole and padded collar keep you steady from first push to last trick.</p>",
+  "categories": [
+    "sports",
+    "popular",
+    "men",
+    "skate"
+  ],
+  "options": {
+    "colors": [
+      {
+        "name": "Wheat",
+        "hex": "#C8955A",
+        "photos": [
+          "photos/wheat.png"
+        ]
+      },
+      {
+        "name": "Mocha",
+        "hex": "#6E4B34",
+        "photos": [
+          "photos/mocha.png"
+        ]
+      }
+    ],
+    "sizes": [
+      "7",
+      "7.5",
+      "8",
+      "8.5",
+      "9",
+      "9.5",
+      "10",
+      "10.5",
+      "11",
+      "12"
+    ],
+    "sizeOptionName": "Size"
+  },
+  "customTextFields": [
+    {
+      "title": "Design code",
+      "required": false,
+      "maxLength": 20
+    }
+  ],
+  "infoSections": [
+    {
+      "title": "Features",
+      "html": "<p>Brushed suede upper</p><p>Padded collar and tongue</p><p>Grippy rubber outsole</p><p>Reinforced toe cap</p>"
+    },
+    {
+      "title": "Materials",
+      "html": "<p>Upper: suede. Lining: textile. Sole: rubber.</p>"
+    },
+    {
+      "title": "Care",
+      "html": "<p>Wipe clean with a soft, damp cloth.</p>"
+    }
+  ],
+  "photos": [
+    {
+      "file": "photos/wheat.png",
+      "color": "Wheat",
+      "alt": "Kix Sandlot Suede in Wheat",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 3147861,
+      "main": true
+    },
+    {
+      "file": "photos/mocha.png",
+      "color": "Mocha",
+      "alt": "Kix Sandlot Suede in Mocha",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 3147861,
+      "main": false
+    }
+  ],
+  "model": {
+    "file": "model.glb",
+    "bytes": 2319644,
+    "madeFromColor": "Wheat",
+    "rotateYDegrees": 0,
+    "zones": [
+      "sole",
+      "upper",
+      "accent"
+    ],
+    "parts": [
+      {
+        "mesh": "tripo_part_0",
+        "zone": "sole",
+        "label": "Cupsole"
+      },
+      {
+        "mesh": "tripo_part_1",
+        "zone": "upper",
+        "label": "Suede upper and laces"
+      },
+      {
+        "mesh": "tripo_part_2",
+        "zone": "accent",
+        "label": "Heel panel"
+      },
+      {
+        "mesh": "tripo_part_3",
+        "zone": "accent",
+        "label": "Collar"
+      },
+      {
+        "mesh": "tripo_part_4",
+        "zone": "accent",
+        "label": "Heel collar"
+      },
+      {
+        "mesh": "tripo_part_5",
+        "zone": "accent",
+        "label": "Collar lining"
+      }
+    ],
+    "colorPresets": [
+      {
+        "color": "Wheat",
+        "zones": {
+          "accent": "#C99242",
+          "sole": "#B57A3F",
+          "upper": "#C99242"
+        }
+      },
+      {
+        "color": "Mocha",
+        "zones": {
+          "accent": "#7A5238",
+          "sole": "#6E4B34",
+          "upper": "#7A5238"
+        }
+      }
+    ],
+    "matchesLocal": true
+  },
+  "variants": [
+    {
+      "color": "Wheat",
+      "size": "7",
+      "price": "119.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Wheat",
+      "size": "7.5",
+      "price": "119.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Wheat",
+      "size": "8",
+      "price": "119.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Wheat",
+      "size": "8.5",
+      "price": "119.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Wheat",
+      "size": "9",
+      "price": "119.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Wheat",
+      "size": "9.5",
+      "price": "119.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Wheat",
+      "size": "10",
+      "price": "119.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Wheat",
+      "size": "10.5",
+      "price": "119.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Wheat",
+      "size": "11",
+      "price": "119.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Wheat",
+      "size": "12",
+      "price": "119.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Mocha",
+      "size": "7",
+      "price": "119.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Mocha",
+      "size": "7.5",
+      "price": "119.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Mocha",
+      "size": "8",
+      "price": "119.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Mocha",
+      "size": "8.5",
+      "price": "119.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Mocha",
+      "size": "9",
+      "price": "119.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Mocha",
+      "size": "9.5",
+      "price": "119.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Mocha",
+      "size": "10",
+      "price": "119.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Mocha",
+      "size": "10.5",
+      "price": "119.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Mocha",
+      "size": "11",
+      "price": "119.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Mocha",
+      "size": "12",
+      "price": "119.00",
+      "compareAtPrice": null,
+      "inStock": true
+    }
+  ]
+}

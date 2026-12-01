@@ -10,8 +10,14 @@ import { toOrder, withSlugs, type OrderSummary } from "./orders";
 
 const ordersApi = wixModule(orders);
 
-export async function fetchMemberOrders(memberId: string, limit = 10): Promise<OrderSummary[]> {
-  const res = await ordersApi.searchOrders({ filter: { "buyerInfo.memberId": { $eq: memberId } }, cursorPaging: { limit } });
+export async function fetchMemberOrders(
+  memberId: string,
+  limit = 10,
+): Promise<OrderSummary[]> {
+  const res = await ordersApi.searchOrders({
+    filter: { "buyerInfo.memberId": { $eq: memberId } },
+    cursorPaging: { limit },
+  });
   const list = ((res?.orders ?? []) as Raw[]).map(toOrder);
   return withSlugs(list);
 }

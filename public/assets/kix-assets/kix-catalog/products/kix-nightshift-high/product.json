@@ -1,0 +1,284 @@
+{
+  "name": "Kix Nightshift High",
+  "slug": "kix-nightshift-high",
+  "productType": "PHYSICAL",
+  "price": {
+    "amount": "189.00",
+    "currency": "USD"
+  },
+  "descriptionHtml": "<p>Dark mode, full speed. A sleek leather high-top that moves from late runs to late nights.</p><p>Responsive foam and a herringbone outsole keep the court in your control.</p>",
+  "categories": [
+    "sports",
+    "popular",
+    "men",
+    "basketball"
+  ],
+  "options": {
+    "colors": [
+      {
+        "name": "Black / White",
+        "hex": "#151515",
+        "photos": [
+          "photos/black-white.png"
+        ]
+      },
+      {
+        "name": "Black / Crimson",
+        "hex": "#8E1B24",
+        "photos": [
+          "photos/black-crimson.png"
+        ]
+      }
+    ],
+    "sizes": [
+      "7",
+      "7.5",
+      "8",
+      "8.5",
+      "9",
+      "9.5",
+      "10",
+      "10.5",
+      "11",
+      "12"
+    ],
+    "sizeOptionName": "Size"
+  },
+  "customTextFields": [
+    {
+      "title": "Design code",
+      "required": false,
+      "maxLength": 20
+    }
+  ],
+  "infoSections": [
+    {
+      "title": "Features",
+      "html": "<p>Leather and synthetic upper</p><p>Responsive foam midsole</p><p>Herringbone traction outsole</p><p>Padded tongue and collar</p>"
+    },
+    {
+      "title": "Materials",
+      "html": "<p>Upper: leather and synthetic. Sole: rubber.</p>"
+    },
+    {
+      "title": "Care",
+      "html": "<p>Wipe clean with a soft, damp cloth.</p>"
+    }
+  ],
+  "photos": [
+    {
+      "file": "photos/black-white.png",
+      "color": "Black / White",
+      "alt": "Kix Nightshift High in Black / White",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 3147861,
+      "main": true
+    },
+    {
+      "file": "photos/black-crimson.png",
+      "color": "Black / Crimson",
+      "alt": "Kix Nightshift High in Black / Crimson",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 3147861,
+      "main": false
+    }
+  ],
+  "model": {
+    "file": "model.glb",
+    "bytes": 1991904,
+    "madeFromColor": "Black / White",
+    "rotateYDegrees": 180,
+    "zones": [
+      "upper",
+      "sole"
+    ],
+    "parts": [
+      {
+        "mesh": "tripo_part_0",
+        "zone": "upper",
+        "label": "Upper, collar and laces"
+      },
+      {
+        "mesh": "tripo_part_1",
+        "zone": "sole",
+        "label": "Midsole"
+      },
+      {
+        "mesh": "tripo_part_2",
+        "zone": "sole",
+        "label": "Forefoot outsole"
+      },
+      {
+        "mesh": "tripo_part_3",
+        "zone": "sole",
+        "label": "Heel outsole"
+      },
+      {
+        "mesh": "tripo_part_4",
+        "zone": "sole",
+        "label": "Arch shank"
+      }
+    ],
+    "colorPresets": [
+      {
+        "color": "Black / White",
+        "zones": {
+          "sole": "#F4F4F2",
+          "upper": "#151515"
+        }
+      },
+      {
+        "color": "Black / Crimson",
+        "zones": {
+          "sole": "#1C1C1C",
+          "upper": "#151515"
+        }
+      }
+    ],
+    "matchesLocal": true
+  },
+  "variants": [
+    {
+      "color": "Black / White",
+      "size": "7",
+      "price": "189.00",
+      "compareAtPrice": "220.00",
+      "inStock": true
+    },
+    {
+      "color": "Black / White",
+      "size": "7.5",
+      "price": "189.00",
+      "compareAtPrice": "220.00",
+      "inStock": true
+    },
+    {
+      "color": "Black / White",
+      "size": "8",
+      "price": "189.00",
+      "compareAtPrice": "220.00",
+      "inStock": true
+    },
+    {
+      "color": "Black / White",
+      "size": "8.5",
+      "price": "189.00",
+      "compareAtPrice": "220.00",
+      "inStock": true
+    },
+    {
+      "color": "Black / White",
+      "size": "9",
+      "price": "189.00",
+      "compareAtPrice": "220.00",
+      "inStock": true
+    },
+    {
+      "color": "Black / White",
+      "size": "9.5",
+      "price": "189.00",
+      "compareAtPrice": "220.00",
+      "inStock": true
+    },
+    {
+      "color": "Black / White",
+      "size": "10",
+      "price": "189.00",
+      "compareAtPrice": "220.00",
+      "inStock": true
+    },
+    {
+      "color": "Black / White",
+      "size": "10.5",
+      "price": "189.00",
+      "compareAtPrice": "220.00",
+      "inStock": true
+    },
+    {
+      "color": "Black / White",
+      "size": "11",
+      "price": "189.00",
+      "compareAtPrice": "220.00",
+      "inStock": true
+    },
+    {
+      "color": "Black / White",
+      "size": "12",
+      "price": "189.00",
+      "compareAtPrice": "220.00",
+      "inStock": true
+    },
+    {
+      "color": "Black / Crimson",
+      "size": "7",
+      "price": "189.00",
+      "compareAtPrice": "220.00",
+      "inStock": true
+    },
+    {
+      "color": "Black / Crimson",
+      "size": "7.5",
+      "price": "189.00",
+      "compareAtPrice": "220.00",
+      "inStock": true
+    },
+    {
+      "color": "Black / Crimson",
+      "size": "8",
+      "price": "189.00",
+      "compareAtPrice": "220.00",
+      "inStock": true
+    },
+    {
+      "color": "Black / Crimson",
+      "size": "8.5",
+      "price": "189.00",
+      "compareAtPrice": "220.00",
+      "inStock": true
+    },
+    {
+      "color": "Black / Crimson",
+      "size": "9",
+      "price": "189.00",
+      "compareAtPrice": "220.00",
+      "inStock": true
+    },
+    {
+      "color": "Black / Crimson",
+      "size": "9.5",
+      "price": "189.00",
+      "compareAtPrice": "220.00",
+      "inStock": true
+    },
+    {
+      "color": "Black / Crimson",
+      "size": "10",
+      "price": "189.00",
+      "compareAtPrice": "220.00",
+      "inStock": true
+    },
+    {
+      "color": "Black / Crimson",
+      "size": "10.5",
+      "price": "189.00",
+      "compareAtPrice": "220.00",
+      "inStock": true
+    },
+    {
+      "color": "Black / Crimson",
+      "size": "11",
+      "price": "189.00",
+      "compareAtPrice": "220.00",
+      "inStock": true
+    },
+    {
+      "color": "Black / Crimson",
+      "size": "12",
+      "price": "189.00",
+      "compareAtPrice": "220.00",
+      "inStock": true
+    }
+  ]
+}

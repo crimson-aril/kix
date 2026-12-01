@@ -1,0 +1,73 @@
+---
+// Careers (/careers, plan 16): honest team overview with no invented openings or salaries.
+import { Footprints, Palette, ShoppingBag } from "@lucide/astro";
+import Button from "../components/ui/Button.astro";
+import FormCard from "../components/ui/FormCard.astro";
+import InfoBlock from "../components/ui/InfoBlock.astro";
+import SiteLayout from "../layouts/SiteLayout.astro";
+---
+
+<SiteLayout
+  title="Careers · Kix"
+  description="Meet the design, 3D engineering and storefront teams behind Kix."
+>
+  <div class="editorial">
+    <nav class="ui-breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/about">About Kix</a></li>
+        <li aria-current="page">Careers</li>
+      </ol>
+    </nav>
+
+    <header class="editorial__head">
+      <p class="ui-eyebrow">Company</p>
+      <h1 class="ui-page-title">Careers at Kix</h1>
+      <p class="ui-lead">
+        We build expressive athletic sneakers and fast web 3D tools that put
+        color design in every shopper's hands.
+      </p>
+    </header>
+
+    <section class="editorial__section" aria-labelledby="careers-teams">
+      <h2 id="careers-teams" class="sr-only">Teams</h2>
+      <FormCard title="Our Disciplines" level={2}>
+        <div class="editorial__stack">
+          <div class="editorial__grid">
+            <InfoBlock
+              title="Footwear Design"
+              text="Silhouettes, colorways, material specs and zone mapping across every release."
+            >
+              <Footprints />
+            </InfoBlock>
+            <InfoBlock
+              title="3D &amp; Web Engineering"
+              text="Lightweight WebGL viewers, design-code pipelines and fast headless storefronts."
+            >
+              <Palette />
+            </InfoBlock>
+            <InfoBlock
+              title="Storefront &amp; Care"
+              text="Catalog operations, fulfillment coordination and shopper support."
+            >
+              <ShoppingBag />
+            </InfoBlock>
+          </div>
+          <p class="ui-note-box">
+            No open roles are posted right now. Check back here for future
+            openings or explore what we're building across the store.
+          </p>
+          <div class="editorial__actions">
+            <Button href="/about" size="lg" label="About Kix" />
+            <Button
+              href="/news"
+              variant="secondary"
+              size="lg"
+              label="Latest News"
+            />
+          </div>
+        </div>
+      </FormCard>
+    </section>
+  </div>
+</SiteLayout>

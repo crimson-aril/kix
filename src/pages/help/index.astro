@@ -1,0 +1,112 @@
+---
+// Help Center hub (/help, plan 16): links to Shipping, Returns, Order Status, Size Guide, Customize, and Account.
+import { ArrowRight } from "@lucide/astro";
+import FormCard from "../../components/ui/FormCard.astro";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+
+const topics = [
+  {
+    title: "Shipping",
+    text: "Free shipping on orders over $100 and how rates calculate at checkout.",
+    href: "/help/shipping",
+    cta: "Read Shipping Policy",
+  },
+  {
+    title: "Returns",
+    text: "30-day return policy details and guidance for custom KIX pairs.",
+    href: "/help/returns",
+    cta: "Read Returns Policy",
+  },
+  {
+    title: "Order Status",
+    text: "Check recent member orders, payment status and 3D design codes.",
+    href: "/account/orders",
+    cta: "View Order Status",
+  },
+  {
+    title: "Size Guide",
+    text: "Adult (7 to 12) and Youth (1Y to 7Y) sizing and measuring steps.",
+    href: "/help/size-guide",
+    cta: "Open Size Guide",
+  },
+  {
+    title: "3D Customization",
+    text: "Spin sneakers in 3D, pick colors across zones and generate a KIX code.",
+    href: "/customize",
+    cta: "Launch Customizer",
+  },
+  {
+    title: "Account & Saved Designs",
+    text: "Update your profile name, reset your password or reopen saved builds.",
+    href: "/account",
+    cta: "Go to Account",
+  },
+];
+---
+
+<SiteLayout
+  title="Help Center · Kix"
+  description="Answers on Kix shipping, 30-day returns, sizing, order status and 3D sneaker customization."
+>
+  <div class="editorial">
+    <nav class="ui-breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li aria-current="page">Help Center</li>
+      </ol>
+    </nav>
+
+    <header class="editorial__head">
+      <p class="ui-eyebrow">Support</p>
+      <h1 class="ui-page-title">Help Center</h1>
+      <p class="ui-lead">
+        Everything you need for shipping, returns, sizing, order status, and
+        custom 3D sneaker builds.
+      </p>
+    </header>
+
+    <section class="editorial__section" aria-labelledby="help-topics">
+      <h2 id="help-topics" class="sr-only">Support Topics</h2>
+      <div class="editorial__grid">
+        {topics.map((topic) => (
+          <a class="ui-link-card" href={topic.href}>
+            <h3 class="ui-link-card__title">{topic.title}</h3>
+            <p class="ui-link-card__text">{topic.text}</p>
+            <span class="ui-link-card__cta">
+              {topic.cta}
+              <ArrowRight aria-hidden="true" />
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="editorial__section" aria-labelledby="help-faq">
+      <FormCard title="Common Questions" level={2}>
+        <div class="ui-prose">
+          <h3>How do 3D design codes work?</h3>
+          <p>
+            When you customize a shoe in 3D and add it to your bag, Kix saves a
+            short code (such as <strong>KIX-D6S0</strong>) on that line item.
+            Click <strong>See it in 3D</strong> from your bag, thank-you page,
+            or order history to reopen the exact colorway.
+          </p>
+
+          <h3>Can I save a custom design without buying right away?</h3>
+          <p>
+            Yes. Sign in or create a free <a href="/membership">Kix Membership</a>{" "}
+            and press <strong>Save Design</strong> inside the 3D customizer to
+            keep combinations in your <a href="/account">Account</a>.
+          </p>
+
+          <h3>How are payments and checkout handled?</h3>
+          <p>
+            When you press Checkout in <a href="/cart">Your Cart</a>, you are
+            sent to Wix's hosted checkout to enter your shipping address, apply
+            or confirm discounts, and complete payment securely.
+          </p>
+        </div>
+      </FormCard>
+    </section>
+  </div>
+</SiteLayout>

@@ -18,7 +18,9 @@ const lineProducts = new Map<string, string>();
 const slugs = new Map<string, string>();
 
 /** lineItemId -> product ID for the current cart's lines. Reads the cart only when a line is new. */
-export async function fetchCartLineProducts(lineItemIds: readonly string[]): Promise<Map<string, string>> {
+export async function fetchCartLineProducts(
+  lineItemIds: readonly string[],
+): Promise<Map<string, string>> {
   if (lineItemIds.some((id) => !lineProducts.has(id))) {
     const { cart } = await cartApi.getCurrentCart();
     for (const line of ((cart as Raw)?.lineItems ?? []) as Raw[]) {
@@ -26,15 +28,26 @@ export async function fetchCartLineProducts(lineItemIds: readonly string[]): Pro
       if (productId) lineProducts.set(rawId(line), productId);
     }
   }
-  return new Map(lineItemIds.flatMap((id) => (lineProducts.has(id) ? [[id, lineProducts.get(id)!] as const] : [])));
+  return new Map(
+    lineItemIds.flatMap((id) =>
+      lineProducts.has(id) ? [[id, lineProducts.get(id)!] as const] : [],
+    ),
+  );
 }
 
 /** product ID -> slug, one query for the IDs not seen yet. */
-export async function fetchProductSlugs(productIds: readonly string[]): Promise<Map<string, string>> {
+export async function fetchProductSlugs(
+  productIds: readonly string[],
+): Promise<Map<string, string>> {
   const missing = [...new Set(productIds)].filter((id) => !slugs.has(id));
   if (missing.length) {
     const res = await productsApi.queryProducts().in("_id", missing).find();
-    for (const product of (res.items ?? []) as Raw[]) if (product.slug) slugs.set(rawId(product), product.slug);
+    for (const product of (res.items ?? []) as Raw[])
+      if (product.slug) slugs.set(rawId(product), product.slug);
   }
-  return new Map(productIds.flatMap((id) => (slugs.has(id) ? [[id, slugs.get(id)!] as const] : [])));
+  return new Map(
+    productIds.flatMap((id) =>
+      slugs.has(id) ? [[id, slugs.get(id)!] as const] : [],
+    ),
+  );
 }

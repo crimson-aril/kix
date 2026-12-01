@@ -1,0 +1,309 @@
+{
+  "name": "Kix Circuit Trainer",
+  "slug": "kix-circuit-trainer",
+  "productType": "PHYSICAL",
+  "price": {
+    "amount": "99.00",
+    "currency": "USD"
+  },
+  "descriptionHtml": "<p>One shoe for every station. Light, flexible and quick from warm-up to cool-down.</p><p>Flex grooves in the sole move with your foot on every rep.</p>",
+  "categories": [
+    "sports",
+    "training",
+    "women"
+  ],
+  "options": {
+    "colors": [
+      {
+        "name": "Cloud White",
+        "hex": "#F4F4F1",
+        "photos": [
+          "photos/cloud-white.png"
+        ]
+      },
+      {
+        "name": "Coral Glow",
+        "hex": "#F08A7E",
+        "photos": [
+          "photos/coral-glow.png"
+        ]
+      }
+    ],
+    "sizes": [
+      "5",
+      "5.5",
+      "6",
+      "6.5",
+      "7",
+      "7.5",
+      "8",
+      "8.5",
+      "9",
+      "10"
+    ],
+    "sizeOptionName": "Size"
+  },
+  "customTextFields": [
+    {
+      "title": "Design code",
+      "required": false,
+      "maxLength": 20
+    }
+  ],
+  "infoSections": [
+    {
+      "title": "Features",
+      "html": "<p>Lightweight mesh upper</p><p>Flex grooves in the outsole</p><p>Cushioned foam midsole</p><p>Pull tab at the heel</p>"
+    },
+    {
+      "title": "Materials",
+      "html": "<p>Upper: mesh. Sole: foam and rubber.</p>"
+    },
+    {
+      "title": "Care",
+      "html": "<p>Wipe clean with a soft, damp cloth.</p>"
+    }
+  ],
+  "photos": [
+    {
+      "file": "photos/cloud-white.png",
+      "color": "Cloud White",
+      "alt": "Kix Circuit Trainer in Cloud White",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1354790,
+      "main": true
+    },
+    {
+      "file": "photos/coral-glow.png",
+      "color": "Coral Glow",
+      "alt": "Kix Circuit Trainer in Coral Glow",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 3147861,
+      "main": false
+    }
+  ],
+  "model": {
+    "file": "model.glb",
+    "bytes": 1858404,
+    "madeFromColor": "Cloud White",
+    "rotateYDegrees": 180,
+    "zones": [
+      "sole",
+      "upper",
+      "laces",
+      "accent"
+    ],
+    "parts": [
+      {
+        "mesh": "tripo_part_0",
+        "zone": "sole",
+        "label": "Midsole and outsole"
+      },
+      {
+        "mesh": "tripo_part_1",
+        "zone": "upper",
+        "label": "Knit upper"
+      },
+      {
+        "mesh": "tripo_part_2",
+        "zone": "laces",
+        "label": "Laces"
+      },
+      {
+        "mesh": "tripo_part_3",
+        "zone": "accent",
+        "label": "Heel pull tab"
+      },
+      {
+        "mesh": "tripo_part_4",
+        "zone": "laces",
+        "label": "Lace loop"
+      },
+      {
+        "mesh": "tripo_part_5",
+        "zone": "accent",
+        "label": "Heel stripe"
+      },
+      {
+        "mesh": "tripo_part_6",
+        "zone": "laces",
+        "label": "Lace loop"
+      },
+      {
+        "mesh": "tripo_part_7",
+        "zone": "laces",
+        "label": "Lace loop"
+      },
+      {
+        "mesh": "tripo_part_8",
+        "zone": "laces",
+        "label": "Lace loop"
+      }
+    ],
+    "colorPresets": [
+      {
+        "color": "Cloud White",
+        "zones": {
+          "accent": "#F4F4F1",
+          "laces": "#F4F4F1",
+          "sole": "#F4F4F1",
+          "upper": "#F4F4F1"
+        }
+      },
+      {
+        "color": "Coral Glow",
+        "zones": {
+          "accent": "#F08A7E",
+          "laces": "#F08A7E",
+          "sole": "#F08A7E",
+          "upper": "#F08A7E"
+        }
+      }
+    ],
+    "matchesLocal": true
+  },
+  "variants": [
+    {
+      "color": "Cloud White",
+      "size": "5",
+      "price": "99.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Cloud White",
+      "size": "5.5",
+      "price": "99.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Cloud White",
+      "size": "6",
+      "price": "99.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Cloud White",
+      "size": "6.5",
+      "price": "99.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Cloud White",
+      "size": "7",
+      "price": "99.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Cloud White",
+      "size": "7.5",
+      "price": "99.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Cloud White",
+      "size": "8",
+      "price": "99.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Cloud White",
+      "size": "8.5",
+      "price": "99.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Cloud White",
+      "size": "9",
+      "price": "99.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Cloud White",
+      "size": "10",
+      "price": "99.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Coral Glow",
+      "size": "5",
+      "price": "99.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Coral Glow",
+      "size": "5.5",
+      "price": "99.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Coral Glow",
+      "size": "6",
+      "price": "99.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Coral Glow",
+      "size": "6.5",
+      "price": "99.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Coral Glow",
+      "size": "7",
+      "price": "99.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Coral Glow",
+      "size": "7.5",
+      "price": "99.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Coral Glow",
+      "size": "8",
+      "price": "99.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Coral Glow",
+      "size": "8.5",
+      "price": "99.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Coral Glow",
+      "size": "9",
+      "price": "99.00",
+      "compareAtPrice": null,
+      "inStock": true
+    },
+    {
+      "color": "Coral Glow",
+      "size": "10",
+      "price": "99.00",
+      "compareAtPrice": null,
+      "inStock": true
+    }
+  ]
+}

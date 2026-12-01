@@ -44,8 +44,12 @@ export interface OrderSummary {
   lines: OrderLine[];
 }
 
-const text = (value: Raw | string | null | undefined): string => (typeof value === "string" ? value : value?.translated ?? value?.original ?? "");
-const money = (price: Raw | null | undefined): string => price?.formattedAmount || price?.amount || "";
+const text = (value: Raw | string | null | undefined): string =>
+  typeof value === "string"
+    ? value
+    : (value?.translated ?? value?.original ?? "");
+const money = (price: Raw | null | undefined): string =>
+  price?.formattedAmount || price?.amount || "";
 
 function toLine(raw: Raw): OrderLine {
   const descriptions = ((raw.descriptionLines ?? []) as Raw[])
@@ -94,11 +98,19 @@ export function toOrder(raw: Raw): OrderSummary {
 
 /** Fills each line's product slug (one product query). A failed read leaves the slugs null. */
 export async function withSlugs(list: OrderSummary[]): Promise<OrderSummary[]> {
-  const ids = list.flatMap((order) => order.lines.flatMap((line) => (line.productId ? [line.productId] : [])));
+  const ids = list.flatMap((order) =>
+    order.lines.flatMap((line) => (line.productId ? [line.productId] : [])),
+  );
   if (!ids.length) return list;
   try {
     const slugs = await fetchProductSlugs(ids);
-    return list.map((order) => ({ ...order, lines: order.lines.map((line) => ({ ...line, productSlug: (line.productId && slugs.get(line.productId)) || null })) }));
+    return list.map((order) => ({
+      ...order,
+      lines: order.lines.map((line) => ({
+        ...line,
+        productSlug: (line.productId && slugs.get(line.productId)) || null,
+      })),
+    }));
   } catch {
     return list;
   }
@@ -112,13 +124,20 @@ export async function fetchOrder(orderId: string): Promise<OrderSummary> {
 }
 
 /** The status badge for an order: Canceled first, then the payment status in buyer words. */
-export function orderBadge(order: Pick<OrderSummary, "status" | "paymentStatus">): { label: string; tone: "success" | "limited" | "info" } {
+export function orderBadge(
+  order: Pick<OrderSummary, "status" | "paymentStatus">,
+): { label: string; tone: "success" | "limited" | "info" } {
   if (order.status === "CANCELED") return { label: "Canceled", tone: "info" };
   switch (order.paymentStatus) {
-    case "PAID": return { label: "Paid", tone: "success" };
-    case "PARTIALLY_PAID": return { label: "Partly paid", tone: "info" };
-    case "FULLY_REFUNDED": return { label: "Refunded", tone: "info" };
-    case "PARTIALLY_REFUNDED": return { label: "Partly refunded", tone: "info" };
-    default: return { label: "Payment pending", tone: "limited" };
+    case "PAID":
+      return { label: "Paid", tone: "success" };
+    case "PARTIALLY_PAID":
+      return { label: "Partly paid", tone: "info" };
+    case "FULLY_REFUNDED":
+      return { label: "Refunded", tone: "info" };
+    case "PARTIALLY_REFUNDED":
+      return { label: "Partly refunded", tone: "info" };
+    default:
+      return { label: "Payment pending", tone: "limited" };
   }
 }

@@ -26,7 +26,9 @@ export default function LoginForm({ onSuccess }: LoginFormProps) {
   function returnTo(): string {
     const wanted = new URLSearchParams(window.location.search).get("returnTo");
     if (wanted?.startsWith("/") && !wanted.startsWith("//")) return wanted;
-    return onSuccess ? window.location.pathname + window.location.search : "/account";
+    return onSuccess
+      ? window.location.pathname + window.location.search
+      : "/account";
   }
 
   function done() {
@@ -42,7 +44,12 @@ export default function LoginForm({ onSuccess }: LoginFormProps) {
       const result =
         mode === "login"
           ? await login(email, password, options)
-          : await register(email, password, PROFILE_ON_SIGNUP ? { firstName, lastName } : undefined, options);
+          : await register(
+              email,
+              password,
+              PROFILE_ON_SIGNUP ? { firstName, lastName } : undefined,
+              options,
+            );
       if (result.state === "SUCCESS" && result.redirectUrl) return; // navigating to Wix and back
       if (result.state === "SUCCESS") done();
       if (result.state === "EMAIL_VERIFICATION_REQUIRED") setVerification(true);

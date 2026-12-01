@@ -32,7 +32,8 @@ export default function QuickAdd({ product }: { product: ProductSummary }) {
   );
 }
 
-const control = "w-full rounded-control border border-foreground py-2 text-center text-sm font-medium transition-colors hover:bg-foreground hover:text-background disabled:opacity-50";
+const control =
+  "w-full rounded-control border border-foreground py-2 text-center text-sm font-medium transition-colors hover:bg-foreground hover:text-background disabled:opacity-50";
 
 function QuickAddControl({ product }: { product: ProductSummary }) {
   const { addToCart, pendingProductId } = useCart();
@@ -43,12 +44,24 @@ function QuickAddControl({ product }: { product: ProductSummary }) {
 
   if (product.availability === "OUT_OF_STOCK" && !product.preorder) {
     // the PDP offers "notify me" when the merchant collects requests; a tile only says so
-    return <a href={`/products/${encodeURIComponent(product.slug)}`} className="mt-auto block pt-3 text-sm text-muted-foreground">Out of stock</a>;
+    return (
+      <a
+        href={`/products/${encodeURIComponent(product.slug)}`}
+        className="mt-auto block pt-3 text-sm text-muted-foreground"
+      >
+        Out of stock
+      </a>
+    );
   }
   if (product.hasSubscriptions) {
     return (
       <div className="mt-auto pt-3">
-        <a href={`/products/${encodeURIComponent(product.slug)}`} className={`block ${control}`}>Choose a plan</a>
+        <a
+          href={`/products/${encodeURIComponent(product.slug)}`}
+          className={`block ${control}`}
+        >
+          Choose a plan
+        </a>
       </div>
     );
   }
@@ -60,7 +73,9 @@ function QuickAddControl({ product }: { product: ProductSummary }) {
           disabled={adding}
           aria-busy={adding}
           onClick={() =>
-            addToCart(product.id, product.minPriceVariantId, 1).catch((e) => setError(e instanceof Error ? e.message : String(e)))
+            addToCart(product.id, product.minPriceVariantId, 1).catch((e) =>
+              setError(e instanceof Error ? e.message : String(e)),
+            )
           }
           className={control}
         >
@@ -75,16 +90,28 @@ function QuickAddControl({ product }: { product: ProductSummary }) {
   return (
     <div className="mt-auto pt-3">
       <button type="button" onClick={() => setOpen(true)} className={control}>
-        {product.optionsSummary ? "Choose options" : product.preorder ? "Pre-order" : "Add to cart"}
+        {product.optionsSummary
+          ? "Choose options"
+          : product.preorder
+            ? "Pre-order"
+            : "Add to cart"}
       </button>
-      {open && <QuickAddPicker product={product} onClose={() => setOpen(false)} />}
+      {open && (
+        <QuickAddPicker product={product} onClose={() => setOpen(false)} />
+      )}
     </div>
   );
 }
 
 // The picker fetches the full product only when it opens — cards never carry PDP data. Its controls
 // are the shipped OptionPicker, the same component the PDP mounts.
-function QuickAddPicker({ product, onClose }: { product: ProductSummary; onClose: () => void }) {
+function QuickAddPicker({
+  product,
+  onClose,
+}: {
+  product: ProductSummary;
+  onClose: () => void;
+}) {
   const d = useProductDetail({ slug: product.slug });
   const panelRef = useRef<HTMLElement>(null);
 
@@ -105,11 +132,16 @@ function QuickAddPicker({ product, onClose }: { product: ProductSummary; onClose
   }, [onClose]);
 
   // Free text and plans belong on the product page.
-  const needsPdp = (d.product?.modifiers ?? []).some((m) => m.type === "text") || (d.product?.subscriptions.length ?? 0) > 0;
+  const needsPdp =
+    (d.product?.modifiers ?? []).some((m) => m.type === "text") ||
+    (d.product?.subscriptions.length ?? 0) > 0;
 
   return (
     <>
-      <div className="fixed inset-0 z-40 bg-foreground/40 md:hidden" onClick={onClose} />
+      <div
+        className="fixed inset-0 z-40 bg-foreground/40 md:hidden"
+        onClick={onClose}
+      />
       <section
         ref={panelRef}
         tabIndex={-1}
@@ -125,23 +157,49 @@ function QuickAddPicker({ product, onClose }: { product: ProductSummary; onClose
             <p className="truncate text-sm font-semibold">{product.name}</p>
             <p className="text-sm">
               {d.price}
-              {d.compareAtPrice && <span className="ml-2 text-muted-foreground line-through">{d.compareAtPrice}</span>}
-              {d.pricePerUnit && <span className="ml-2 text-xs text-muted-foreground">{d.pricePerUnit}</span>}
+              {d.compareAtPrice && (
+                <span className="ml-2 text-muted-foreground line-through">
+                  {d.compareAtPrice}
+                </span>
+              )}
+              {d.pricePerUnit && (
+                <span className="ml-2 text-xs text-muted-foreground">
+                  {d.pricePerUnit}
+                </span>
+              )}
             </p>
           </div>
-          <button type="button" aria-label="Close" onClick={onClose} className="text-xl leading-none text-muted-foreground">×</button>
+          <button
+            type="button"
+            aria-label="Close"
+            onClick={onClose}
+            className="text-xl leading-none text-muted-foreground"
+          >
+            ×
+          </button>
         </div>
 
-        {!d.product && !d.notFound && <p className="text-sm text-muted-foreground">Loading options…</p>}
-        {d.notFound && <p className="text-sm text-muted-foreground">This product isn't available anymore.</p>}
+        {!d.product && !d.notFound && (
+          <p className="text-sm text-muted-foreground">Loading options…</p>
+        )}
+        {d.notFound && (
+          <p className="text-sm text-muted-foreground">
+            This product isn't available anymore.
+          </p>
+        )}
 
         {d.product && needsPdp && (
-          <a href={`/products/${encodeURIComponent(product.slug)}`} className="block rounded-control bg-primary py-2.5 text-center text-sm font-semibold text-primary-foreground">
+          <a
+            href={`/products/${encodeURIComponent(product.slug)}`}
+            className="block rounded-control bg-primary py-2.5 text-center text-sm font-semibold text-primary-foreground"
+          >
             Customize on the product page
           </a>
         )}
 
-        {d.product && !needsPdp && <OptionPicker detail={d} onAdded={onClose} />}
+        {d.product && !needsPdp && (
+          <OptionPicker detail={d} onAdded={onClose} />
+        )}
       </section>
     </>
   );

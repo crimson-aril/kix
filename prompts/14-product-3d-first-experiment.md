@@ -77,9 +77,9 @@ Half of the shoppers who open a product page that has a 3D model see the shoe op
   - `posthog:configuring-experiment-rollout`: bucketing, and the device-ID recipe.
   - `posthog:configuring-experiment-analytics`: exposure, metric types, shared-metric reuse.
 - **PostHog docs:**
-  - Device bucketing: https://posthog.com/docs/feature-flags/device-bucketing.md
-  - Bootstrapping: https://posthog.com/docs/feature-flags/bootstrapping.md
-  - Flags API: https://posthog.com/docs/api/flags
+  - [Device bucketing](https://posthog.com/docs/feature-flags/device-bucketing.md)
+  - [Bootstrapping](https://posthog.com/docs/feature-flags/bootstrapping.md)
+  - [Flags API](https://posthog.com/docs/api/flags)
 - **Installed sources read:**
   - posthog-js 1.444.0 `lib/src/posthog-core.js`: init bootstrap handling. An anonymous `bootstrap.distinctID` replaces the stored ID and sets `$device_id` to it. The cookie name is `ph_<token>_posthog`. Cookie properties include `$device_id`, `distinct_id` and `$user_state`.
   - `@posthog/core` 1.62.0 `dist/cookie.js` (`parsePostHogCookie`) and `dist/posthog-core-stateless.js` (`getFlags` body: `$device_id`, `flag_keys_to_evaluate`; v2 response normalized from `flags[key].variant`).
@@ -92,7 +92,7 @@ Half of the shoppers who open a product page that has a 3D model see the shoe op
 
 ## Approach
 
-```
+```bash
 browser ──GET /products/<slug> (cookie ph_<token>_posthog?)──▶ [slug].astro
   identity = cookie ? {distinct_id, $device_id} : fresh UUIDv7 for both
   wave 1 (parallel): product · SEO · categories · flags(identity)   ← +1 sub-request
@@ -159,7 +159,7 @@ browser: posthog.init({ bootstrap }) → island mounts → recordExposure(key) �
   - a `?code=` design link still opens in 3D;
   - `?pdp_variant=test` is ignored.
 
-  Ran 2026-11-04 as one major release with plan 13 (its event extension needs major): https://my-site-1-sujata03-0908.wix-site-host.com. Live: `/products/kix-mini-court` is 200, `private, no-store`, `data-mode="photos"`, no bootstrap; `?pdp_variant=test` the same. Open: the `?code=` check, which needs a real design code.
+  Ran 2026-11-04 as one major release with plan 13 (its event extension needs major). Live: `/products/kix-mini-court` is 200, `private, no-store`, `data-mode="photos"`, no bootstrap; `?pdp_variant=test` the same. Open: the `?code=` check, which needs a real design code.
 - [ ] 11. **Pre-launch gate.** Plan 13 must be released, and `order_completed` and `order_paid` seen in PostHog for a test order. Otherwise completed orders can't be measured. I report the state and wait.
 - [ ] 12. **Launch, only when you say so.** Run `experiment-launch`. Check on the live site:
   - in two fresh browser profiles, the first product page's version matches its `$feature_flag_called` variant in PostHog's activity, and later product pages and a reload show the same version and carry it as `$feature/product-3d-first-experiment`;

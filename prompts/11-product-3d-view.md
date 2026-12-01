@@ -112,7 +112,7 @@ On `/products/<slug>`, a shopper presses the 3D pill or the 3D View thumbnail an
 
 ## Approach
 
-```
+```astro
 [slug].astro (server)
   wave 1: product · SEO · categories                      (unchanged)
   wave 2: related lists · fetchProductModel(product.id)  (new, src/wix/models/product-models.ts)
@@ -234,11 +234,13 @@ Each step is committed when its check passes.
 **Shipped.** On every Kix product page, the 3D pill and the 3D View tile open the product's `ProductModels` model in the photo frame. The model shows in the picked color, or in the color of the photo in the frame. A pick recolors it in place, and drag or the arrow keys spin it. "Photos" or a photo thumbnail goes back. No WebGL, a load error, a 20 s timeout or a lost context fall back to photos with a note, and 3D turns off for the visit. Products without a row get disabled controls labelled "3D view not available". three, R3F, drei and the model load only on a press.
 
 **Measured.**
+
 - 3D chunk: 938 KB minified, 247 KB gzipped, with a single three (r186). Vite's ">500 kB" warning is expected.
 - `dist/server`: 7,792 → 7,808 KB (three stays out of the server build).
 - The page makes one extra Wix sub-request (Get Data Item).
 
 **Differed from the plan, and why:**
+
 - **No `?debug3d` hook.** Step 3 was checked through the real gallery wiring (step 4): the chunk can't be measured until something imports it.
 - **Framing (step 7, design loop).** `Fit` fills a square frame edge to edge (margin 1.0, not 1.15); the 1.15 shoe looked small next to the photos. On wide frames (phones, aspect ≈ 1.46) the margin is `√aspect`, and `camera.setViewOffset` lifts the image 8%, so the "Photos" pill doesn't cover the sole. The orbit pivot stays on the shoe's center.
 - **The fallback note sits top-left** (the hint's spot; the two never show together), not bottom-left: on a 245px-tall phone frame there's no room above the pill.
@@ -252,6 +254,7 @@ Each step is committed when its check passes.
   - The controls' type comes from drei's `ElementRef`, not from `three-stdlib`, which isn't a direct dependency.
 
 **Verification (run):**
+
 - `npm run check`: 0 errors, 0 warnings. `npm run build`: Complete.
 - The SSR props for Court 1 Retro carry the model URL, 6 parts and 2 presets.
 - In Chrome:
@@ -270,14 +273,15 @@ Each step is committed when its check passes.
 - Not tested: real phones, Safari and Firefox.
 
 **Dev-server fix (after close-out).** In `wix dev`, Vite found three, R3F and drei mid-request through `ShoeViewer`'s dynamic import. In dev, the `import.meta.env.SSR` guard doesn't drop the import as the build does. Vite then re-bundled the SSR dependencies while product pages were rendering, and requests in flight mixed two copies of React ("Invalid hook call … reading 'useRef'"). The same discovery made the first client 3D press fall back once. `astro.config.mjs` now lists the four 3D entries in `vite.optimizeDeps.include`, which the Cloudflare adapter forwards to the server environment, so they're pre-bundled at startup. Checked after the change:
+
 - six product pages loaded at once all rendered, and the SSR dependency cache stayed unchanged;
 - the first 3D press opened in 1.0 s.
 
 **Lessons:**
+
 - drei's `Bounds` aims from the camera's absolute position, so compute the fit yourself for a model standing on y = 0.
 - R3F 8 force-loses the WebGL context about 500 ms after unmount, so a context-loss listener must be removed on unmount.
 - A `role="status"` line hidden with `display: none` when empty may never be announced.
 - A lazily imported package still gets discovered by Vite's dev optimizer: list heavy lazy dependencies in `vite.optimizeDeps.include`.
 
 **One-pass prompt:** "Turn on plan 09's 3D controls: read the product's ProductModels row on the server (Get Data Item through wixFetch) and, on a 3D press, lazy-load an R3F 8 + drei 9 viewer (three 0.186.1) in the photo frame. Color it from the picked color's preset, spin only, and fall back to photos with a note on no WebGL, a load error, a timeout or a lost context."
-
